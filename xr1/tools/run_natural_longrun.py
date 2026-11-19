@@ -142,7 +142,7 @@ def main():
       save_top_k=-1,save_last=True,every_n_train_steps=2000,save_weights_only=False)
     trainer=Trainer(accelerator='gpu',devices=1,num_nodes=1,
       strategy=DDPStrategy(find_unused_parameters=True),
-      precision='bf16-mixed',max_steps=STEPS,max_time=timedelta(hours=22,minutes=55),
+      precision='bf16-mixed',max_steps=STEPS,max_time=timedelta(hours=23,minutes=15),
       accumulate_grad_batches=1,use_distributed_sampler=False,
       logger=CSVLogger(save_dir=str(target),name='metrics'),
       callbacks=[checkpoint,StopOnRequest.build(root)],

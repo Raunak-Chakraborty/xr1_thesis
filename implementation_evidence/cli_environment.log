@@ -1,0 +1,7 @@
+PASS xr1/tools/dispatch_joint_fk.py
+PASS xr1/tools/evaluate_joint_fk.py
+PASS xr1/tools/evaluate_joint_fk_saved.py
+PASS xr1/tools/export_joint_fk_eval.py
+PASS xr1/tools/prepare_joint_fk.py
+PASS xr1/tools/train_joint_fk.py
+PASS xr1/experiments/joint_observation_relative_fk_from12k_v1/stage_source.py

@@ -1,0 +1,10 @@
+CPU_QUALIFICATION_STAGE cpu_bf16_sdpa_autocast_fft capability=PyTorch CPU BF16 autocast, SDPA backward and FP32 rFFT
+CPU_QUALIFICATION_STAGE import_cpu_qwen_liger capability=production Transformers, Qwen3VL and installed Liger modules
+{'status': 'FAIL', 'stage': 'import_cpu_qwen_liger', 'required_capability': 'production Transformers, Qwen3VL and installed Liger modules', 'missing_module': 'mmengine', 'exception_module': 'builtins', 'type': 'ModuleNotFoundError', 'error': "No module named 'mmengine'", 'traceback': 'Traceback (most recent call last):\n  File "<stdin>", line 4, in <module>\n  File "/home/horus/robotics_thesis/xr1_claix/joint_fk_from12k_20261213/worktree/xr1/tools/prepare_joint_fk.py", line 55, in probe_cpu_kernels\n    from mibot.models.VLM.qwen3vl import Qwen3VLTextRMSNorm, apply_rotary_pos_emb\n  File "/home/horus/robotics_thesis/xr1_claix/joint_fk_from12k_20261213/worktree/xr1/mibot/models/__init__.py", line 2, in <module>\n    from mmengine import Registry\nModuleNotFoundError: No module named \'mmengine\'\n', 'peak_rss_kib': 494408}
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/horus/robotics_thesis/xr1_claix/joint_fk_from12k_20261213/worktree/xr1/tools/prepare_joint_fk.py", line 55, in probe_cpu_kernels
+    from mibot.models.VLM.qwen3vl import Qwen3VLTextRMSNorm, apply_rotary_pos_emb
+  File "/home/horus/robotics_thesis/xr1_claix/joint_fk_from12k_20261213/worktree/xr1/mibot/models/__init__.py", line 2, in <module>
+    from mmengine import Registry
+ModuleNotFoundError: No module named 'mmengine'

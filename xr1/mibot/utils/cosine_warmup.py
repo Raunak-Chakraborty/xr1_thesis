@@ -29,3 +29,23 @@ def get_cosine_schedule_with_warmup(
         return lr
 
     return LambdaLR(optimizer, lr_lambda, last_epoch)
+
+
+def cosine_factor(step, warmup, total, floor=0.25):
+    """Relative multiplier, preserving different Muon/AdamW base LRs."""
+    if not (0 < warmup < total and 0 < floor <= 1):
+        raise ValueError('Bad LR schedule configuration')
+
+    if step < warmup:
+        return 0.1 + 0.9 * max(0, step) / warmup
+
+    progress = min(
+        1.0,
+        max(0.0, (step - warmup) / (total - warmup))
+    )
+
+    return floor + (
+        (1.0 - floor)
+        * 0.5
+        * (1 + math.cos(math.pi * progress))
+    )

@@ -1,0 +1,42 @@
+test_cpu_accounting_requires_exact_top_level_success (test_joint_fk_numpy.DispatchTests.test_cpu_accounting_requires_exact_top_level_success) ... ok
+test_early_and_waiting_usr1_write_one_marker (test_joint_fk_numpy.DispatchTests.test_early_and_waiting_usr1_write_one_marker) ... ok
+test_export_cli_selects_all_twenty_numbered_checkpoints (test_joint_fk_numpy.DispatchTests.test_export_cli_selects_all_twenty_numbered_checkpoints) ... ok
+test_recover_after_second_rejection_without_resubmitting_first (test_joint_fk_numpy.DispatchTests.test_recover_after_second_rejection_without_resubmitting_first) ... ok
+test_single_zip_manifest (test_joint_fk_numpy.DispatchTests.test_single_zip_manifest) ... ok
+test_stale_stop_marker_and_canonical_aliases (test_joint_fk_numpy.DispatchTests.test_stale_stop_marker_and_canonical_aliases) ... ok
+test_uncertain_sbatch_requires_record_or_reconciles (test_joint_fk_numpy.DispatchTests.test_uncertain_sbatch_requires_record_or_reconciles) ... ok
+test_walltime_wrappers_cutoffs_and_monitor_minutes (test_joint_fk_numpy.DispatchTests.test_walltime_wrappers_cutoffs_and_monitor_minutes) ... ok
+test_calibration_fixed_rule_rejects_bad_denominator (test_joint_fk_numpy.ReceiptTests.test_calibration_fixed_rule_rejects_bad_denominator) ... ok
+test_variant_receipts_and_wrong_variant (test_joint_fk_numpy.ReceiptTests.test_variant_receipts_and_wrong_variant) ... ok
+test_wrong_objective_or_walltime_rejected_with_updated_hash (test_joint_fk_numpy.ReceiptTests.test_wrong_objective_or_walltime_rejected_with_updated_hash) ... ok
+test_wrong_parent_rejected_even_with_rehashed_receipt (test_joint_fk_numpy.ReceiptTests.test_wrong_parent_rejected_even_with_rehashed_receipt) ... ok
+test_wrong_sampler_segment_rejected_even_with_rehashed_receipt (test_joint_fk_numpy.ReceiptTests.test_wrong_sampler_segment_rejected_even_with_rehashed_receipt) ... ok
+test_cpu_finalization_retries_report_and_zip_without_gpu_workers (test_joint_fk_evaluation.EvaluationFixtures.test_cpu_finalization_retries_report_and_zip_without_gpu_workers) ... VAL476 checkpoints verified=2 pending=0
+VAL476 checkpoints verified=2 pending=0
+VAL476 checkpoints verified=2 pending=0
+VRAM GPU-12345678-1234-1234-1234-123456789abc peak_allocated=0 MiB peak_reserved=0 MiB
+VAL476_DONE candidates=2 predictions=2 elapsed=0.0s
+ok
+test_persistent_outputs_are_compared_bitwise_using_cross_variant_pair (test_joint_fk_evaluation.EvaluationFixtures.test_persistent_outputs_are_compared_bitwise_using_cross_variant_pair) ... PARITY_CHECKPOINT joint-control-001-local-020000
+PARITY_CHECKPOINT joint-fk-001-local-020000
+PARITY_CHECKPOINT joint-control-001-local-020000
+PARITY_CHECKPOINT joint-fk-001-local-020000
+PARITY_CHECKPOINT joint-control-001-local-020000
+PREDICTION_PARITY=PASS windows=[0, 95, 190, 285, 380, 475]
+PARITY_CHECKPOINT joint-control-001-local-020000
+PARITY_CHECKPOINT joint-fk-001-local-020000
+PARITY_CHECKPOINT joint-control-001-local-020000
+ok
+test_required_historical_equal_exposure_identities (test_joint_fk_evaluation.EvaluationFixtures.test_required_historical_equal_exposure_identities) ... ok
+test_resume_promotes_complete_and_preserves_partial_attempt (test_joint_fk_evaluation.EvaluationFixtures.test_resume_promotes_complete_and_preserves_partial_attempt) ... ok
+test_reuse_rejects_metrics_and_campaign_mismatch (test_joint_fk_evaluation.EvaluationFixtures.test_reuse_rejects_metrics_and_campaign_mismatch) ... ok
+test_keyboard_interrupt_signals_only_launched_workers (test_joint_fk_evaluation.ForegroundTests.test_keyboard_interrupt_signals_only_launched_workers) ... ok
+test_two_real_cpu_children_tee_to_terminal_and_logs (test_joint_fk_evaluation.ForegroundTests.test_two_real_cpu_children_tee_to_terminal_and_logs) ... ok
+test_graphical_and_compute_processes_are_informational (test_joint_fk_evaluation.GpuPolicyTests.test_graphical_and_compute_processes_are_informational) ... ok
+test_low_startup_memory_and_runtime_threshold (test_joint_fk_evaluation.GpuPolicyTests.test_low_startup_memory_and_runtime_threshold) ... ok
+test_worker_checks_actual_logical_device_uuid (test_joint_fk_evaluation.GpuPolicyTests.test_worker_checks_actual_logical_device_uuid) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.982s
+
+OK

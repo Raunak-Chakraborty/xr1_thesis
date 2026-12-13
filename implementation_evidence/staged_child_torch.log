@@ -1,0 +1,12 @@
+test_full_state_rejection_and_old_new_old_persistent (test_joint_fk_torch.CheckpointTests.test_full_state_rejection_and_old_new_old_persistent) ... ok
+test_bounded_sampler_uses_permuted_positions_and_true_loader_length (test_joint_fk_torch.NumericalTests.test_bounded_sampler_uses_permuted_positions_and_true_loader_length) ... ok
+test_exact_rotation_and_fp64_independent_numpy_parity_gradcheck (test_joint_fk_torch.NumericalTests.test_exact_rotation_and_fp64_independent_numpy_parity_gradcheck) ... ok
+test_exact_zero_control_in_original_forward_scalar_assembly (test_joint_fk_torch.NumericalTests.test_exact_zero_control_in_original_forward_scalar_assembly) ... ok
+test_mask_holes_nonfinite_valid_values_and_graph_connected_empty (test_joint_fk_torch.NumericalTests.test_mask_holes_nonfinite_valid_values_and_graph_connected_empty) ... ok
+test_raw_direct_observation_offsets_repeat_and_fp32_clean_math (test_joint_fk_torch.NumericalTests.test_raw_direct_observation_offsets_repeat_and_fp32_clean_math) ... ok
+test_zero_and_near_pi_chordal_derivative (test_joint_fk_torch.NumericalTests.test_zero_and_near_pi_chordal_derivative) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.739s
+
+OK

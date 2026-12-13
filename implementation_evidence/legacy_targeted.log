@@ -1,0 +1,35 @@
+test_approved_last_one_policy_preserves_frozen_stacks (test_claix_checkpoint.CheckpointTest.test_approved_last_one_policy_preserves_frozen_stacks) ... ok
+test_batch_end_boundary_and_fractional_counters_fail_closed (test_claix_checkpoint.CheckpointTest.test_batch_end_boundary_and_fractional_counters_fail_closed) ... ok
+test_interrupted_write_keeps_previous_commit (test_claix_checkpoint.CheckpointTest.test_interrupted_write_keeps_previous_commit) ... ok
+test_orphan_filename_is_not_a_checkpoint (test_claix_checkpoint.CheckpointTest.test_orphan_filename_is_not_a_checkpoint) ... ok
+test_receipt_configuration_must_match_payload (test_claix_checkpoint.CheckpointTest.test_receipt_configuration_must_match_payload) ... ok
+test_required_state_and_counters (test_claix_checkpoint.CheckpointTest.test_required_state_and_counters) ... ok
+test_terminal_checkpoint_and_retention (test_claix_checkpoint.CheckpointTest.test_terminal_checkpoint_and_retention) ... ok
+test_verified_roundtrip_and_corruption (test_claix_checkpoint.CheckpointTest.test_verified_roundtrip_and_corruption) ... ok
+test_action_mask (test_doosan_contract.DoosanActionContractTest.test_action_mask) ... ok
+test_action_packing (test_doosan_contract.DoosanActionContractTest.test_action_packing) ... ok
+test_bad_action_gripper_rejected (test_doosan_contract.DoosanActionContractTest.test_bad_action_gripper_rejected) ... ok
+test_bad_horizon_rejected (test_doosan_contract.DoosanActionContractTest.test_bad_horizon_rejected) ... ok
+test_bad_gripper_rejected (test_doosan_contract.DoosanStateContractTest.test_bad_gripper_rejected) ... ok
+test_bad_joint_shape_rejected (test_doosan_contract.DoosanStateContractTest.test_bad_joint_shape_rejected) ... ok
+test_force_aware_reserved_state (test_doosan_contract.DoosanStateContractTest.test_force_aware_reserved_state) ... ok
+test_force_free_state (test_doosan_contract.DoosanStateContractTest.test_force_free_state) ... ok
+test_bad_schedule_checksum_fails (test_doosan_motion_focus.MotionFocusContractTest.test_bad_schedule_checksum_fails) ... ok
+test_sampling_and_mask (test_doosan_motion_focus.MotionFocusContractTest.test_sampling_and_mask) ... ok
+test_terminal_sample_fails (test_doosan_motion_focus.MotionFocusContractTest.test_terminal_sample_fails) ... ok
+test_bad_config_fails_closed (test_doosan_motion_loss.TestMotionLoss.test_bad_config_fails_closed) ... ok
+test_dimensions_and_window_bands (test_doosan_motion_loss.TestMotionLoss.test_dimensions_and_window_bands) ... ok
+test_invalid_elements_do_not_contribute_gradients (test_doosan_motion_loss.TestMotionLoss.test_invalid_elements_do_not_contribute_gradients) ... ok
+test_opt_out_equals_original_masked_mean (test_doosan_motion_loss.TestMotionLoss.test_opt_out_equals_original_masked_mean) ... ok
+test_prefix_restarts_weighting_at_first_predicted_row (test_doosan_motion_loss.TestMotionLoss.test_prefix_restarts_weighting_at_first_predicted_row) ... ok
+test_adamw_step_and_restore (test_doosan_motion_optimizer.TestMotionOptimizer.test_adamw_step_and_restore) ... ok
+test_deterministic_receipt (test_doosan_motion_optimizer.TestMotionOptimizer.test_deterministic_receipt) ... ok
+test_muon_backend_fail_closed (test_doosan_motion_optimizer.TestMotionOptimizer.test_muon_backend_fail_closed) ... ok
+test_no_eligible_matrix_fails (test_doosan_motion_optimizer.TestMotionOptimizer.test_no_eligible_matrix_fails) ... ok
+test_nonfp32_and_duplicate_fail (test_doosan_motion_optimizer.TestMotionOptimizer.test_nonfp32_and_duplicate_fail) ... ok
+test_partition (test_doosan_motion_optimizer.TestMotionOptimizer.test_partition) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.204s
+
+OK

@@ -1,0 +1,19 @@
+test_claix_evaluation (unittest.loader._FailedTest.test_claix_evaluation) ... ERROR
+
+======================================================================
+ERROR: test_claix_evaluation (unittest.loader._FailedTest.test_claix_evaluation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_claix_evaluation
+Traceback (most recent call last):
+  File "/home/horus/anaconda3/envs/forcevla_thesis_env/lib/python3.11/unittest/loader.py", line 162, in loadTestsFromName
+    module = __import__(module_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/horus/robotics_thesis/xr1_claix/joint_fk_from12k_20261213/worktree/xr1/tests/test_claix_evaluation.py", line 9, in <module>
+    from hydra import compose, initialize_config_dir
+ModuleNotFoundError: No module named 'hydra'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

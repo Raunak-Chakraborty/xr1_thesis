@@ -168,6 +168,16 @@ class DoosanDataModule(BaseDataModule):
                 )
             )
 
+    def _replay_sampler(self, sampler):
+        horizon = int(self.params.max_steps)
+        if len(self.train_set) != horizon * self.batch_size * dist.get_world_size():
+            raise RuntimeError("Dataset sample length does not match frozen replay horizon")
+        offset = self.resume_step * self.batch_size
+        sampler = RankOffsetSampler(sampler, offset, batch_size=self.batch_size)
+        print("XR1_PRODUCTION_SAMPLER=PASS rank=" + str(dist.get_rank()) +
+              " offset=" + str(offset) + " horizon=" + str(horizon), flush=True)
+        return sampler
+
     def train_dataloader(
         self,
     ) -> DataLoader:
@@ -195,14 +205,8 @@ class DoosanDataModule(BaseDataModule):
                 raise RuntimeError("Deterministic DDP sampler requires initialized distributed process group")
             if not isinstance(sampler, DistributedSampler):
                 raise RuntimeError("Expected DistributedSampler before offset wrapper")
-            horizon = int(self.params.max_steps)
-            if len(self.train_set) != horizon * self.batch_size * dist.get_world_size():
-                raise RuntimeError("Dataset sample length does not match frozen replay horizon")
-            offset = self.resume_step * self.batch_size
-            sampler = RankOffsetSampler(sampler, offset, batch_size=self.batch_size)
+            sampler = self._replay_sampler(sampler)
             shuffle = False
-            print("XR1_PRODUCTION_SAMPLER=PASS rank=" + str(dist.get_rank()) +
-                  " offset=" + str(offset) + " horizon=" + str(horizon), flush=True)
         kwargs = {
             "dataset": self.train_set,
             "batch_size": self.batch_size,

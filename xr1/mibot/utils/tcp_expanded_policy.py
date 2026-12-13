@@ -139,7 +139,7 @@ def promote_selected(model, selected):
                 raise RuntimeError(f"Expected BF16 frozen parameter {name}")
 
 
-def build_optimizer(named, policy, report):
+def build_optimizer(named, policy, report, *, adamw_lr=2e-5, muon_lr=7.5e-5):
     named = list(named)
     last_n = 2 if DIT2 in POLICIES[policy] else 1
     groups, actual = route_last_n(named, last_n=last_n)
@@ -152,7 +152,7 @@ def build_optimizer(named, policy, report):
                                        name in expected and expected[name]["group"] == group]:
             raise RuntimeError(f"Optimizer partition mismatch: {group}")
     optimizer, actual = create_motion_optimizer(named, last_n=last_n, kind="hybrid_muon",
-                                                adamw_lr=2e-5, muon_lr=7.5e-5)
+                                                adamw_lr=adamw_lr, muon_lr=muon_lr)
     if actual["sha256"] != report["routing_sha256"]:
         raise RuntimeError("Optimizer factory changed routing")
     return optimizer

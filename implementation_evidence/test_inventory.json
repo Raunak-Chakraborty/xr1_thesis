@@ -1,0 +1,267 @@
+{
+  "checks": [
+    {
+      "exit_code": 0,
+      "id": "child_numpy",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_joint_fk_cpu_tests.py --suite numpy",
+      "log": "child_numpy.log",
+      "scope": "CPU fixtures for recipes, exports, signal paths, shared GPU policy, prediction parity logic, foreground supervision and audit/finalization recovery",
+      "status": "PASS",
+      "tests": 23
+    },
+    {
+      "exit_code": 0,
+      "id": "child_torch",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_joint_fk_cpu_tests.py --suite torch",
+      "log": "child_torch.log",
+      "scope": "CPU FK numerics, scalar parity fixture, optimizer schedule to 20k, final cursor/checkpoint validation and restore",
+      "status": "PASS",
+      "tests": 7
+    },
+    {
+      "exit_code": 2,
+      "id": "child_framework",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_joint_fk_cpu_tests.py --suite framework",
+      "log": "child_framework.log",
+      "missing": [
+        "lightning",
+        "mmengine",
+        "liger_kernel",
+        "pytorch_optimizer"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "exit_code": 0,
+      "id": "parent_numpy",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_joint_relative_cpu_tests.py --suite numpy",
+      "log": "parent_numpy.log",
+      "scope": "NumPy suites. Optional pytest unavailable in this interpreter",
+      "status": "PASS",
+      "tests": 12
+    },
+    {
+      "exit_code": 0,
+      "id": "parent_system_numpy",
+      "invocation": "/usr/bin/python3 -B xr1/tests/run_joint_relative_cpu_tests.py --suite numpy",
+      "log": "parent_system_numpy.log",
+      "scope": "12 NumPy unittest checks repeated and 14 legacy pytest checks",
+      "status": "PASS",
+      "tests": 26
+    },
+    {
+      "exit_code": 0,
+      "id": "parent_torch",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_joint_relative_cpu_tests.py --suite torch",
+      "log": "parent_torch.log",
+      "status": "PASS",
+      "tests": 6
+    },
+    {
+      "exit_code": 2,
+      "id": "parent_framework",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_joint_relative_cpu_tests.py --suite framework",
+      "log": "parent_framework.log",
+      "missing": [
+        "lightning",
+        "mmengine",
+        "liger_kernel",
+        "pytorch_optimizer"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "exit_code": 0,
+      "id": "legacy_io",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_doosan_io_cpu_tests.py --allow-framework-stubs",
+      "log": "legacy_io.log",
+      "scope": "Torch DataLoader and I/O fixtures with the repository's offline registry, backbone and Lightning base stubs",
+      "status": "PASS",
+      "tests": 38
+    },
+    {
+      "exit_code": 0,
+      "id": "legacy_targeted",
+      "invocation": "PYTHONPATH=xr1:xr1/tests /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B -m unittest -v test_claix_checkpoint test_doosan_contract test_doosan_motion_focus test_doosan_motion_loss test_doosan_motion_optimizer",
+      "log": "legacy_targeted.log",
+      "status": "PASS",
+      "tests": 30
+    },
+    {
+      "exit_code": 1,
+      "id": "legacy_claix",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_claix_cpu_tests.py",
+      "log": "legacy_claix.log",
+      "missing": [
+        "lightning"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "exit_code": 1,
+      "id": "legacy_experimental",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_claix_experimental_cpu_tests.py",
+      "log": "legacy_experimental.log",
+      "missing": [
+        "scripts/claix_b24_launch.py"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "exit_code": 0,
+      "historical_predictions": 5712,
+      "id": "parent_handoff",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/verify_joint_fk_handoff.py ../context",
+      "log": "parent_handoff.log",
+      "scope": "Independent archived 20k draw reproduction, previous prefix, ten block audits, sampled measured FK and all twelve saved historical VAL476 candidates",
+      "segment_file_sha256": "83852dc293df68c6265af7e5d37581bc982319ccf64b51e4d27f5d7045d4173c",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "id": "bash_syntax",
+      "invocation": "bash -n on every XR-1 .sh and .sbatch and each RUNBOOK Bash block",
+      "log": "bash_syntax.log",
+      "runbook_blocks": 12,
+      "scripts": 12,
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "files": 159,
+      "id": "python_compilation",
+      "invocation": "compile() on the bytes of every Python source under xr1",
+      "log": "python_compilation.log",
+      "status": "PASS"
+    },
+    {
+      "child_files": 196,
+      "exit_code": 0,
+      "id": "source_staging",
+      "invocation": "verify original Git manifest files and previous child manifest, stage_source.py manifest/verify/pack, SHA256 verification and unpack verification of source tarball, Git whitespace checks",
+      "log": "source_staging.log",
+      "parent_files": 164,
+      "staged_bundle": "/tmp/xr1-joint-fk-final.cuK2SrU8/xr1_joint_fk_source.tar.gz",
+      "staged_bundle_sha256": "17866b5bbf206884fa0a61b548d09aad135ab82e1af2b871ac8a854b68ea8fc5",
+      "status": "PASS"
+    },
+    {
+      "exit_code": 0,
+      "id": "cli_environment",
+      "invocation": "six continuation CLI and source staging --help invocations with CUDA hidden and offline flags",
+      "log": "cli_environment.log",
+      "status": "PASS"
+    },
+    {
+      "exception": "ModuleNotFoundError",
+      "exit_code": 1,
+      "id": "cpu_kernel_probe",
+      "invocation": "PYTHONPATH=xr1 CUDA_VISIBLE_DEVICES='' python -B calling prepare_joint_fk.probe_cpu_kernels",
+      "log": "cpu_kernel_probe.log",
+      "missing": [
+        "mmengine"
+      ],
+      "scope": "CPU BF16 SDPA autocast/backward and FP32 rFFT passed. Production Qwen import failed before Liger CPU probes.",
+      "stage": "import_cpu_qwen_liger",
+      "status": "BLOCKED"
+    },
+    {
+      "exit_code": 0,
+      "id": "staged_child_numpy",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B /tmp/xr1-joint-fk-final.cuK2SrU8/reopened/xr1/tests/run_joint_fk_cpu_tests.py --suite numpy",
+      "log": "staged_child_numpy.log",
+      "scope": "Rerun from the unpacked checksum-verified source transfer",
+      "status": "PASS",
+      "tests": 23
+    },
+    {
+      "exit_code": 0,
+      "id": "staged_child_torch",
+      "invocation": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B /tmp/xr1-joint-fk-final.cuK2SrU8/reopened/xr1/tests/run_joint_fk_cpu_tests.py --suite torch",
+      "log": "staged_child_torch.log",
+      "scope": "Rerun from the unpacked checksum-verified source transfer",
+      "status": "PASS",
+      "tests": 7
+    },
+    {
+      "exit_code": 0,
+      "id": "legacy_collate_replay",
+      "invocation": "PYTHONPATH=xr1:xr1/tests unittest test_claix_collate and test_claix_replay with the repository I/O bootstrap",
+      "log": "legacy_collate_replay.log",
+      "scope": "Real collator, loaders, rank streams, prefetch/resume and synthetic fixtures with existing registry, backbone and Lightning DataModule base stubs",
+      "status": "PASS",
+      "tests": 8
+    },
+    {
+      "exit_code": 1,
+      "id": "legacy_eval",
+      "invocation": "PYTHONPATH=xr1:xr1/tests python -B -m unittest -v test_claix_evaluation",
+      "log": "legacy_eval.log",
+      "missing": [
+        "hydra"
+      ],
+      "status": "BLOCKED"
+    }
+  ],
+  "cuda_visible_devices": "",
+  "jobs_submitted": false,
+  "network_downloads": false,
+  "parent_git_commit": "472aea25c413a8bc64223565616c85a7eb04c7f7",
+  "parent_source_manifest_sha256": "5dd0917d8d824a3f61f9d0bb89a34c6719fa0e9129d4d042985add6d5668f723",
+  "pending": [
+    {
+      "gates": [
+        "fixed full measured train/val population and endpoints",
+        "released and Joint12k bytes",
+        "both real warm-start batch24 loss paths and all selected gradients",
+        "pinned optimizer execution and compact state",
+        "train-only FK scales and gradient calibration",
+        "Slurm COMPLETED/0:0 with finalized common and both variant receipts",
+        "real CPU Liger RMSNorm and rotary forward/backward",
+        "complete 20k bounded loader and previous-segment prefix"
+      ],
+      "id": "independent_claix_cpu",
+      "reason": "Laptop lacks production weights and framework dependencies. Real CLAIX Liger kernel support, memory and optimizer execution require the independent CPU allocation.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "both_claix_h100",
+      "reason": "Independent CPU gate and human approval pending",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "workstation_val476",
+      "reason": "New checkpoints and workstation frozen inputs required for real RTX A5000 output parity, 9,520 predictions and measured-Cartesian analysis.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "previous_child_source_manifest_sha256": "26c03baf58e6d1ea30ae1a3b6af3cafbf7b406575e256a4b111159283b3be81d",
+  "schema": "xr1-joint-fk-laptop-test-inventory-v1",
+  "sealed_test_opened": false,
+  "source_manifest_sha256": "365a7ac95603d2d6e0f60546048f641deddb91f51d63a3d953e7afad2b892cdf",
+  "training_contract": {
+    "batch": 24,
+    "checkpoint_interval": 2000,
+    "checkpoints_per_variant": 10,
+    "draw_end_exclusive": 768000,
+    "draw_start": 288000,
+    "draws": 480000,
+    "final_parent_equivalent_step": 32000,
+    "full_val476_predictions": 9520,
+    "local_steps": 20000,
+    "parent_step": 12000,
+    "variants": {
+      "joint-control-001": {
+        "allocation_seconds": 41400,
+        "cutoff_seconds": 40200,
+        "walltime": "11:30:00"
+      },
+      "joint-fk-001": {
+        "allocation_seconds": 46800,
+        "cutoff_seconds": 45600,
+        "walltime": "13:00:00"
+      }
+    }
+  },
+  "workstation_or_h100_execution": false
+}

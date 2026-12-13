@@ -1,0 +1,89 @@
+{
+  "experiment": "joint_observation_relative_fk_from12k_v1",
+  "schema": "xr1-joint-fk-variant-specs-v1",
+  "settings": {
+    "adamw_lr": 7.5e-06,
+    "async_train": false,
+    "batch": 24,
+    "clip_norm": 1.0,
+    "cosine_floor": 0.25,
+    "final_parent_equivalent_step": 32000,
+    "horizon": 30,
+    "inference_steps": 5,
+    "initialization": "validated_parent_selected_weights_only",
+    "model_seed": 2026121301,
+    "muon_lr": 2.5e-05,
+    "optimizer_state_inherited": false,
+    "parent_step": 12000,
+    "repeat": 4,
+    "resume_qualified": false,
+    "sampler_seed": 42,
+    "save_every": 2000,
+    "steps": 20000,
+    "warmup": 250
+  },
+  "variants": {
+    "joint-control-001": {
+      "accelerator": "H100",
+      "allocation_seconds": 41400,
+      "checkpoint_namespace": "joint_observation_relative_fk_from12k_v1/joint-control-001",
+      "cutoff_seconds": 40200,
+      "objective": {
+        "endpoint_weight": 0.1,
+        "fk_enabled": false,
+        "fk_maximum": 0,
+        "fk_penalty": null,
+        "horizons": [
+          3,
+          5,
+          8
+        ],
+        "ramp_updates": 0
+      },
+      "reserve_seconds": 1200,
+      "resources": {
+        "account": "thes2452",
+        "cpus_per_task": 12,
+        "gres": "gpu:1",
+        "mem": "96G",
+        "nodes": 1,
+        "ntasks": 1,
+        "partition": "c23g"
+      },
+      "run_id": "joint-control-001",
+      "variant": "matched_no_fk",
+      "walltime": "11:30:00"
+    },
+    "joint-fk-001": {
+      "accelerator": "H100",
+      "allocation_seconds": 46800,
+      "checkpoint_namespace": "joint_observation_relative_fk_from12k_v1/joint-fk-001",
+      "cutoff_seconds": 45600,
+      "objective": {
+        "endpoint_weight": 0.1,
+        "fk_enabled": true,
+        "fk_maximum": "independent_cpu_calibration",
+        "fk_penalty": "balanced_robust_squared_position_and_chordal",
+        "horizons": [
+          3,
+          5,
+          8
+        ],
+        "ramp_updates": 1000
+      },
+      "reserve_seconds": 1200,
+      "resources": {
+        "account": "thes2452",
+        "cpus_per_task": 12,
+        "gres": "gpu:1",
+        "mem": "96G",
+        "nodes": 1,
+        "ntasks": 1,
+        "partition": "c23g"
+      },
+      "run_id": "joint-fk-001",
+      "variant": "balanced_cartesian_fk",
+      "walltime": "13:00:00"
+    }
+  }
+}

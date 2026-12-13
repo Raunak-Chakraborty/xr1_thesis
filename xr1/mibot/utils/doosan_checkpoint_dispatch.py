@@ -13,7 +13,7 @@ RECEIPT_SCHEMA = "xr1_action_checkpoint_dispatch_v1"
 
 
 def reject_expanded_joint_checkpoint(checkpoint):
-    if "xr1_joint_expanded_v2" in checkpoint:
+    if "xr1_joint_expanded_v2" in checkpoint or "xr1_joint_fk_from12k_v1" in checkpoint:
         raise ValueError("Joint expanded checkpoints require the versioned joint evaluator")
 
 

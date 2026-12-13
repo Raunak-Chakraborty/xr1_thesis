@@ -81,7 +81,7 @@ def prepared_transfer(transfer, *, check_checkpoint_files=True):
     return recipe, config, c.read(transfer / "policy_inventories.json")[c.PRIMARY], entries
 
 
-def preflight(transfer, stage):
+def preflight(transfer, stage, *, protocol=None, check_checkpoint_files=True):
     c.require(SSD.parent.is_mount() and VAL.is_dir() and REF_PROCESSOR.is_dir() and HF.is_dir(),
               "Workstation paths are unavailable")
     c.require(c.sha(REFERENCE_ARRAYS) == ARRAYS_SHA, "Original reference target/mask archive differs")
@@ -95,7 +95,8 @@ def preflight(transfer, stage):
     names = {path.relative_to(VAL).as_posix() for path in VAL.rglob("*.json")}
     c.require(names == set(pre["validation_json_sha256"]) and len(names) == 34, "Frozen validation inventory differs")
     selection(stage)
-    result = prepared_transfer(transfer)
+    prepare = prepared_transfer if protocol is None else protocol.prepared_transfer
+    result = prepare(transfer, check_checkpoint_files=check_checkpoint_files)
     print(f"XR1_JOINT_WORKSTATION_INPUTS=PASS stage={stage} sealed_test_opened=false", flush=True)
     return result
 
@@ -103,7 +104,7 @@ def preflight(transfer, stage):
 REF_PROCESSOR = reference.WORK / "processor/processor/Qwen3-VL-4B-Instruct"
 
 
-def prepare_windows(stage, train_cfg, policy):
+def prepare_windows(stage, train_cfg, policy, *, progress=False):
     """Cache immutable observation inputs before building joint targets."""
     from transformers import AutoProcessor
     from mibot.data.datasets.doosan_json_dataset import DoosanValidationDataset
@@ -116,7 +117,7 @@ def prepare_windows(stage, train_cfg, policy):
     processor = AutoProcessor.from_pretrained(str(REF_PROCESSOR), local_files_only=True)
     refs = c.read(HERE / "reference/evaluator/muon48_metrics.json")
     observations, input_cache = [], {}
-    for window, ref in zip(chosen["windows"], refs, strict=True):
+    for i, (window, ref) in enumerate(zip(chosen["windows"], refs, strict=True), 1):
         index, frame = int(window["sample_index"]), int(window["frame_index"])
         row = dataset.samples[index]
         episode = Path(row["file"]).relative_to(VAL).as_posix()
@@ -134,6 +135,8 @@ def prepare_windows(stage, train_cfg, policy):
         c.require(identity["token"] == ref["input_token_sha256"] and identity["pixel"] == ref["input_pixel_sha256"],
                   f"Frozen token/pixel identity differs: {episode}/{frame}")
         observations.append((window, batch, identity))
+        if progress and (i == 1 or i % 32 == 0 or i == len(refs)):
+            print(f"PREPARE_INPUTS {i}/{len(refs)} unique={len(input_cache)}", flush=True)
     targets = []
     with np.load(REFERENCE_ARRAYS, allow_pickle=False) as arrays:
         masks, truth = arrays["muon48_action_mask"], arrays["muon48_target_physical"]
@@ -163,14 +166,16 @@ def predict(model, window, batch):
     return value.float().cpu().numpy()[0], time.monotonic() - start
 
 
-def worker(transfer, stage, plan_path):
+def worker(transfer, stage, plan_path, *, protocol=None):
     import mibot
     import mibot.utils
     from mibot.utils.joint_expanded_checkpoint import PersistentJointRestore, binding
     from mibot.utils.tcp_expanded_policy import inventories
 
+    started = time.monotonic()
     plan_path = c.verify_sidecar(plan_path)
-    c.require(plan_path.parent.parent.parent == RESULTS.resolve(), "Use a plan issued by the isolated driver")
+    if protocol is None:
+        c.require(plan_path.parent.parent.parent == RESULTS.resolve(), "Use a plan issued by the isolated driver")
     # Retain the source paths used by the archived evaluator for generation and image preparation.
     historical = reference.SOURCE / "mibot"
     mibot.__path__.insert(0, str(historical))
@@ -181,22 +186,36 @@ def worker(transfer, stage, plan_path):
 
     plan = c.read(plan_path)
     root = plan_path.parent
-    recipe, config, report, entries = prepared_transfer(transfer, check_checkpoint_files=False)
+    prepare = prepared_transfer if protocol is None else protocol.prepared_transfer
+    recipe, config, report, entries = prepare(transfer, check_checkpoint_files=False)
     c.require(all(entry in entries for entry in plan["entries"] + plan["parity"]),
               "Worker plan contains an unlisted checkpoint")
+    campaign = None if protocol is None else protocol.verify_plan(plan_path, plan, entries, transfer)
     opt = c.read(transfer / "optimizer_contract.json")
     policy = c.read(transfer / "qualification.json")["policy"]
     model_cfg = dict(config["model"]["params"]["model"])
     c.require(model_cfg.pop("type") == c.MODEL_TYPE, "Unexpected joint candidate architecture")
     del model_cfg["action_contract"]
     model_cfg["freq_excluded_dims"] = [17, 18, 19]  # Historical inference-only constructor setting.
-    expected = binding(recipe, report, c.sha(transfer / "effective_config.json"))
+    expected = (binding(recipe, report, c.sha(transfer / "effective_config.json")) if protocol is None
+                else protocol.binding_for(transfer, recipe, report, opt, entries[0]))
     path = Path(cached_file("Qwen/Qwen3-VL-4B-Instruct", "config.json", local_files_only=True))
     c.require(c.digest({"config.json": c.sha(path)}) == expected["architecture_sha256"], "Qwen architecture bytes changed")
-    c.require(torch.cuda.device_count() == 1 and gpu_guard(plan["gpu"], own_pid=os.getpid(), min_free=16384)
-              == os.getenv("CUDA_VISIBLE_DEVICES"), "Persistent worker did not bind one independent GPU")
+    if protocol is None:
+        c.require(torch.cuda.device_count() == 1 and gpu_guard(plan["gpu"], own_pid=os.getpid(), min_free=16384)
+                  == os.getenv("CUDA_VISIBLE_DEVICES"), "Persistent worker did not bind one independent GPU")
+    else:
+        startup_gpu = protocol.verify_worker_gpu(torch, plan)
+        print(f"PREPARE_INPUTS starting {stage}", flush=True)
+
+    def runtime_gpu():
+        if protocol is None:
+            return gpu_guard(plan["gpu"], own_pid=os.getpid(), min_free=0)
+        return protocol.shared_gpu(plan["gpu"], expected_uuid=plan["gpu_uuid"], min_free=0)
+
     torch.set_num_threads(4)
-    observations, targets = prepare_windows(stage, c.read(reference.REF)["data"]["params"]["train_datasets"], policy)
+    observations, targets = prepare_windows(stage, c.read(reference.REF)["data"]["params"]["train_datasets"], policy,
+                                            progress=protocol is not None)
     seeds = sorted({window["seed"] for window, _, _ in observations})
     noise_hash = {seed: sha_tensor(torch.randn((1, 30, 60), dtype=torch.bfloat16, device="cuda:0",
                                                generator=torch.Generator(device="cuda:0").manual_seed(seed)))
@@ -212,38 +231,57 @@ def worker(transfer, stage, plan_path):
         model.load_state_dict({k.removeprefix("model."): v for k, v in base["module"].items()}, strict=True)
         return model
 
-    adapter = PersistentJointRestore(base_factory, "cuda:0", inventories, optimizer_spec=opt)
+    adapter = (PersistentJointRestore(base_factory, "cuda:0", inventories, optimizer_spec=opt)
+               if protocol is None else protocol.adapter(base_factory, inventories))
 
     verified_stamps = {}
 
     def restore(entry):
-        gpu_guard(plan["gpu"], own_pid=os.getpid(), min_free=0)
+        runtime_gpu()
+        if protocol is not None:
+            phase = "loading selected masters" if adapter.model is not None else "loading released base and selected masters"
+            print(f"CHECKPOINT {entry['label']} {phase}", flush=True)
         path = (transfer / entry["file"]).resolve(strict=True)
         if path not in verified_stamps:
             stamp = c.file_stamp(path)
-            c.verify_sidecar(path, root / f"{entry['label']}.checkpoint.sha256")
+            c.require(path.is_relative_to(transfer), "Checkpoint escaped the transfer directory")
+            sidecar = root / f"{entry['label']}.checkpoint.sha256"
+            c.require(sidecar.read_text().split() == [entry["sha256"], path.name], "Wrong planned checkpoint checksum")
+            c.verify_sidecar(path, sidecar)
             verified_stamps[path] = stamp
         c.require(c.file_stamp(path) == verified_stamps[path], f"Candidate changed during persistent evaluation: {path}")
         checkpoint = torch.load(path, map_location="cpu", mmap=True, weights_only=False)
         c.require(checkpoint.get("global_step") == entry["step"], "Candidate checkpoint global step mismatch")
+        if protocol is not None:
+            meta = protocol.binding_for(transfer, recipe, report, opt, entry)
+            model = adapter.switch(checkpoint, meta, report, optimizer_spec=opt)
+            c.require(c.file_stamp(path) == verified_stamps[path], f"Candidate changed during checkpoint restore: {path}")
+            print(f"CHECKPOINT_READY {entry['label']}", flush=True)
+            return model
         return adapter.switch(checkpoint, expected, report)
 
     def outputs_for(entry, indices):
         model = restore(entry)
         return [predict(model, *observations[i][:2])[0] for i in indices]
 
-    indices = np.linspace(0, len(observations) - 1, 6, dtype=int).tolist()
-    a, b = plan["parity"]
-    cold_a = outputs_for(a, indices)
-    adapter.reset()
-    cold_b = outputs_for(b, indices)
-    hot_a, hot_b, back_a = (outputs_for(entry, indices) for entry in (a, b, a))
-    for cold, warm in ((cold_a, hot_a), (cold_b, hot_b), (cold_a, back_a)):
-        c.require(all(np.array_equal(x, y) for x, y in zip(cold, warm, strict=True)), "Persistent A-B-A output parity failed")
-    c.exclusive_json(root / "parity.json", dict(gpu=plan["gpu"], windows=indices, checkpoint_a=a["sha256"],
-                                                checkpoint_b=b["sha256"], exact=True, stage=stage))
     observation_identity = c.digest([dict(window=w, inputs=identity, noise_sha256=noise_hash[w["seed"]])
                                     for w, _, identity in observations])
+    if protocol is None:
+        indices = np.linspace(0, len(observations) - 1, 6, dtype=int).tolist()
+        a, b = plan["parity"]
+        cold_a = outputs_for(a, indices)
+        adapter.reset()
+        cold_b = outputs_for(b, indices)
+        hot_a, hot_b, back_a = (outputs_for(entry, indices) for entry in (a, b, a))
+        for cold, warm in ((cold_a, hot_a), (cold_b, hot_b), (cold_a, back_a)):
+            c.require(all(np.array_equal(x, y) for x, y in zip(cold, warm, strict=True)), "Persistent A-B-A output parity failed")
+        c.exclusive_json(root / "parity.json", dict(gpu=plan["gpu"], windows=indices, checkpoint_a=a["sha256"],
+                                                    checkpoint_b=b["sha256"], exact=True, stage=stage))
+    else:
+        c.require(observation_identity == campaign["observation_identity"],
+                  "Prepared input/token/pixel/noise identities differ from the frozen historical campaign")
+        protocol.verify_switching(restore, adapter, lambda model, i: predict(model, *observations[i][:2])[0],
+                                  plan, root, observation_identity)
     for entry in plan["entries"]:
         out = root / entry["label"]
         out.mkdir(exist_ok=False)
@@ -252,7 +290,7 @@ def worker(transfer, stage, plan_path):
         for i, ((window, batch, identity), (q, raw, mask, common, held)) in enumerate(
                 zip(observations, targets, strict=True), 1):
             if i % 32 == 1:
-                gpu_guard(plan["gpu"], own_pid=os.getpid(), min_free=0)
+                runtime_gpu()
             pnorm, elapsed = predict(model, window, batch)
             pred = decode_joint_targets(pnorm, q, data["mean"], data["std"])
             stats.append(dict(window=window, input_sha256=identity, noise_sha256=noise_hash[window["seed"]],
@@ -265,6 +303,8 @@ def worker(transfer, stage, plan_path):
                                 sample_index=window["sample_index"], seed=window["seed"])
             hashes[path.name] = c.sha(path)
             predictions.append(pred)
+            if protocol is not None and (i == 1 or i % 32 == 0 or i == len(observations)):
+                print(f"PREDICTIONS {entry['label']} {i}/{len(observations)}", flush=True)
         q, raw, mask, common, held = zip(*targets, strict=True)
         report_metrics = summaries(predictions, q, raw, mask, common, held,
                                    [window["suite"] for window, _, _ in observations])
@@ -274,15 +314,39 @@ def worker(transfer, stage, plan_path):
             )
         report_metrics.update(timing_provenance=policy["timing"], fk="requires_calibrated_M1013_and_TCP_transform")
         c.exclusive_json(out / "metrics.json", dict(model=entry["label"], windows=stats, summary=report_metrics))
+        provenance = {} if protocol is None else dict(
+            continuation=protocol.result_binding(entry, campaign), attempt=plan["attempt"], gpu=plan["gpu"],
+            gpu_uuid=plan["gpu_uuid"], parity_sha256=c.sha(root / "parity.json"))
         c.exclusive_json(out / "audit.json", dict(
             schema="xr1-joint-expanded-val476-result-v2", stage=stage, new_checkpoint_sha256=entry["sha256"],
             representation=c.REPRESENTATION, windows=len(observations), sealed_test_opened=False,
             historical_token_pixel_parity=True, observation_identity=observation_identity,
             metrics_sha256=c.sha(out / "metrics.json"), prediction_sha256=hashes,
             peak_allocated=torch.cuda.max_memory_allocated(), peak_reserved=torch.cuda.max_memory_reserved(),
+            **provenance,
         ))
-        c.write_sidecar(out / "audit.json")
+        publish = c.write_sidecar if protocol is None else protocol.publish_sidecar
+        publish(out / "audit.json")
         print(f"EVALUATION_AUDIT=PASS {entry['label']} {stage}", flush=True)
+    if protocol is not None:
+        gpu = runtime_gpu()
+        metrics = dict(elapsed_seconds=time.monotonic() - started, gpu=plan["gpu"], gpu_uuid=plan["gpu_uuid"],
+                       startup_free_mib=startup_gpu["free_mib"], finish_free_mib=gpu["free_mib"],
+                       total_mib=gpu["total_mib"], peak_allocated=torch.cuda.max_memory_allocated(),
+                       peak_reserved=torch.cuda.max_memory_reserved(), checkpoints=len(plan["entries"]))
+        c.exclusive_json(root / "worker_summary.json", metrics)
+        protocol.publish_sidecar(root / "worker_summary.json")
+        print(f"WORKER_DONE {json.dumps(metrics, sort_keys=True)}", flush=True)
+
+
+def worker_env(uuid):
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES=uuid, HF_HOME=str(HF), HF_HUB_OFFLINE="1",
+               TRANSFORMERS_OFFLINE="1", HF_DATASETS_OFFLINE="1", TOKENIZERS_PARALLELISM="false",
+               MAX_LENGTH="12288", PYTHONUNBUFFERED="1", PYTHONDONTWRITEBYTECODE="1")
+    for key in ("XR1_DOOSAN_ZIP_CACHE_ROOT", "XR1_DOOSAN_OFFLINE_FRAME_ROOT", "HF_HUB_CACHE",
+                "HUGGINGFACE_HUB_CACHE", "TRANSFORMERS_CACHE"):
+        env.pop(key, None)
+    return env
 
 
 def run(transfer, stage, out, gpu_ids):
@@ -303,23 +367,17 @@ def run(transfer, stage, out, gpu_ids):
         for entry in {e["label"]: e for e in plan["entries"] + plan["parity"]}.values():
             with (root / f"{entry['label']}.checkpoint.sha256").open("x") as stream:
                 stream.write(f"{entry['sha256']}  {Path(entry['file']).name}\n")
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES=uuid, HF_HOME=str(HF), HF_HUB_OFFLINE="1",
-                   TRANSFORMERS_OFFLINE="1", HF_DATASETS_OFFLINE="1", TOKENIZERS_PARALLELISM="false",
-                   MAX_LENGTH="12288", PYTHONUNBUFFERED="1", PYTHONDONTWRITEBYTECODE="1")
-        for key in ("XR1_DOOSAN_ZIP_CACHE_ROOT", "XR1_DOOSAN_OFFLINE_FRAME_ROOT", "HF_HUB_CACHE",
-                    "HUGGINGFACE_HUB_CACHE", "TRANSFORMERS_CACHE"):
-            env.pop(key, None)
         with (root / "worker.log").open("x") as stream:
             children.append(subprocess.Popen(
                 [sys.executable, "-B", str(Path(__file__).resolve()), "worker", str(transfer), stage, str(file)],
-                env=env, stdout=stream, stderr=subprocess.STDOUT))
+                env=worker_env(uuid), stdout=stream, stderr=subprocess.STDOUT))
     status = [proc.wait() for proc in children]
     c.require(status == [0, 0], f"Persistent worker failed, inspect immutable result staging: {status}")
     results = {}
     for gpu in gpu_ids:
         parity = c.read(out / f"gpu-{gpu}" / "parity.json")
         c.require(parity["exact"] and parity["checkpoint_a"] == entries[0]["sha256"]
-                  and parity["checkpoint_b"] == entries[1]["sha256"], "Missing worker A-B-A receipt")
+                  and parity["checkpoint_b"] == entries[min(1, len(entries)-1)]["sha256"], "Missing worker A-B-A receipt")
     for i, entry in enumerate(entries):
         result = out / f"gpu-{gpu_ids[i%2]}" / entry["label"]
         audit = c.read(c.verify_sidecar(result / "audit.json"))
@@ -333,7 +391,8 @@ def run(transfer, stage, out, gpu_ids):
     c.exclusive_json(out / "comparison.json", {label: row["summary"] for label, row in results.items()})
     c.write_sidecar(out / "comparison.json")
     c.exclusive_json(out / "evaluation_receipt.json", dict(
-        schema="xr1-joint-expanded-eval-receipt-v2", stage=stage, cuda_workers=2, parity="exact_A_B_A",
+        schema="xr1-joint-expanded-eval-receipt-v2", stage=stage, cuda_workers=2,
+        parity="exact_A_B_A",
         candidates=len(entries), historical_checkpoint_runs=0, sealed_test_opened=False,
         observation_identity=next(iter(results.values()))["audit"]["observation_identity"],
         comparison_sha256=c.sha(out / "comparison.json"),

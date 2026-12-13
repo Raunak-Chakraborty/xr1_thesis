@@ -100,7 +100,7 @@ class DoosanJointJsonDataset(DoosanJsonDataset):
             {"from": "human", "value": "Robot state: <state>"},
             {"from": "gpt", "value": "".join(f"<a_{row}>" for row in rows) + "<score>"},
         ]
-        return {
+        payload = {
             "messages": self._messages(prompt["conversations"],
                                        self._augment(self._images(traj, views, frame))),
             "action": torch.from_numpy(action),
@@ -110,6 +110,10 @@ class DoosanJointJsonDataset(DoosanJsonDataset):
             "vlm_action_mask": torch.from_numpy(mask[rows].astype(np.int32)),
             "vlm_action_actual_length": len(rows),
         }
+        return self._training_payload(payload, index, traj, frame, raw)
+
+    def _training_payload(self, payload, index, traj, frame, raw):
+        return payload
 
 
 class DoosanJointValidationDataset:

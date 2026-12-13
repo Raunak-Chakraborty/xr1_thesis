@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import math
 import types
 from pathlib import Path
 
@@ -19,6 +18,7 @@ from mibot.models.runner.doosan_compact_runner import DoosanCompactRunner
 from mibot.utils.doosan_last_n import apply_last_n_policy
 from mibot.utils.doosan_fresh_optimizer import create_motion_optimizer, route_last_n
 from mibot.utils.doosan_replay import checkpoint_cursor, validate_cursor
+from mibot.utils.cosine_warmup import cosine_factor
 
 
 def _hash_keys(keys):
@@ -106,26 +106,6 @@ def install_motion_partial_state(runner, selected):
         compact_load, runner
     )
     runner.strict_loading = False
-
-
-def cosine_factor(step, warmup, total, floor=0.25):
-    """Relative multiplier, preserving different Muon/AdamW base LRs."""
-    if not (0 < warmup < total and 0 < floor <= 1):
-        raise ValueError('Bad LR schedule configuration')
-
-    if step < warmup:
-        return 0.1 + 0.9 * max(0, step) / warmup
-
-    progress = min(
-        1.0,
-        max(0.0, (step - warmup) / (total - warmup))
-    )
-
-    return floor + (
-        (1.0 - floor)
-        * 0.5
-        * (1 + math.cos(math.pi * progress))
-    )
 
 
 @MIMODEL.register_module()

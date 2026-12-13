@@ -1,0 +1,19 @@
+test_checkpoint_semantic_contract_and_receipt_rejection (test_joint_expanded_numpy.JointExpandedNumpyTests.test_checkpoint_semantic_contract_and_receipt_rejection) ... ok
+test_converter_absence_nonnominal_timing_and_terminal_conflict (test_joint_expanded_numpy.JointExpandedNumpyTests.test_converter_absence_nonnominal_timing_and_terminal_conflict) ... ok
+test_converter_object_proof_and_tamper (test_joint_expanded_numpy.JointExpandedNumpyTests.test_converter_object_proof_and_tamper) ... ok
+test_gap_before_and_at_release_preserves_only_aligned_source_label (test_joint_expanded_numpy.JointExpandedNumpyTests.test_gap_before_and_at_release_preserves_only_aligned_source_label) ... ok
+test_joint_walltime_and_checkpoint_reserve (test_joint_expanded_numpy.JointExpandedNumpyTests.test_joint_walltime_and_checkpoint_reserve) ... ok
+test_legacy_deploy_guard_rejects_expanded_joint_checkpoint (test_joint_expanded_numpy.JointExpandedNumpyTests.test_legacy_deploy_guard_rejects_expanded_joint_checkpoint) ... ok
+test_nonadjacent_target_and_invalid_anchor_do_not_create_supervision (test_joint_expanded_numpy.JointExpandedNumpyTests.test_nonadjacent_target_and_invalid_anchor_do_not_create_supervision) ... ok
+test_route_replacement_stops_on_nonidentical_reproduction (test_joint_expanded_numpy.JointExpandedNumpyTests.test_route_replacement_stops_on_nonidentical_reproduction) ... ok
+test_schedule_review_requires_exact_hash_and_approval (test_joint_expanded_numpy.JointExpandedNumpyTests.test_schedule_review_requires_exact_hash_and_approval) ... ok
+test_terminal_stationary_release_and_gap (test_joint_expanded_numpy.JointExpandedNumpyTests.test_terminal_stationary_release_and_gap) ... ok
+test_train_stats_population_constant_cell_and_terminal (test_joint_expanded_numpy.JointExpandedNumpyTests.test_train_stats_population_constant_cell_and_terminal) ... ok
+test_workstation_import_checks_both_pins_and_archive_members (test_joint_expanded_numpy.JointExpandedNumpyTests.test_workstation_import_checks_both_pins_and_archive_members) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.145s
+
+OK
+..............                                                           [100%]
+14 passed in 0.40s

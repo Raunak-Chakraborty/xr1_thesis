@@ -465,6 +465,8 @@ class xr1(nn.Module):
             )
             if "loss_endpoint" in extra:
                 loss = loss + extra["endpoint_weight"] * extra["loss_endpoint"]
+            if "loss_fk" in extra:
+                loss = loss + extra["fk_weight"] * extra["loss_fk"]
         return {
             **extra,
             "loss": loss,

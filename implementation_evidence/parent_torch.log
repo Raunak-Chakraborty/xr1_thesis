@@ -1,0 +1,11 @@
+test_checkpoint_a_b_a_and_cross_semantics (test_joint_expanded_torch.JointExpandedTorchTests.test_checkpoint_a_b_a_and_cross_semantics) ... ok
+test_direct_endpoint_reconstruction_and_no_summing (test_joint_expanded_torch.JointExpandedTorchTests.test_direct_endpoint_reconstruction_and_no_summing) ... ok
+test_frequency_no_gripper_and_complete_only_and_choice_safety (test_joint_expanded_torch.JointExpandedTorchTests.test_frequency_no_gripper_and_complete_only_and_choice_safety) ... ok
+test_invalid_nonfinite_zero_gradient_and_ramp (test_joint_expanded_torch.JointExpandedTorchTests.test_invalid_nonfinite_zero_gradient_and_ramp) ... ok
+test_observation_batch_cannot_leak_future_targets (test_joint_expanded_torch.JointExpandedTorchTests.test_observation_batch_cannot_leak_future_targets) ... ok
+test_qualified_meta_policy_fingerprints_and_routing (test_joint_expanded_torch.JointExpandedTorchTests.test_qualified_meta_policy_fingerprints_and_routing) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.067s
+
+OK

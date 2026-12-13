@@ -30,7 +30,7 @@ class QualificationStages:
 
     def enter(self, stage, capability):
         self.stage, self.capability = stage, capability
-        print(f"CPU_QUALIFICATION_STAGE {stage} capability={capability}", flush=True)
+        print(f"CPU_QUALIFICATION_STAGE {stage} peak_self_rss_kib={resource.getrusage(resource.RUSAGE_SELF).ru_maxrss} capability={capability}", flush=True)
 
     def failure(self, exc):
         return dict(status="FAIL", stage=self.stage, required_capability=self.capability,
@@ -195,15 +195,14 @@ def validate_pack(dm, parent_cfg, draws, out):
                        bounded_loader_batches=c.STEPS)
 
 
-def gradient_calibration(runner, batch, plan, validity, scales, out):
+def gradient_calibration(runner, probe, full_batch, plan, validity, scales, out):
     import random
     import torch
     from mibot.models.VLA.XR1_joint import xr1_joint_expanded
     from mibot.models.runner.doosan_joint_fk_runner import seed_update
     from mibot.utils.doosan_joint_validity import read_episode
-    from mibot.utils.expanded_flow import masked_flow_loss
     from mibot.utils.joint_fk_loss import AUX, CartesianObjective, ROWS, output_gradient_norm
-    from mibot.utils.doosan_motion_loss import motion_multipliers
+    from mibot.utils.joint_fk_cpu_reference import perturbation_context, perturbation_gradients
     from mibot.data.datasets.doosan_joint_dataset import episode_sample_targets
 
     model = runner.model.train()
@@ -215,13 +214,13 @@ def gradient_calibration(runner, batch, plan, validity, scales, out):
     # a different optimized operator path. Drop the reference graph immediately.
     with torch.autocast("cpu", dtype=torch.bfloat16):
         old = {k: v.detach() for k, v in xr1_joint_expanded.forward(
-            model, {k: v for k, v in batch.items() if k not in AUX}, return_loss=True).items()}
+            model, {k: v for k, v in probe.items() if k not in AUX}, return_loss=True).items()}
     old_rng = torch.random.get_rng_state()
     old_python = random.getstate()
     seed_update(0)
     model.calibration_capture = True
     with torch.autocast("cpu", dtype=torch.bfloat16):
-        new = model(batch, return_loss=True)
+        new = model(probe, return_loss=True)
     model.calibration_capture = False
     p.require(set(old) == set(new) and all(torch.equal(old[k], new[k]) for k in old)
               and torch.equal(old_rng, torch.random.get_rng_state()) and old_python == random.getstate(),
@@ -237,19 +236,13 @@ def gradient_calibration(runner, batch, plan, validity, scales, out):
                     fk_grad=output_gradient_norm(loss, velocity, retain_graph=False))
 
     cases = {"warm_start": measure(pred, new["loss_mse"], (noisy, timestep, mask, q, delta))}
-    del new, pred
+    del new, pred, noisy, timestep, action, mask, q, delta, old
+    gc.collect()
+    action, mask, q, delta = perturbation_context(full_batch, c.REPEAT)
 
     def perturb(normalized, valid, observation, raw, residual):
-        # t=0 and x_t=0 give v*=clean normalized target. Alternating signs
-        # exercise both directions with a deterministic nonzero joint residual.
-        sign = torch.where(torch.arange(6) % 2 == 0, 1, -1)
-        velocity = normalized.detach().float().clone()
-        velocity[:, :, :6] += residual * sign
-        velocity.requires_grad_()
-        focus = motion_multipliers(valid, prefix_length=0, profile=model.motion_focus_loss)
-        mse, _, _ = masked_flow_loss(velocity, normalized, valid, None, focus, [6, 17, 18, 19])
-        return measure(velocity, mse, (torch.zeros_like(velocity), velocity.new_zeros((len(velocity), 1, 1)),
-                                       valid, observation, raw))
+        return perturbation_gradients(objective, normalized, valid, observation, raw, residual,
+                                      model.motion_focus_loss)
 
     cases["small_residual"] = perturb(action, mask, q, delta, .01)
     cases["large_residual"] = perturb(action, mask, q, delta, 1.)
@@ -265,6 +258,8 @@ def gradient_calibration(runner, batch, plan, validity, scales, out):
     maximum = c.coefficient(cases)
     p.exclusive_json(out / "gradient_calibration.json", dict(
         cases=cases, maximum=maximum, train_only=True, quiet_identity=quiet,
+        warm_start_batch=c.CPU_PROBE_BATCH, perturbation_batch=c.BATCH, training_repeat=c.REPEAT,
+        warm_start_sample_identity=probe[AUX[2]][0].tolist(),
         perturbation_normalized={"small_residual": .01, "large_residual": 1., "quiet": .01},
         scope="output_velocity_weighted_flow_mse_and_balanced_cartesian_fk"))
     return maximum
@@ -278,17 +273,40 @@ def full_weight_gate(runner, dm, parent_cfg, draws, plan, validity, scales, out,
     from torch.utils.data import DataLoader
     from mibot.utils import joint_fk_checkpoint as ck
     from mibot.utils.tcp_expanded_policy import inventories
+    from mibot.utils.joint_fk_loss import AUX
+    from mibot.utils.joint_fk_cpu_reference import select_probe_slot, extract_packed_probe
 
     stages.enter("production_batch24_pack", "real offline processor, train cache, gloo and original batch24 loader")
     batch, proof = validate_pack(dm, parent_cfg, draws, out)
-    print("PRODUCTION_BATCH24_PACKED=PASS", flush=True)
+    slot = select_probe_slot(batch, c.BATCH)
+    probe = extract_packed_probe(batch, slot, c.BATCH)
+    # Independently re-run the real processor on the exact same real sample.
+    direct = dm.collate_fn([dm.train_set[int(draws[slot, 0])]])
+    p.require(set(direct) == set(probe) and all(
+        torch.equal(direct[k], probe[k]) if isinstance(probe[k], torch.Tensor) else direct[k] == probe[k]
+        for k in probe), "Extracted CPU sample differs from independently packed original sample")
+    del direct
+    identity = probe[AUX[2]][0].tolist()
+    p.require(identity == draws[slot, :4].tolist(), "CPU probe sample identity differs from first batch24")
+    p.exclusive_json(out / "production_batch24_pack.json", dict(
+        **proof, packed_batch=c.BATCH, probe_slot=slot, probe_identity=identity,
+        probe_repack_exact=True, probe_tokens=int(probe["input_ids"].shape[1]),
+        probe_views=int(probe["image_grid_thw"].shape[0])))
+    print(f"PRODUCTION_BATCH24_PACKED=PASS tokens={proof['packed_tokens']}; CPU_PROBE_BATCH=1 slot={slot} tokens={probe['input_ids'].shape[1]}", flush=True)
+    runner._cpu_qualification_probe_slot = slot
+    # Keep the actual batch24 only for small output-gradient calculations, not a full-model graph.
+    # Dataset/cache objects can be released before creating the full-weight model.
+    dm.train_set = None
+    gc.collect()
     stages.enter("released_model_and_selected_masters", "CPU allocation and released/Joint12k weight restore")
     runner.configure_model()
     p.require(all(t.device.type == "cpu" and t.dtype == (torch.float32 if t.requires_grad else torch.bfloat16)
                   for t in runner.model.parameters()), "CPU warm-start device or master dtype changed")
     print("FULL_RELEASED_CPU_WARM_START=PASS", flush=True)
-    stages.enter("full_weight_forward_and_fk_calibration", "real Qwen/DiT packed batch24 CPU forward and output gradients")
-    maximum = gradient_calibration(runner, batch, plan, validity, scales, out)
+    stages.enter("bounded_full_weight_forward_and_fk_calibration", "one real two-camera sample through full Qwen/DiT, plus batch24/repeat4 output gradient checks")
+    maximum = gradient_calibration(runner, probe, batch, plan, validity, scales, out)
+    del batch
+    gc.collect()
     expected_routes = {"muon_hidden_matrix": 147075072, "adamw_decay": 98113024, "adamw_no_decay": 46848}
     route_totals = {group: sum(np.prod(row["shape"]).item() for row in runner.policy_report["rows"]
                                if row["group"] == group) for group in expected_routes}
@@ -301,7 +319,8 @@ def full_weight_gate(runner, dm, parent_cfg, draws, plan, validity, scales, out,
         def on_train_batch_start(self, trainer, model, batch, batch_idx):
             p.require(trainer.strategy.root_device.type == "cpu" and trainer.precision == "bf16-mixed"
                       and trainer.world_size == 1, "CPU Lightning strategy or precision drift")
-            stages.enter(f"{model.recipe['run_id']}_forward", "real BF16 batch24 loss and diagnostic kernels on CPU")
+            p.require(batch["action"].shape == (c.CPU_PROBE_BATCH, 30, 60), "Unexpected full-weight CPU probe batch")
+            stages.enter(f"{model.recipe['run_id']}_forward", "real BF16 single-sample loss and diagnostic kernels on CPU")
 
         def on_before_backward(self, trainer, model, loss):
             stages.enter(f"{model.recipe['run_id']}_backward", "real CPU mixed-precision backbone and DiT gradients")
@@ -333,8 +352,8 @@ def full_weight_gate(runner, dm, parent_cfg, draws, plan, validity, scales, out,
                           callbacks=[Capture()], plugins=[LightningEnvironment()], enable_checkpointing=False, enable_progress_bar=False,
                           gradient_clip_val=1., gradient_clip_algorithm="norm", num_sanity_val_steps=0,
                           default_root_dir=str(out), enable_model_summary=False)
-        loader = DataLoader([batch], batch_size=None, collate_fn=dict)
-        print(f"FULL_WEIGHT_CPU_TRAINER_START {run_id}", flush=True)
+        loader = DataLoader([probe], batch_size=None, collate_fn=dict)
+        print(f"FULL_WEIGHT_CPU_TRAINER_START {run_id} batch=1", flush=True)
         trainer.fit(runner, train_dataloaders=loader)
         stages.enter(f"{run_id}_checkpoint", "compact CPU checkpoint, optimizer buffers, counters and exact restore")
         with TemporaryDirectory(dir=out) as scratch:
@@ -367,6 +386,7 @@ def full_weight_gate(runner, dm, parent_cfg, draws, plan, validity, scales, out,
         del trainer, loader
         gc.collect()
         print(f"FULL_WEIGHT_CPU_TRAINER_PASS {run_id}", flush=True)
+    del runner._cpu_qualification_probe_slot
     stages.enter("optimizer_contract", "exact pinned backend source, routing, defaults and peak rates")
     parent_opt = p.read(c.PARENT_RECEIPT.parent / "optimizer_contract.json")
     expected = copy.deepcopy(parent_opt)
@@ -375,7 +395,9 @@ def full_weight_gate(runner, dm, parent_cfg, draws, plan, validity, scales, out,
     p.require(runner.optimizer_spec == expected, "Pinned optimizer settings differ beyond the declared peak learning rates")
     p.exclusive_json(out / "optimizer_contract.json", runner.optimizer_spec)
     p.exclusive_json(out / "production_cpu.json", dict(
-        status="PASS", full_released_weights=True, batch=24, selected_gradients_each_variant=75,
+        status="PASS", full_released_weights=True, batch=c.CPU_PROBE_BATCH, packed_batch=c.BATCH,
+        scope=c.CPU_GATE_SCOPE, gpu_full_batch24_qualified=False, gpu_full_batch24_first_update_required=True,
+        probe_slot=slot, probe_identity=identity, selected_gradients_each_variant=75,
         exact_zero_scalar_parity=True, runs=runs, checkpoint_schema_probes=checkpoints,
         peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         **proof))

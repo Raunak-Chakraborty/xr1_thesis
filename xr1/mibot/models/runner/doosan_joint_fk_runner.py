@@ -105,6 +105,11 @@ class DoosanJointFKRunner(DoosanCompactRunner):
         seed_update(step)
         rows = self.spec["draws"][step*c.BATCH:(step+1)*c.BATCH]
         identities = batch["fk_sample_identity"].detach().cpu().numpy()
+        probe_slot = getattr(self, "_cpu_qualification_probe_slot", None)
+        if probe_slot is not None:
+            from mibot.utils.joint_fk_cpu_reference import cpu_probe_rows
+            rows = cpu_probe_rows(rows, probe_slot, step=step, device=self.device.type,
+                                  cuda_visible=os.getenv("CUDA_VISIBLE_DEVICES"), cuda_available=torch.cuda.is_available())
         require(np.array_equal(identities, rows[:, :4]), "Live batch identity differs from parent draw segment")
         objective = self.model.endpoint_objective
         objective.step = c.PARENT_STEP + step
@@ -126,7 +131,7 @@ class DoosanJointFKRunner(DoosanCompactRunner):
         result = {name: value if name == "loss" else value.detach() for name, value in output.items()}
         result["fk_enabled"] = result["loss"].new_tensor(float(active))
         metrics = {f"train/{name}": value.detach().float() for name, value in result.items()}
-        self.log_dict(metrics, on_step=True, on_epoch=False, batch_size=c.BATCH)
+        self.log_dict(metrics, on_step=True, on_epoch=False, batch_size=len(rows))
         return result
 
     def loss_diagnostics(self, output):

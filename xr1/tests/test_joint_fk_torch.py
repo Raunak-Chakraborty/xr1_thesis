@@ -330,3 +330,141 @@ class CPUReferenceOperatorTests(unittest.TestCase):
         self.assertTrue(torch.equal(b, 2*a))
         (a.float().sum() + b.float().sum()).backward()
         self.assertTrue(torch.isfinite(q.grad).all() and torch.isfinite(k.grad).all())
+
+
+class BoundedCPUProbeTests(unittest.TestCase):
+    @staticmethod
+    def packed_fixture():
+        from mibot.utils.joint_fk_loss import AUX
+        n = c.BATCH
+        lengths = torch.arange(n, dtype=torch.int32) % 4 + 8
+        offsets = torch.cat((torch.zeros(1, dtype=torch.int32), lengths.cumsum(0, dtype=torch.int32)))
+        grids = torch.tensor([[1, 1, i % 3 + 1] for i in range(2*n)])
+        n_patches = int(grids.prod(-1).sum())
+        action = torch.arange(n*30*60, dtype=torch.float32).reshape(n, 30, 60) / 10000
+        mask = torch.zeros_like(action, dtype=torch.int32)
+        mask[..., :7] = 1
+        mask[0, 7:, :6] = 0  # first sample cannot be a full-motion probe
+        choice_rows = mask.bool().any(-1)
+        raw = torch.arange(n*3*6, dtype=torch.float64).reshape(n, 3, 6)/1000
+        raw[1] = 0  # second sample is stationary
+        return dict(input_ids=torch.arange(int(offsets[-1]))[None],
+                    position_ids=torch.arange(3*int(offsets[-1])).reshape(3, 1, -1),
+                    cu_seq_lens_q=offsets, cu_seq_lens_k=offsets.clone(),
+                    max_length_q=int(lengths.max()), max_length_k=int(lengths.max()),
+                    action_segments=torch.stack((offsets[:-1], offsets[1:]), -1).long(),
+                    action_vlm_condition_segments=torch.stack((offsets[:-1], offsets[1:]-1), -1).long(),
+                    image_grid_thw=grids, pixel_values=torch.arange(n_patches*4).reshape(-1,4).float(),
+                    action=action, action_mask=mask, state=torch.arange(n*60).reshape(n,1,60).float(),
+                    vlm_action_actual_length=choice_rows.sum(1), vlm_action_target=action[choice_rows],
+                    vlm_action_mask=mask[choice_rows], **{
+                        AUX[0]:torch.arange(n*6,dtype=torch.float64).reshape(n,6)/100,
+                        AUX[1]:raw, AUX[2]:torch.arange(n*4).reshape(n,4)})
+
+    def test_select_extract_all_slots_and_negative_guards(self):
+        from mibot.utils.joint_fk_cpu_reference import select_probe_slot, extract_packed_probe, cpu_probe_rows
+        from mibot.utils.joint_fk_loss import AUX
+        batch = self.packed_fixture()
+        self.assertEqual(select_probe_slot(batch), 2)
+        for slot in range(c.BATCH):
+            probe = extract_packed_probe(batch, slot)
+            start,end = batch["action_segments"][slot].tolist()
+            self.assertTrue(torch.equal(probe["input_ids"], batch["input_ids"][:, start:end]))
+            self.assertTrue(torch.equal(probe["position_ids"], batch["position_ids"][:,:,start:end]))
+            self.assertEqual(probe["cu_seq_lens_q"].tolist(), [0,end-start])
+            self.assertEqual(probe["action_segments"].tolist(), [[0,end-start]])
+            self.assertEqual(probe["action_vlm_condition_segments"].tolist(), [[0,end-start-1]])
+            patch_begin = int(batch["image_grid_thw"][:slot*2].prod(-1).sum())
+            patch_end = int(batch["image_grid_thw"][:(slot+1)*2].prod(-1).sum())
+            self.assertTrue(torch.equal(probe["pixel_values"], batch["pixel_values"][patch_begin:patch_end]))
+            self.assertTrue(torch.equal(probe[AUX[2]], batch[AUX[2]][slot:slot+1]))
+            self.assertEqual(len(probe["vlm_action_target"]), int(batch["vlm_action_actual_length"][slot]))
+        broken = dict(batch, pixel_values=batch["pixel_values"][:-1])
+        with self.assertRaisesRegex(ValueError, "patch count"):
+            extract_packed_probe(broken, 2)
+        broken = dict(batch, action_segments=batch["action_segments"].flip(0))
+        with self.assertRaisesRegex(ValueError, "segments"):
+            extract_packed_probe(broken, 2)
+        rows = np.arange(c.BATCH*6).reshape(c.BATCH,6)
+        np.testing.assert_array_equal(cpu_probe_rows(rows, 2, step=0, device="cpu", cuda_visible="", cuda_available=False), rows[2:3])
+        for changes in (dict(step=1), dict(device="cuda"), dict(cuda_visible="0"), dict(cuda_available=True)):
+            kwargs = dict(step=0, device="cpu", cuda_visible="", cuda_available=False) | changes
+            with self.assertRaises(RuntimeError):
+                cpu_probe_rows(rows, 2, **kwargs)
+
+    def test_actual_production_collator_code_with_fixture_processor(self):
+        # Execute the real collator even on a laptop without Transformers.
+        # Only the processor boundary is a synthetic fixture; no model/weights.
+        import importlib.util
+        import sys
+        from pathlib import Path
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from mibot.utils.joint_fk_cpu_reference import extract_packed_probe
+        from mibot.utils.joint_fk_loss import AUX
+
+        class Processor:
+            tokenizer = SimpleNamespace(convert_tokens_to_ids=lambda _: [151669,151670,151671,151730])
+            image_processor = SimpleNamespace(merge_size=1)
+
+            def apply_chat_template(self, messages, **kwargs):
+                slot = messages[0]["slot"]
+                grids = torch.tensor([[1, 1, slot % 3 + 1], [1, 1, (slot+1) % 4 + 1]])
+                counts = grids.prod(-1).tolist()
+                tokens = [151644] + [151655]*counts[0] + [151644] + [151655]*counts[1]
+                tokens += [151644, 151670, 151644, 151671, 151672, 151669]
+                pixels = torch.arange(sum(counts)*4).reshape(-1,4).float()+slot*100
+                return dict(input_ids=torch.tensor([tokens]), pixel_values=pixels, image_grid_thw=grids)
+
+        path = Path(__file__).resolve().parents[1] / "mibot/data/collate/custom_collate.py"
+        spec = importlib.util.spec_from_file_location("cpu_probe_real_collator_fixture", path)
+        mod = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {"transformers": SimpleNamespace(
+                AutoProcessor=SimpleNamespace(from_pretrained=lambda *a, **k: Processor()))}):
+            spec.loader.exec_module(mod)
+            pack = mod.CustomCollate(strict_samples=True, expected_views=2)
+        fixture = self.packed_fixture()
+        samples = []
+        for i in range(c.BATCH):
+            action, mask = fixture["action"][i], fixture["action_mask"][i]
+            valid = mask.bool().any(-1)
+            samples.append(dict(messages=[{"slot": i}], action=action, action_mask=mask,
+                                state=fixture["state"][i], vlm_action_target=action[valid],
+                                vlm_action_mask=mask[valid], vlm_action_actual_length=int(valid.sum()),
+                                **{k:fixture[k][i] for k in AUX}))
+        full = pack(samples)
+        for slot in range(c.BATCH):
+            single, direct = extract_packed_probe(full, slot), pack([samples[slot]])
+            self.assertEqual(set(single), set(direct))
+            for k, v in direct.items():
+                if isinstance(v, torch.Tensor):
+                    self.assertTrue(torch.equal(v, single[k]), k)
+                else:
+                    self.assertEqual(v, single[k], k)
+
+    def test_batch24_repeat4_real_shape_output_objective_gradients(self):
+        from mibot.utils.joint_fk_cpu_reference import perturbation_context, perturbation_gradients
+        from mibot.utils.joint_fk_loss import AUX, output_gradient_norm
+        from mibot.utils.expanded_flow import masked_flow_loss
+        from mibot.utils.doosan_motion_loss import motion_multipliers, validate_motion_profile
+        batch = self.packed_fixture()
+        action, mask, q, raw = perturbation_context(batch)
+        self.assertEqual(tuple(action.shape), (96,30,60))
+        self.assertEqual(action.dtype, torch.bfloat16)
+        self.assertTrue(torch.equal(q[8:12], batch[AUX[0]][2:3].expand(4,-1)))
+        obj = CartesianObjective(chain_fixture(), torch.zeros(30,60), torch.ones(30,60),
+                                 dict(position=[.1]*3, orientation=[.1]*3), .05)
+        for error in (.01, 1.):
+            measured = perturbation_gradients(obj, action, mask, q, raw, error,
+                                              validate_motion_profile(c.parent.MOTION))
+            self.assertTrue(all(math.isfinite(x) and x > 0 for x in measured.values()))
+            v = action.float().clone()
+            v[:, :, :6] += error
+            v.requires_grad_()
+            focus = motion_multipliers(mask, prefix_length=0, profile=validate_motion_profile(c.parent.MOTION))
+            mse, frequency, _ = masked_flow_loss(v, action, mask, None, focus, [6,17,18,19])
+            fk = obj(torch.zeros_like(v), v.new_zeros((len(v),1,1)), v, mask, q, raw, 0)["loss_fk"]
+            self.assertGreater(output_gradient_norm(.5*mse, v), 0)
+            self.assertGreater(output_gradient_norm(fk, v), 0)
+            (.5*mse + frequency + .05*fk).backward()
+            self.assertTrue(torch.isfinite(v.grad).all())

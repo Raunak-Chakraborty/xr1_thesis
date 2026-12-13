@@ -28,6 +28,10 @@ START, END, POPULATION = 288000, 768000, 1158816
 PARENT_DATA_STEPS = parent.STEPS
 if PARENT_DATA_STEPS * BATCH != POPULATION or END - START != STEPS * BATCH:
     raise RuntimeError("Parent population or continuation length drift")
+# CPU activation memory is not comparable to the H100 fused-attention path.
+# Only the CPU qualification model probe is bounded to one real sample.
+CPU_PROBE_BATCH = 1
+CPU_GATE_SCOPE = "real_batch24_pack_full_weight_single_sample_cpu_and_batch24_output_gradient_checks"
 CHECKPOINT_STEPS = tuple(range(SAVE_EVERY, STEPS + 1, SAVE_EVERY))
 RESERVE = 1200
 GPU_RESOURCES = dict(account="thes2452", partition="c23g", nodes=1, ntasks=1,
@@ -68,7 +72,7 @@ COMMON_FILES = {
     "segment_draws.npy", "fk_scales.json", "gradient_calibration.json", "production_cpu.json",
     "coverage.json", "measured_fk_qualification.json", "calibration.json", "parent_verification.json",
     "environment.json", "cache_validation.json", "cpu_operator_backend.json", "mean.npy", "std.npy", "q01.npy", "q99.npy",
-    "parent_recipe.json", "qualification.json", "effective_config-joint-control-001.json",
+    "parent_recipe.json", "qualification.json", "production_batch24_pack.json", "effective_config-joint-control-001.json",
     "effective_config-joint-fk-001.json",
 }
 
@@ -177,7 +181,10 @@ def validate_common(common_path, approved_source, *, check_source=True):
                    "Wrong inherited action contract")
     calibration = parent.read(path.parent / "gradient_calibration.json")
     maximum = coefficient(calibration["cases"])
-    parent.require(calibration["maximum"] == maximum and calibration["train_only"] is True,
+    parent.require(calibration["maximum"] == maximum and calibration["train_only"] is True
+                   and calibration["warm_start_batch"] == CPU_PROBE_BATCH
+                   and calibration["perturbation_batch"] == BATCH
+                   and calibration["training_repeat"] == REPEAT,
                    "Calibration coefficient or scope drift")
     backend = parent.read(path.parent / "cpu_operator_backend.json")
     parent.require(backend == dict(cpu_operator_backend="reference_torch_cpu", gpu_liger_qualified=False,
@@ -185,7 +192,16 @@ def validate_common(common_path, approved_source, *, check_source=True):
                                   scope="full_weight_cpu_reference_not_cuda_parity"),
                    "Missing explicit CPU reference operator qualification boundary")
     gate = parent.read(path.parent / "production_cpu.json")
-    parent.require(gate["status"] == "PASS" and gate["full_released_weights"] is True and gate["batch"] == BATCH
+    pack = parent.read(path.parent / "production_batch24_pack.json")
+    parent.require(gate["status"] == "PASS" and gate["full_released_weights"] is True
+                   and gate["scope"] == CPU_GATE_SCOPE and gate["batch"] == CPU_PROBE_BATCH
+                   and gate["packed_batch"] == BATCH and gate["gpu_full_batch24_qualified"] is False
+                   and gate["gpu_full_batch24_first_update_required"] is True
+                   and gate["probe_identity"] == calibration["warm_start_sample_identity"]
+                   and gate["probe_identity"] == pack["probe_identity"]
+                   and 0 <= gate["probe_slot"] < BATCH and gate["probe_slot"] == pack["probe_slot"]
+                   and pack["packed_batch"] == BATCH and pack["original_payload_exact"] is True
+                   and pack["probe_repack_exact"] is True and pack["positions_sha256"] == SEGMENT["positions_sha256"]
                    and gate["selected_gradients_each_variant"] == 75 and gate["exact_zero_scalar_parity"] is True
                    and gate["positions_sha256"] == SEGMENT["positions_sha256"]
                    and gate["dataset_population_steps"] == PARENT_DATA_STEPS
@@ -193,7 +209,7 @@ def validate_common(common_path, approved_source, *, check_source=True):
                    and gate["bounded_loader_batches"] == STEPS
                    and gate["original_payload_exact"] is True
                    and set(gate["runs"]) == set(gate["checkpoint_schema_probes"]) == set(VARIANTS),
-                   "Missing full-weight production CPU gate or bounded-loader verification")
+                   "Missing bounded full-weight CPU probe, real batch24 packing or bounded-loader verification")
     segment = parent.read(path.parent / "segment.json")
     parent.require(all(segment[key] == expected for key, expected in SEGMENT.items())
                    and segment["previous_prefix"] == PREVIOUS_SEGMENT
@@ -201,7 +217,9 @@ def validate_common(common_path, approved_source, *, check_source=True):
                    and segment["loader_batches"] == STEPS
                    and segment["permutation"] == PERMUTATION and segment["candidate_sha256"] == CANDIDATE_SHA
                    and (segment["start"], segment["end"], segment["draw_count"]) == (START, END, END - START)
-                   and segment["file_sha256"] == common["files"]["segment_draws.npy"], "Wrong parent sampler segment")
+                   and segment["file_sha256"] == common["files"]["segment_draws.npy"]
+                   and segment["first_batch"][gate["probe_slot"]][:4] == gate["probe_identity"],
+                   "Wrong parent sampler segment or CPU probe sample identity")
     measured = parent.read(path.parent / "measured_fk_qualification.json")
     coverage = parent.read(path.parent / "coverage.json")
     parent.require(measured["schema"] == "xr1_measured_fk_qualification_v1"

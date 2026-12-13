@@ -123,6 +123,10 @@ def build_callback(root, runner, recipe, prepared, marker, started):
                           f"Frozen released witness drift: {name}")
 
         def on_train_batch_start(self, trainer, model, batch, batch_idx):
+            p.require(batch["action"].shape == (c.BATCH, 30, 60)
+                      and batch["image_grid_thw"].shape[0] == c.BATCH * 2
+                      and getattr(model, "_cpu_qualification_probe_slot", None) is None,
+                      "Production H100 requires real batch24 with 48 views; CPU probe forbidden")
             if self.request_stop(trainer):
                 return -1
             if self.first is None:

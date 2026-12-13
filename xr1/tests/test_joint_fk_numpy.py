@@ -53,7 +53,7 @@ class ReceiptTests(unittest.TestCase):
             converter_sha=action["converter_sha256"], normalization=action["normalization_sha256"], review_sha=SHA)
         self.segment = dict(start=c.START, end=c.END, draw_count=c.END-c.START, candidate_sha256=c.CANDIDATE_SHA,
                             permutation=c.PERMUTATION, previous_prefix=dict(c.PREVIOUS_SEGMENT), loader_batches=c.STEPS,
-                            per_2k=[{}] * len(c.CHECKPOINT_STEPS))
+                            per_2k=[{}] * len(c.CHECKPOINT_STEPS), first_batch=[[i, i, 0, i, 0, 0] for i in range(c.BATCH)])
         for name in c.COMMON_FILES:
             (self.root / name).write_bytes(b"synthetic fixture")
         self.segment.update(c.SEGMENT, file_sha256=p.sha(self.root / "segment_draws.npy"))
@@ -63,15 +63,22 @@ class ReceiptTests(unittest.TestCase):
         json_file(self.root / "cpu_operator_backend.json", dict(
             cpu_operator_backend="reference_torch_cpu", gpu_liger_qualified=False,
             rmsnorm_rope_forward_backward="PASS", scope="full_weight_cpu_reference_not_cuda_parity"))
+        json_file(self.root / "production_batch24_pack.json", dict(
+            packed_batch=c.BATCH, original_payload_exact=True, probe_repack_exact=True,
+            positions_sha256=c.SEGMENT["positions_sha256"], probe_slot=0, probe_identity=[0, 0, 0, 0]))
         json_file(self.root / "production_cpu.json", dict(
-            status="PASS", full_released_weights=True, batch=24, selected_gradients_each_variant=75,
+            status="PASS", full_released_weights=True, batch=c.CPU_PROBE_BATCH, packed_batch=c.BATCH,
+            scope=c.CPU_GATE_SCOPE, gpu_full_batch24_qualified=False, gpu_full_batch24_first_update_required=True,
+            probe_slot=0, probe_identity=[0, 0, 0, 0], selected_gradients_each_variant=75,
             exact_zero_scalar_parity=True, positions_sha256=c.SEGMENT["positions_sha256"],
             dataset_population_steps=c.PARENT_DATA_STEPS, dataset_population_draws=c.POPULATION,
             bounded_loader_batches=c.STEPS, original_payload_exact=True,
             runs=dict.fromkeys(c.VARIANTS), checkpoint_schema_probes=dict.fromkeys(c.VARIANTS)))
         self.rows = {x: dict(weighted_mse_grad=2., fk_grad=4.) for x in
                      ("warm_start", "small_residual", "large_residual", "quiet")}
-        json_file(self.root / "gradient_calibration.json", dict(cases=self.rows, maximum=.05, train_only=True))
+        json_file(self.root / "gradient_calibration.json", dict(cases=self.rows, maximum=.05, train_only=True,
+                  warm_start_batch=c.CPU_PROBE_BATCH, perturbation_batch=c.BATCH, training_repeat=c.REPEAT,
+                  warm_start_sample_identity=[0, 0, 0, 0]))
         json_file(self.root / "measured_fk_qualification.json", dict(
             schema="xr1_measured_fk_qualification_v1", status="PASS", tolerances=c.TOLERANCES,
             calibration_sha256=p.sha(self.root / "calibration.json"),
@@ -88,6 +95,19 @@ class ReceiptTests(unittest.TestCase):
         for name in c.VARIANTS:
             (self.root / name).mkdir()
         self.refresh()
+
+    def test_cpu_scope_rejects_fake_batch24_or_missing_gpu_gate(self):
+        gate = self.root / "production_cpu.json"
+        original = p.read(gate)
+        for changes in (dict(batch=24), dict(gpu_full_batch24_qualified=True),
+                        dict(gpu_full_batch24_first_update_required=False), dict(probe_identity=[9, 9, 9, 9])):
+            json_file(gate, original | changes)
+            self.refresh()
+            with self.assertRaises(RuntimeError):
+                self.validate()
+        json_file(gate, original)
+        self.refresh()
+        self.validate()
 
     def refresh(self):
         json_file(self.root / "segment.json", self.segment)

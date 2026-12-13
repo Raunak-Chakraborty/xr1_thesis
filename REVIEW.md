@@ -49,7 +49,7 @@ Train-population scale estimates include stationary anchors and use the per-hori
 
 The proposed shared CPU job requests 16 CPUs, 192G host memory and 04:00:00 on `c23ms`. It scans the qualified population, verifies the extended replay, prepares the real batch24 and builds the released model once. Each variant must execute a full-weight CPU Lightning optimizer step with all 75 FP32 gradients, a fresh pinned Muon/AdamW optimizer, unchanged frozen weights and a compact checkpoint validation. The first optimizer is released before the second variant. The job reports stage, required capability, exception and peak RSS. The same source invokes both real framework suites and writes two finalized receipts after common qualification succeeds.
 
-The laptop passed a small CPU BF16 SDPA backward and FP32 FFT probe. The next probe hit `ModuleNotFoundError: mmengine` at the production Qwen import. Liger RMSNorm and rotary are called directly by the released Qwen path. The staged gate probes both real BF16 CPU forward/backward operators before scanning the population. Support in the installed CLAIX Liger build, packed batch24 activation and attention memory, and full-weight CPU optimizer execution remain unverified. The approved CPU allocation must establish those capabilities.
+The laptop passed a small CPU BF16 SDPA backward and FP32 FFT probe. The next probe hit `ModuleNotFoundError: mmengine` at the production Qwen import. Liger RMSNorm and rotary are called directly by the released Qwen path. The earlier staged gate attempted to probe the CUDA-oriented operators on CPU. The recovery amendment below explicitly qualifies CPU reference operators instead; full-weight CPU activation memory, attention memory and optimizer execution remain unverified. CUDA Liger is not qualified by the CPU job.
 
 ## VAL476 and evidence
 
@@ -73,3 +73,7 @@ A full 20-checkpoint evaluation produces 9,520 VAL476 predictions. Archived Join
 | Legacy experimental launch suite | Blocked by absent `scripts/claix_b24_launch.py` |
 
 Production CPU qualification, H100 throughput and training telemetry, and real dual-GPU prediction parity and measured-Cartesian results await their respective runtimes and assets. The laptop has neither the released weights nor the Joint12k checkpoint bytes. See the [runbook](RUNBOOK.md) for staging and recovery commands and the [test inventory](implementation_evidence/test_inventory.json) for local evidence.
+
+## CPU qualification recovery after job 6528827
+
+The archived failure is `ModuleNotFoundError: scipy` before model/kernel qualification. FK provenance now uses the existing NumPy rotation-vector implementation, fixed-axis URDF XYZ rotations and the SO(3) chordal mean via SVD. No dependency is installed into the shared environment. The full-weight independent CPU gate uses explicit CPU-only Torch reference RMSNorm/RoPE operators in its own process. It still checks real batch24 inputs, the actual warm start, both full-model objectives, finite gradients and fresh optimizer steps. This is not qualification of the original Liger CUDA kernels or bitwise CPU/GPU parity; the H100 jobs use the untouched original Qwen/Liger module and first64 real-training telemetry. The CPU operator backend evidence is mandatory and hash-bound. Original GPU architecture, learning rates, sampler, precision and walltimes are unchanged.

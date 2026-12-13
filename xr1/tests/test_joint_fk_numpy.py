@@ -41,6 +41,9 @@ class ReceiptTests(unittest.TestCase):
         patcher = patch.object(c, "SEGMENT", {k: self.segment[k] for k in c.SEGMENT})
         patcher.start()
         self.addCleanup(patcher.stop)
+        json_file(self.root / "cpu_operator_backend.json", dict(
+            cpu_operator_backend="reference_torch_cpu", gpu_liger_qualified=False,
+            rmsnorm_rope_forward_backward="PASS", scope="full_weight_cpu_reference_not_cuda_parity"))
         json_file(self.root / "production_cpu.json", dict(
             status="PASS", full_released_weights=True, batch=24, selected_gradients_each_variant=75,
             exact_zero_scalar_parity=True, positions_sha256=c.SEGMENT["positions_sha256"],

@@ -52,23 +52,30 @@ def probe_cpu_kernels(stages):
     p.require(torch.isfinite(x.grad).all().item(), "Nonfinite CPU SDPA/FFT gradient")
 
     stages.enter("import_cpu_qwen_liger", "production Transformers, Qwen3VL and installed Liger modules")
-    from mibot.models.VLM.qwen3vl import Qwen3VLTextRMSNorm, apply_rotary_pos_emb
+    from mibot.models.VLM import qwen3vl
+    from mibot.utils.joint_fk_cpu_reference import CPUReferenceRMSNorm, cpu_reference_rope
+    p.require(not torch.cuda.is_available() and os.environ.get("CUDA_VISIBLE_DEVICES") == "",
+              "CPU reference backend must not be installed in a CUDA process")
+    qwen3vl.Qwen3VLTextRMSNorm = CPUReferenceRMSNorm
+    qwen3vl.apply_rotary_pos_emb = cpu_reference_rope
+    Qwen3VLTextRMSNorm = qwen3vl.Qwen3VLTextRMSNorm
+    apply_rotary_pos_emb = qwen3vl.apply_rotary_pos_emb
 
-    stages.enter("cpu_liger_rms_norm", "the production Liger RMSNorm CPU BF16 forward and backward")
+    stages.enter("cpu_reference_rms_norm", "Torch reference RMSNorm CPU BF16 forward and backward")
     x = x.detach().to(torch.bfloat16).requires_grad_()
     with torch.autocast("cpu", dtype=torch.bfloat16):
         norm = Qwen3VLTextRMSNorm(16, eps=1e-6).to(device="cpu", dtype=torch.bfloat16)
         norm(x).float().sum().backward()
-    p.require(torch.isfinite(x.grad).all().item(), "Nonfinite CPU Liger RMSNorm gradient")
+    p.require(torch.isfinite(x.grad).all().item(), "Nonfinite CPU reference RMSNorm gradient")
 
-    stages.enter("cpu_liger_rotary", "the production Liger rotary embedding CPU BF16 forward and backward")
+    stages.enter("cpu_reference_rotary", "Torch reference RoPE CPU BF16 forward and backward")
     query = x.detach().clone().requires_grad_()
     key = x.detach().clone().requires_grad_()
     angle = torch.linspace(-1, 1, 128).reshape(1, 8, 16)
     with torch.autocast("cpu", dtype=torch.bfloat16):
         q, k = apply_rotary_pos_emb(query, key, angle.cos().bfloat16(), angle.sin().bfloat16())
         (q.float().sum() + k.float().sum()).backward()
-    p.require(all(torch.isfinite(t.grad).all().item() for t in (query, key)), "Nonfinite CPU Liger rotary gradient")
+    p.require(all(torch.isfinite(t.grad).all().item() for t in (query, key)), "Nonfinite CPU reference RoPE gradient")
 
 def verify_live_parent(*, original_validator=False):
     p.require(p.sha(p.BASE) == p.BASE_SHA and p.sha(c.PARENT_CKPT) == c.PARENT_SHA,
@@ -387,6 +394,9 @@ def qualify(output, source, handoff):
         c.verify_source(c.ROOT, source)
         c.validate_specs()
         probe_cpu_kernels(stages)
+        p.exclusive_json(output / "cpu_operator_backend.json", dict(
+            cpu_operator_backend="reference_torch_cpu", gpu_liger_qualified=False,
+            rmsnorm_rope_forward_backward="PASS", scope="full_weight_cpu_reference_not_cuda_parity"))
         stages.enter("original_parent_validator", "untouched parent validator and actual released and Joint12k bytes")
         receipt = verify_live_parent(original_validator=True)
         parent_dir = c.PARENT_RECEIPT.parent
@@ -451,7 +461,7 @@ def qualify(output, source, handoff):
         gc.collect()
         stages.enter("environment_and_cpu_suites", "installed framework dependencies and all required CPU suites")
         versions = {name: importlib.metadata.version(name) for name in
-                    ("torch", "lightning", "transformers", "mmengine", "liger_kernel", "numpy", "scipy")}
+                    ("torch", "lightning", "transformers", "mmengine", "liger_kernel", "numpy")}
         p.exclusive_json(output / "environment.json", dict(
             versions=versions, python=sys.version, threads=torch.get_num_threads(),
             optimizer_backend_sha256=optimizer_backend,

@@ -63,7 +63,7 @@ COMMON_FILES = {
     "effective_config.json", "policy_inventories.json", "optimizer_contract.json", "segment.json",
     "segment_draws.npy", "fk_scales.json", "gradient_calibration.json", "production_cpu.json",
     "coverage.json", "measured_fk_qualification.json", "calibration.json", "parent_verification.json",
-    "environment.json", "cache_validation.json", "mean.npy", "std.npy", "q01.npy", "q99.npy",
+    "environment.json", "cache_validation.json", "cpu_operator_backend.json", "mean.npy", "std.npy", "q01.npy", "q99.npy",
     "parent_recipe.json", "qualification.json", "effective_config-joint-control-001.json",
     "effective_config-joint-fk-001.json",
 }
@@ -175,6 +175,11 @@ def validate_common(common_path, approved_source, *, check_source=True):
     maximum = coefficient(calibration["cases"])
     parent.require(calibration["maximum"] == maximum and calibration["train_only"] is True,
                    "Calibration coefficient or scope drift")
+    backend = parent.read(path.parent / "cpu_operator_backend.json")
+    parent.require(backend == dict(cpu_operator_backend="reference_torch_cpu", gpu_liger_qualified=False,
+                                  rmsnorm_rope_forward_backward="PASS",
+                                  scope="full_weight_cpu_reference_not_cuda_parity"),
+                   "Missing explicit CPU reference operator qualification boundary")
     gate = parent.read(path.parent / "production_cpu.json")
     parent.require(gate["status"] == "PASS" and gate["full_released_weights"] is True and gate["batch"] == BATCH
                    and gate["selected_gradients_each_variant"] == 75 and gate["exact_zero_scalar_parity"] is True

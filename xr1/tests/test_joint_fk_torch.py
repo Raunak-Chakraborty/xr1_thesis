@@ -310,3 +310,23 @@ class CheckpointTests(unittest.TestCase):
         torch.testing.assert_close(a.weight, old_state[name])
         with self.assertRaises(ValueError):
             restore.switch(child, old, report, optimizer_spec=spec)
+
+
+class CPUReferenceOperatorTests(unittest.TestCase):
+    def test_rmsnorm_rope_reference_forward_backward(self):
+        from mibot.utils.joint_fk_cpu_reference import CPUReferenceRMSNorm, cpu_reference_rope
+        x = torch.tensor([[[[1., 2., 3., 4.]]]], dtype=torch.bfloat16, requires_grad=True)
+        norm = CPUReferenceRMSNorm(4)
+        y = norm(x)
+        expected = (x.float() * torch.rsqrt(x.float().square().mean(-1, keepdim=True) + 1e-6)).bfloat16()
+        self.assertTrue(torch.equal(y, expected))
+        y.float().sum().backward()
+        self.assertTrue(torch.isfinite(x.grad).all() and torch.isfinite(norm.weight.grad).all())
+        q = x.detach().clone().requires_grad_()
+        k = (2 * x.detach()).requires_grad_()
+        cos, sin = torch.zeros(1, 1, 4), torch.ones(1, 1, 4)
+        a, b = cpu_reference_rope(q, k, cos, sin)
+        self.assertTrue(torch.equal(a, torch.tensor([[[[-3., -4., 1., 2.]]]], dtype=torch.bfloat16)))
+        self.assertTrue(torch.equal(b, 2*a))
+        (a.float().sum() + b.float().sum()).backward()
+        self.assertTrue(torch.isfinite(q.grad).all() and torch.isfinite(k.grad).all())

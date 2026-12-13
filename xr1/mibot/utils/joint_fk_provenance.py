@@ -7,12 +7,12 @@ import zipfile
 from pathlib import Path
 
 import numpy as np
-from scipy.spatial.transform import Rotation
 
 from mibot.utils import joint_fk_contract as c
 from mibot.utils.doosan_action_contract import JOINT_ORDER, contained
 from mibot.utils.doosan_fk import CalibratedChain, measured_fk_metrics, verify_calibration
 from mibot.utils.doosan_joint_validity import episode_fields, read_episode
+from mibot.utils.doosan_joint_metrics import rotvec_to_matrix
 from mibot.utils.joint_expanded_audit import audit_episode
 
 FK_ZIP = "XR1_M1013_FK_EVIDENCE_20261213_191731.zip"
@@ -24,10 +24,28 @@ TOOL_PROFILE = "robot_source/src/MyROS2/doosan_teleop_data_tools/config/tool_pro
 p = c.parent
 
 
+def rpy_matrix(rpy):
+    """URDF fixed-axis XYZ convention: Rz(yaw) @ Ry(pitch) @ Rx(roll)."""
+    roll, pitch, yaw = np.asarray(rpy, dtype=np.float64)
+    return (rotvec_to_matrix([0., 0., yaw]) @ rotvec_to_matrix([0., pitch, 0.])
+            @ rotvec_to_matrix([roll, 0., 0.]))
+
+
+def mean_rotation(rotations):
+    """Chordal L2 mean in SO(3), equivalent to the prior SciPy Rotation.mean."""
+    rotations = np.asarray(rotations, dtype=np.float64)
+    p.require(rotations.ndim == 3 and rotations.shape[1:] == (3, 3) and len(rotations)
+              and np.isfinite(rotations).all(), "Invalid mean rotation population")
+    u, _, vh = np.linalg.svd(rotations.mean(axis=0))
+    correction = np.eye(3)
+    correction[-1, -1] = np.linalg.det(u @ vh)
+    return u @ correction @ vh
+
+
 def transforms(xyz, rotvec):
     poses = np.broadcast_to(np.eye(4), (len(xyz), 4, 4)).copy()
     poses[:, :3, 3] = xyz
-    poses[:, :3, :3] = Rotation.from_rotvec(rotvec).as_matrix()
+    poses[:, :3, :3] = rotvec_to_matrix(rotvec)
     return poses
 
 
@@ -49,7 +67,7 @@ def nominal_frames(raw):
         p.require(np.abs(exact - rpy).max() < .00021, "Unexpected URDF rounding delta")
         pose = np.eye(4)
         pose[:3, 3] = xyz
-        pose[:3, :3] = Rotation.from_euler("xyz", exact).as_matrix()
+        pose[:3, :3] = rpy_matrix(exact)
         frames.append(pose.tolist())
         rounding.append(dict(joint=name, original=rpy.tolist(), corrected=exact.tolist(), xyz=xyz.tolist()))
     return frames, rounding
@@ -98,7 +116,7 @@ def build_calibration(handoff, out):
               "Frozen sampled train/val counts changed")
     relative = np.linalg.inv(CalibratedChain(**chain)(train_q)) @ train_measured
     t = np.median(relative[:, :3, 3], axis=0)
-    r = Rotation.from_matrix(relative[:, :3, :3]).mean().as_matrix()
+    r = mean_rotation(relative[:, :3, :3])
     tool = np.eye(4)
     tool[:3, 3], tool[:3, :3] = [.142, 0, 0], [[0, 0, 1], [0, -1, 0], [1, 0, 0]]
     p.require(np.abs(t - tool[:3, 3]).max() < 1e-6 and np.abs(r - tool[:3, :3]).max() < 1e-6,

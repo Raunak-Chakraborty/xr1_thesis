@@ -32,10 +32,15 @@ class DoosanJointFKDataset(DoosanJointExpandedDataset):
 class DoosanJointFKDataModule(DoosanJointExpandedDataModule):
     def setup(self, stage=None):
         if stage in (None, "fit") and self.train_set is None:
-            self.train_set = DoosanJointFKDataset(deepcopy(self.params))
+            if int(self.params.max_steps) != c.PARENT_DATA_STEPS or self.batch_size != c.BATCH:
+                raise RuntimeError("Continuation dataset requires the full parent population horizon")
+            dataset = DoosanJointFKDataset(deepcopy(self.params))
+            if len(dataset) != c.POPULATION or dataset.max_samples != c.POPULATION:
+                raise RuntimeError("Continuation dataset population differs from the frozen parent")
+            self.train_set = dataset
 
     def _replay_sampler(self, sampler):
         if (len(self.train_set), self.resume_step, int(self.params.max_steps), self.batch_size,
-                sampler.num_replicas, sampler.rank, sampler.seed) != (c.POPULATION, 0, c.STEPS, c.BATCH, 1, 0, 42):
+                sampler.num_replicas, sampler.rank, sampler.seed) != (c.POPULATION, 0, c.PARENT_DATA_STEPS, c.BATCH, 1, 0, 42):
             raise RuntimeError("Unexpected continuation loader topology")
         return BoundedSampler(self.train_set)

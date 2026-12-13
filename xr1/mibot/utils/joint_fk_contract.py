@@ -24,6 +24,10 @@ PARENT_STEP = 12000
 STEPS = 20000
 BATCH, REPEAT, SAVE_EVERY, WARMUP, RAMP = 24, 4, 2000, 250, 1000
 START, END, POPULATION = 288000, 768000, 1158816
+# Full dataset indexing and local optimization are distinct contracts.
+PARENT_DATA_STEPS = parent.STEPS
+if PARENT_DATA_STEPS * BATCH != POPULATION or END - START != STEPS * BATCH:
+    raise RuntimeError("Parent population or continuation length drift")
 CHECKPOINT_STEPS = tuple(range(SAVE_EVERY, STEPS + 1, SAVE_EVERY))
 RESERVE = 1200
 GPU_RESOURCES = dict(account="thes2452", partition="c23g", nodes=1, ntasks=1,
@@ -184,6 +188,10 @@ def validate_common(common_path, approved_source, *, check_source=True):
     parent.require(gate["status"] == "PASS" and gate["full_released_weights"] is True and gate["batch"] == BATCH
                    and gate["selected_gradients_each_variant"] == 75 and gate["exact_zero_scalar_parity"] is True
                    and gate["positions_sha256"] == SEGMENT["positions_sha256"]
+                   and gate["dataset_population_steps"] == PARENT_DATA_STEPS
+                   and gate["dataset_population_draws"] == POPULATION
+                   and gate["bounded_loader_batches"] == STEPS
+                   and gate["original_payload_exact"] is True
                    and set(gate["runs"]) == set(gate["checkpoint_schema_probes"]) == set(VARIANTS),
                    "Missing full-weight production CPU gate or bounded-loader verification")
     segment = parent.read(path.parent / "segment.json")

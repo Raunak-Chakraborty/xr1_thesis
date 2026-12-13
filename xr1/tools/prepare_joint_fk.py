@@ -109,7 +109,11 @@ def config_for_variant(parent_cfg, spec, cutoff):
     params["model"]["type"] = "xr1_joint_fk_from12k"
     params["joint_fk"] = spec
     cfg["data"]["type"] = "DoosanJointFKDataModule"
-    cfg["data"]["params"]["max_steps"] = c.STEPS
+    # The inherited dataset constructor uses max_steps * batch * world_size
+    # to construct the FULL parent sample table. The bounded sampler alone
+    # controls local iteration length; only the Trainer receives c.STEPS.
+    p.require(cfg["data"]["params"]["max_steps"] == c.PARENT_DATA_STEPS,
+              "Parent dataset population horizon changed")
     cfg["trainer"].update(max_steps=c.STEPS, stop_after_seconds=cutoff)
     return cfg
 
@@ -139,6 +143,10 @@ def validate_pack(dm, parent_cfg, draws, out):
     from mibot.utils.joint_fk_replay import digest_indices
 
     dm.setup("fit")
+    p.require(int(dm.params.max_steps) == c.PARENT_DATA_STEPS
+              and len(dm.train_set) == dm.train_set.max_samples == c.POPULATION,
+              "Continuation must construct the full parent dataset table")
+    print(f"FULL_PARENT_DATASET_TABLE=PASS steps={c.PARENT_DATA_STEPS} samples={len(dm.train_set)}", flush=True)
     loader = iterator = None
     with TemporaryDirectory(dir=out) as rendezvous:
         dist.init_process_group("gloo", init_method=(Path(rendezvous) / "gloo").as_uri(), rank=0, world_size=1)
@@ -182,7 +190,9 @@ def validate_pack(dm, parent_cfg, draws, out):
               "Normalized production labels failed the raw-action round trip")
     return batch, dict(batch_views=48, packed_tokens=int(batch["input_ids"].shape[1]),
                        round_trip_max_rad=float(error.max()), round_trip_rms_rad=float(np.sqrt((error**2).mean())),
-                       positions_sha256=digest_indices(positions), original_payload_exact=True)
+                       positions_sha256=digest_indices(positions), original_payload_exact=True,
+                       dataset_population_steps=c.PARENT_DATA_STEPS, dataset_population_draws=len(dm.train_set),
+                       bounded_loader_batches=c.STEPS)
 
 
 def gradient_calibration(runner, batch, plan, validity, scales, out):
@@ -201,8 +211,11 @@ def gradient_calibration(runner, batch, plan, validity, scales, out):
     model.cartesian_step = 0
     p.require(model.cartesian_objective is None, "CPU exact parity requires the coefficient-zero branch")
     seed_update(0)
-    with torch.no_grad(), torch.autocast("cpu", dtype=torch.bfloat16):
-        old = xr1_joint_expanded.forward(model, {k: v for k, v in batch.items() if k not in AUX}, return_loss=True)
+    # Compare under identical autograd and autocast modes. no_grad can select
+    # a different optimized operator path. Drop the reference graph immediately.
+    with torch.autocast("cpu", dtype=torch.bfloat16):
+        old = {k: v.detach() for k, v in xr1_joint_expanded.forward(
+            model, {k: v for k, v in batch.items() if k not in AUX}, return_loss=True).items()}
     old_rng = torch.random.get_rng_state()
     old_python = random.getstate()
     seed_update(0)
@@ -397,6 +410,14 @@ def qualify(output, source, handoff):
         p.exclusive_json(output / "cpu_operator_backend.json", dict(
             cpu_operator_backend="reference_torch_cpu", gpu_liger_qualified=False,
             rmsnorm_rope_forward_backward="PASS", scope="full_weight_cpu_reference_not_cuda_parity"))
+        test_dir = output / "test_logs"
+        test_dir.mkdir()
+        for suite, entry in [(s, f"run_{name}_cpu_tests.py") for name in ("joint_relative", "joint_fk")
+                             for s in ("numpy", "torch", "framework")]:
+            with (test_dir / f"{entry}.{suite}.log").open("x") as log:
+                stages.enter(f"{entry}.{suite}", "required parent/child CPU test suite; see test_logs")
+                subprocess.run([sys.executable, "-B", str(c.ROOT / "xr1/tests" / entry), "--suite", suite],
+                               stdout=log, stderr=subprocess.STDOUT, check=True)
         stages.enter("original_parent_validator", "untouched parent validator and actual released and Joint12k bytes")
         receipt = verify_live_parent(original_validator=True)
         parent_dir = c.PARENT_RECEIPT.parent
@@ -459,21 +480,13 @@ def qualify(output, source, handoff):
         optimizer_backend = runner.optimizer_spec["backend_source_sha256"]
         del runner, dm, draws, plan, validity
         gc.collect()
-        stages.enter("environment_and_cpu_suites", "installed framework dependencies and all required CPU suites")
+        stages.enter("environment_receipt", "installed framework dependencies and optimizer source identity")
         versions = {name: importlib.metadata.version(name) for name in
                     ("torch", "lightning", "transformers", "mmengine", "liger_kernel", "numpy")}
         p.exclusive_json(output / "environment.json", dict(
             versions=versions, python=sys.version, threads=torch.get_num_threads(),
             optimizer_backend_sha256=optimizer_backend,
             cuda_visible_devices=os.getenv("CUDA_VISIBLE_DEVICES")))
-        test_dir = output / "test_logs"
-        test_dir.mkdir()
-        for suite, entry in [(s, f"run_{name}_cpu_tests.py") for name in ("joint_relative", "joint_fk")
-                             for s in ("numpy", "torch", "framework")]:
-            with (test_dir / f"{entry}.{suite}.log").open("x") as log:
-                stages.enter(f"{entry}.{suite}", "required parent/child CPU test suite; see test_logs")
-                subprocess.run([sys.executable, "-B", str(c.ROOT / "xr1/tests" / entry), "--suite", suite],
-                               stdout=log, stderr=subprocess.STDOUT, check=True)
         stages.enter("finalize_common_and_both_receipts", "complete validated CPU evidence and immutable variants")
         common["files"] = {file.relative_to(output).as_posix(): p.sha(file) for file in sorted(output.rglob("*"))
                            if file.is_file()}

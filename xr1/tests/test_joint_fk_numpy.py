@@ -22,6 +22,25 @@ def json_file(path, payload):
     path.write_text(json.dumps(payload))
 
 
+class PopulationContractTests(unittest.TestCase):
+    def test_variant_config_preserves_full_dataset_and_limits_only_trainer(self):
+        from tools.prepare_joint_fk import config_for_variant
+        cfg = {"model": {"params": {"model": {}}}, "data": {"params": {"max_steps": 48284}},
+               "trainer": {"max_steps": 48284}}
+        with patch.object(p, "validate_model_data", side_effect=lambda x: (x["model"]["params"], {})):
+            for run_id, (_, _, cutoff) in c.VARIANTS.items():
+                out = config_for_variant(cfg, {}, cutoff)
+                self.assertEqual(out["data"]["params"]["max_steps"], 48284)
+                self.assertEqual(out["trainer"]["max_steps"], 20000)
+                self.assertEqual(out["trainer"]["stop_after_seconds"], cutoff)
+            self.assertEqual(cfg["trainer"]["max_steps"], 48284)
+            cfg["data"]["params"]["max_steps"] = 20000
+            with self.assertRaisesRegex(RuntimeError, "population horizon"):
+                config_for_variant(cfg, {}, 40200)
+        self.assertEqual(c.PARENT_DATA_STEPS * c.BATCH, c.POPULATION)
+        self.assertEqual(c.END - c.START, c.STEPS * c.BATCH)
+
+
 class ReceiptTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -47,6 +66,8 @@ class ReceiptTests(unittest.TestCase):
         json_file(self.root / "production_cpu.json", dict(
             status="PASS", full_released_weights=True, batch=24, selected_gradients_each_variant=75,
             exact_zero_scalar_parity=True, positions_sha256=c.SEGMENT["positions_sha256"],
+            dataset_population_steps=c.PARENT_DATA_STEPS, dataset_population_draws=c.POPULATION,
+            bounded_loader_batches=c.STEPS, original_payload_exact=True,
             runs=dict.fromkeys(c.VARIANTS), checkpoint_schema_probes=dict.fromkeys(c.VARIANTS)))
         self.rows = {x: dict(weighted_mse_grad=2., fk_grad=4.) for x in
                      ("warm_start", "small_residual", "large_residual", "quiet")}

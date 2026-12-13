@@ -201,3 +201,7 @@ done
 ```
 
 The local test inventory records unavailable dependencies and the exact missing legacy snapshot file. Independent CPU qualification and all subsequent runtime operations remain pending.
+
+### Population-horizon recovery
+
+The child data configuration must retain the parent 48,284-step population (1,158,816 indexed positions). Only the Trainer and BoundedSampler run 20,000 updates (480,000 draws). The early CPU suites test this distinction; production packing and the final receipts require both lengths. The full-model CPU gate remains mandatory.

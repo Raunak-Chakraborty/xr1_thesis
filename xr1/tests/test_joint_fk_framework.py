@@ -1,11 +1,15 @@
 """Actual data packing and model forward with the existing small backbone fixture."""
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import numpy as np
+from mmengine import Config
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import torch
 
-from mibot.data.datamodule.doosan_joint_fk_datamodule import DoosanJointFKDataset
+from mibot.data.datamodule.doosan_joint_fk_datamodule import DoosanJointFKDataset, DoosanJointFKDataModule
 from mibot.models.VLA.XR1 import xr1
 from mibot.models.VLA.XR1_joint import xr1_joint_expanded
 from mibot.models.VLA.XR1_joint_fk import xr1_joint_fk_from12k
@@ -18,6 +22,38 @@ from test_joint_fk_torch import chain_fixture
 
 
 class FrameworkTests(unittest.TestCase):
+    def test_full_parent_dataset_constructor_and_bounded_sampler(self):
+        # Real dataset initialization and real sampler; only the disk-backed
+        # runtime contract is a fixture. The old 20k data horizon failed here.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            episode = {"num_frames": 36, "global_offset": 0}
+            plan = SimpleNamespace(records={"e.json": episode},
+                                   indices=np.arange(c.POPULATION, dtype=np.int32) % 35)
+            params = Config(dict(max_steps=c.PARENT_DATA_STEPS, train_datasets=dict(
+                paths=[str(root)], action_length=30, batch_size=c.BATCH,
+                mean=np.zeros((30, 60), dtype=np.float32).tolist(),
+                std=np.ones((30, 60), dtype=np.float32).tolist(),
+                q01=np.zeros((1, 60), dtype=np.float32).tolist(),
+                q99=np.ones((1, 60), dtype=np.float32).tolist())))
+            dm = SimpleNamespace(params=params, train_set=None, batch_size=c.BATCH, resume_step=0)
+            with patch.dict("os.environ", {"WORLD_SIZE": "1"}), \
+                    patch.object(c.parent, "validate_loader"), \
+                    patch.object(c.parent, "runtime_dataset", return_value=(plan, None)):
+                DoosanJointFKDataModule.setup(dm, "fit")
+                self.assertIsInstance(dm.train_set, DoosanJointFKDataset)
+                self.assertEqual(len(dm.train_set), c.POPULATION)
+                self.assertEqual(dm.train_set.max_samples, c.POPULATION)
+                base = torch.utils.data.DistributedSampler(dm.train_set, num_replicas=1, rank=0, seed=42)
+                sampler = DoosanJointFKDataModule._replay_sampler(dm, base)
+                self.assertEqual(len(sampler), c.STEPS * c.BATCH)
+                from mibot.utils.joint_fk_replay import digest_indices
+                self.assertEqual(digest_indices(np.fromiter(sampler, dtype="<i8")), c.SEGMENT["positions_sha256"])
+                dm.train_set = None
+                dm.params.max_steps = c.STEPS
+                with self.assertRaisesRegex(RuntimeError, "full parent population"):
+                    DoosanJointFKDataModule.setup(dm, "fit")
+
     def test_control_scalar_gradient_rng_parity_and_enabled_contribution(self):
         class Dataset(FixtureDataset):
             _training_payload = DoosanJointFKDataset._training_payload

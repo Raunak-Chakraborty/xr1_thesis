@@ -1,0 +1,9 @@
+/home/horus/anaconda3/envs/rust_seg/bin/python
+numpy True
+torch True
+lightning False
+mmengine False
+pytorch_optimizer False
+transformers False
+liger_kernel False
+decord False

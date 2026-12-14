@@ -1,0 +1,109 @@
+{
+  "async_train": false,
+  "base_sha256": "94d55a79122050a654b379664b644e874ff90d64ccd30a6a633f816555bcecf7",
+  "effective_config_sha256": "d23255a45ec8eb5fcf0de022a64d6364f9b1d1c0ca416c378427fc70ffca200f",
+  "experiment": "tcp_muon_expanded_trajectory_48k_v1",
+  "flow_repeat": 4,
+  "language_sha256": "21d8ffbdbfec2f9833339faaf0c5818c85cd5a135dcf474fe2d3f76cda1cf34d",
+  "model_architecture_sha256": "99ce8486c5122e195f9e64b7476350953940799d04563bacce984c103ece6a41",
+  "normalizations": {
+    "mean": "45a9eca22f1aad531bf819d1a92b5b0f8e516ab40bb78730e78b59728bbd0485",
+    "q01": "bc6f2f66ffd59c0fc51a964fc1143f7eadad4e7944c9bda90000915a42fd1b9f",
+    "q99": "df1cbd7bf0ce45254fc93f21976a80d6cc6e1013c0c7c59365155c65bcb298b8",
+    "std": "db6bd8b7dff12de91ccbed93758127d83c1915b9243456461b1d0fcf2cc19aff"
+  },
+  "optimizer_contract_sha256": "3e1099b944f4e4882794e98d80d096c4b4b6849d3b174bab4b752273e1281860",
+  "policy": "last1_expanded_dit2_v1",
+  "precision": "bf16-mixed",
+  "processor_files_sha256": {
+    "chat_template.json": "6f8a6a55027e3da5160105556cda5dd69f6423f1c32645f6730d32de7773d0c4",
+    "config.json": "edac7703329133edfc53e46ac0081835144c99d7eebf28b71c732694d435224d",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer.json": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+  },
+  "schedule_permutation": {
+    "first_24_dataset_indices": [
+      200934,
+      304188,
+      785156,
+      1012390,
+      33074,
+      942361,
+      978046,
+      166423,
+      303934,
+      487958,
+      201520,
+      631175,
+      324362,
+      176261,
+      443825,
+      989551,
+      1121731,
+      603641,
+      462633,
+      526361,
+      341273,
+      97742,
+      1025459,
+      31066
+    ],
+    "global_indices_sha256": "0f06673fa07e272d0b3ea1904f4dbdee6b82b24b106c887c425b6c91916de34d",
+    "positions_sha256": "9c21252ccbd403917bb01afdc6713c726a81970e24660da66016052959f2875f",
+    "torch_version": "2.8.0+cu128"
+  },
+  "schedule_sha256": "6f76453e8f92443532cdd4c3c082409aea1144c7900b1c66df54a5caa89e0a79",
+  "schema": "xr1-tcp-expanded-recipe-v1",
+  "semantics": {
+    "action": "consecutive_base_xyz_m_spatial_rotvec_rad_absolute_binary_gripper_v1",
+    "action_shape": [
+      30,
+      60
+    ],
+    "active_channels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "camera_order": [
+      "external_camera_2",
+      "tcp_camera"
+    ],
+    "inference_flow_steps": 5,
+    "precision": "bf16-mixed",
+    "state": "original_force_free_19_of_60",
+    "state_shape": [
+      1,
+      60
+    ]
+  },
+  "source_sha256": "923d590f8441e5c9c1ae3165c12a00bccc8e3be26dd9767b9adb331eb01bac1f",
+  "train_inventory_sha256": "1cb1cfc2491f4ae98942c26a7ece63bff5076fdd28322e98d9b83dcba287a548",
+  "trajectory": {
+    "horizon_weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "horizons": [
+      3,
+      5,
+      8
+    ],
+    "maximum": 0.1,
+    "ramp_steps": [
+      500,
+      2000
+    ],
+    "translation_rotation_weights": [
+      0.5,
+      0.5
+    ]
+  },
+  "trajectory_source_sha256": "e9dff9f1c78184a5aad05da649ece107af81748d84a1cb2ae1ca06f304a7658a"
+}

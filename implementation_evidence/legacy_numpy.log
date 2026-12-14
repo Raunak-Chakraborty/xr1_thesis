@@ -1,0 +1,11 @@
+test_archived_data_provenance (__main__.NumpyTests.test_archived_data_provenance) ... ok
+test_historical_evidence_is_separate_from_explicit_new_async (__main__.NumpyTests.test_historical_evidence_is_separate_from_explicit_new_async) ... ok
+test_independent_flow_and_normalization_oracle (__main__.NumpyTests.test_independent_flow_and_normalization_oracle) ... ok
+test_receipt_checksum_exclusive (__main__.NumpyTests.test_receipt_checksum_exclusive) ... ok
+test_reference_and_geodesic (__main__.NumpyTests.test_reference_and_geodesic) ... ok
+test_source_for_legacy_and_december (__main__.NumpyTests.test_source_for_legacy_and_december) ... skipped 'Git comparison ran on the reviewed checkout; snapshot is checked by PACKAGE.sha256'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.106s
+
+OK (skipped=1)

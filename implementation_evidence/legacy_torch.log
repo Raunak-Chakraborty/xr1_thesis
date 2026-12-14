@@ -1,0 +1,16 @@
+test_checkpoints_and_persistent_restore (__main__.TorchTests.test_checkpoints_and_persistent_restore) ... ok
+test_choice_mask_invariance_and_old_behavior (__main__.TorchTests.test_choice_mask_invariance_and_old_behavior) ... ok
+test_exact_parent_forward_with_repeats_and_optional_prefix (__main__.TorchTests.test_exact_parent_forward_with_repeats_and_optional_prefix) ... ok
+test_frequency_no_leakage_and_gripper_remains_supervised (__main__.TorchTests.test_frequency_no_leakage_and_gripper_remains_supervised) ... ok
+test_policy_exact_boundary_and_legacy_group_routing (__main__.TorchTests.test_policy_exact_boundary_and_legacy_group_routing) ... ok
+test_reconstruct_and_near_zero_rotation_gradients (__main__.TorchTests.test_reconstruct_and_near_zero_rotation_gradients) ... ok
+test_sampler_order_and_terminal_mask (__main__.TorchTests.test_sampler_order_and_terminal_mask) ... ok
+test_selected_gradient_gate_accepts_connected_zero (__main__.TorchTests.test_selected_gradient_gate_accepts_connected_zero) ... ok
+test_suffix_scaling_and_internal_masks (__main__.TorchTests.test_suffix_scaling_and_internal_masks) ... ok
+test_trajectory_rotation_against_independent_numpy_chord (__main__.TorchTests.test_trajectory_rotation_against_independent_numpy_chord) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.297s
+
+OK
+FULL_FRAMEWORK=PENDING lightning: No module named 'lightning'; mmengine: No module named 'mmengine'; pytorch_optimizer: No module named 'pytorch_optimizer'; transformers.models.qwen3_vl: No module named 'transformers.models.qwen3_vl'

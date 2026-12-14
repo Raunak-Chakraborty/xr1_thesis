@@ -1,0 +1,26 @@
+Stage root /tmp/xr1-tcp-muon48-stage.bj4kPN
+CHILD_SOURCE_SHA256=7cae28d21c00852a4c911f1423822bea8140165646c61dc4ab31af2e3e2fb89c files=161 stage=/tmp/xr1-tcp-muon48-stage.bj4kPN/source
+CHILD_SOURCE_SHA256=7cae28d21c00852a4c911f1423822bea8140165646c61dc4ab31af2e3e2fb89c
+source.tar.gz: OK
+CHILD_SOURCE_SHA256=7cae28d21c00852a4c911f1423822bea8140165646c61dc4ab31af2e3e2fb89c
+test_actual_xr1_forward_hook_drives_backward (__main__.Physical.test_actual_xr1_forward_hook_drives_backward) ... ok
+test_alignment_isotropic_fallback_and_horizon_scales (__main__.Physical.test_alignment_isotropic_fallback_and_horizon_scales) ... ok
+test_historical_loss_and_objective_backward_at_repeat4 (__main__.Physical.test_historical_loss_and_objective_backward_at_repeat4) ... ok
+test_invalid_pad_zero_and_true_quiet (__main__.Physical.test_invalid_pad_zero_and_true_quiet) ... ok
+test_known_composition_and_axis (__main__.Physical.test_known_composition_and_axis) ... ok
+test_pack_fields_do_not_enter_processor (__main__.Physical.test_pack_fields_do_not_enter_processor) ... ok
+test_real_archived_common_support_and_bootstrap (__main__.Physical.test_real_archived_common_support_and_bootstrap) ... ok
+test_release_geometry_uses_measured_pose_and_h8_validity (__main__.Physical.test_release_geometry_uses_measured_pose_and_h8_validity) ... ok
+test_calibration_adjustment_trace_and_guards (__main__.Protocol.test_calibration_adjustment_trace_and_guards) ... ok
+test_checkpoint_semantics_cursor_and_fp32 (__main__.Protocol.test_checkpoint_semantics_cursor_and_fp32) ... ok
+test_cpu_operators_and_shared_gpu_metadata_only (__main__.Protocol.test_cpu_operators_and_shared_gpu_metadata_only) ... GPU 0 GPU-12345678-1234-1234-1234-abcdefabcdef free=20000/24564 MiB; existing processes permitted
+ok
+test_exact_fresh_epoch_and_every_draw (__main__.Protocol.test_exact_fresh_epoch_and_every_draw) ... ok
+test_namespace_and_checkpoint_audit_reuse (__main__.Protocol.test_namespace_and_checkpoint_audit_reuse) ... ok
+test_recover_partial_submit_and_archive (__main__.Protocol.test_recover_partial_submit_and_archive) ... ok
+test_versioned_resources_and_schedule_source (__main__.Protocol.test_versioned_resources_and_schedule_source) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.779s
+
+OK

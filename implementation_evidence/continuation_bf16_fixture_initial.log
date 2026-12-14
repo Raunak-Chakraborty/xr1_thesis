@@ -1,0 +1,32 @@
+test_actual_xr1_forward_hook_drives_backward (__main__.Physical.test_actual_xr1_forward_hook_drives_backward) ... FAIL
+test_historical_loss_and_objective_backward_at_repeat4 (__main__.Physical.test_historical_loss_and_objective_backward_at_repeat4) ... ok
+test_invalid_pad_zero_and_true_quiet (__main__.Physical.test_invalid_pad_zero_and_true_quiet) ... ok
+test_known_composition_and_axis (__main__.Physical.test_known_composition_and_axis) ... ok
+test_pack_fields_do_not_enter_processor (__main__.Physical.test_pack_fields_do_not_enter_processor) ... ok
+test_real_archived_common_support_and_bootstrap (__main__.Physical.test_real_archived_common_support_and_bootstrap) ... ok
+test_calibration_adjustment_trace_and_guards (__main__.Protocol.test_calibration_adjustment_trace_and_guards) ... ok
+test_checkpoint_semantics_cursor_and_fp32 (__main__.Protocol.test_checkpoint_semantics_cursor_and_fp32) ... ok
+test_cpu_operators_and_shared_gpu_metadata_only (__main__.Protocol.test_cpu_operators_and_shared_gpu_metadata_only) ... GPU 0 GPU-12345678-1234-1234-1234-abcdefabcdef free=20000/24564 MiB; existing processes permitted
+ok
+test_exact_fresh_epoch_and_every_draw (__main__.Protocol.test_exact_fresh_epoch_and_every_draw) ... ok
+test_recover_partial_submit_and_archive (__main__.Protocol.test_recover_partial_submit_and_archive) ... ok
+test_versioned_resources_and_schedule_source (__main__.Protocol.test_versioned_resources_and_schedule_source) ... ok
+
+======================================================================
+FAIL: test_actual_xr1_forward_hook_drives_backward (__main__.Physical.test_actual_xr1_forward_hook_drives_backward)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/tests/test_tcp_continuation.py", line 351, in test_actual_xr1_forward_hook_drives_backward
+    torch.testing.assert_close(full, base + enabled["geometry_weight"] * geom)
+  File "/home/horus/anaconda3/envs/forcevla_thesis_env/lib/python3.11/site-packages/torch/testing/_comparison.py", line 1519, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Scalars are not close!
+
+Expected 0.6327985525131226 but got 0.6328125.
+Absolute difference: 1.3947486877441406e-05 (up to 1e-05 allowed)
+Relative difference: 2.204095888343893e-05 (up to 1.3e-06 allowed)
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.680s
+
+FAILED (failures=1)

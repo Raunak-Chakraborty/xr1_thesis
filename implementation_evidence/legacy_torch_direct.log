@@ -1,0 +1,31 @@
+test_checkpoints_and_persistent_restore (__main__.TorchTests.test_checkpoints_and_persistent_restore) ... ok
+test_choice_mask_invariance_and_old_behavior (__main__.TorchTests.test_choice_mask_invariance_and_old_behavior) ... ok
+test_exact_parent_forward_with_repeats_and_optional_prefix (__main__.TorchTests.test_exact_parent_forward_with_repeats_and_optional_prefix) ... fatal: path 'xr1/mibot/models/VLA/XR1.py' exists on disk, but not in '96b61e5a41298685c4f0bc249658f787aad4a8c4'
+ERROR
+test_frequency_no_leakage_and_gripper_remains_supervised (__main__.TorchTests.test_frequency_no_leakage_and_gripper_remains_supervised) ... ok
+test_policy_exact_boundary_and_legacy_group_routing (__main__.TorchTests.test_policy_exact_boundary_and_legacy_group_routing) ... ok
+test_reconstruct_and_near_zero_rotation_gradients (__main__.TorchTests.test_reconstruct_and_near_zero_rotation_gradients) ... ok
+test_sampler_order_and_terminal_mask (__main__.TorchTests.test_sampler_order_and_terminal_mask) ... ok
+test_selected_gradient_gate_accepts_connected_zero (__main__.TorchTests.test_selected_gradient_gate_accepts_connected_zero) ... ok
+test_suffix_scaling_and_internal_masks (__main__.TorchTests.test_suffix_scaling_and_internal_masks) ... ok
+test_trajectory_rotation_against_independent_numpy_chord (__main__.TorchTests.test_trajectory_rotation_against_independent_numpy_chord) ... ok
+
+======================================================================
+ERROR: test_exact_parent_forward_with_repeats_and_optional_prefix (__main__.TorchTests.test_exact_parent_forward_with_repeats_and_optional_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/tests/run_tcp_expanded_cpu_tests.py", line 305, in test_exact_parent_forward_with_repeats_and_optional_prefix
+    previous = methods(subprocess.check_output(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/horus/anaconda3/envs/forcevla_thesis_env/lib/python3.11/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/horus/anaconda3/envs/forcevla_thesis_env/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '96b61e5a41298685c4f0bc249658f787aad4a8c4:xr1/mibot/models/VLA/XR1.py']' returned non-zero exit status 128.
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.260s
+
+FAILED (errors=1)
+FULL_FRAMEWORK=PENDING lightning: No module named 'lightning'; mmengine: No module named 'mmengine'; pytorch_optimizer: No module named 'pytorch_optimizer'; transformers.models.qwen3_vl: No module named 'transformers.models.qwen3_vl'

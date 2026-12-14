@@ -1,0 +1,9 @@
+expanded seed: 134 files, receipt digest 923d590f8441e5c9c1ae3165c12a00bccc8e3be26dd9767b9adb331eb01bac1f, raw inventory file SHA 21658d2727bd6d1cba995992b6da56222b8cb2093ae989daece61127d1f0b632
+Traceback (most recent call last):
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/tests/verify_tcp_continuation_evidence.py", line 108, in <module>
+    main()
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/tests/verify_tcp_continuation_evidence.py", line 49, in main
+    p.require(len(jf) == 200 and p.digest(jf) == "09b765b4ff5878d664767a961b4daab1e12227f912d90c9b839295cb373f1a01",
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/mibot/utils/tcp_expanded_contract.py", line 55, in require
+    raise RuntimeError(message)
+RuntimeError: Final successful joint source inventory mismatch

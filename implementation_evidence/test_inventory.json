@@ -1,0 +1,183 @@
+{
+  "source_snapshot_commit": "40e93af11375b5bb368164c6b459622e5c43b59d",
+  "child_source_inventory_entries": 161,
+  "child_source_manifest_file_sha256": "24c18f9e82959a90a302b8bc8ffeab2312ec6ef4b48bcd221eff67d13cbb1c59",
+  "test_device": "CPU with CUDA_VISIBLE_DEVICES empty",
+  "tests": [
+    {
+      "name": "laptop dependencies",
+      "status": "executed",
+      "log": "laptop_environment.log",
+      "command": "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B (import NumPy, Torch, mmengine, Lightning, Transformers, Liger, torchvision, decord)"
+    },
+    {
+      "name": "alternative laptop dependency inventory",
+      "status": "executed",
+      "log": "laptop_other_environment.log",
+      "command": "/home/horus/anaconda3/envs/rust_seg/bin/python -B (importlib.util.find_spec checks with CUDA hidden)"
+    },
+    {
+      "name": "archived input verification",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "archived_inputs.log",
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=xr1 /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/verify_tcp_continuation_evidence.py --context ../context --seed ../seed"
+    },
+    {
+      "name": "child CPU regression suite",
+      "status": "passed",
+      "count": 15,
+      "exit_code": 0,
+      "log": "continuation_tests.log",
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=xr1 /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/test_tcp_continuation.py"
+    },
+    {
+      "name": "child CPU regression suite on alternative interpreter",
+      "status": "passed",
+      "count": 15,
+      "exit_code": 0,
+      "log": "continuation_rust_env.log",
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=xr1 /home/horus/anaconda3/envs/rust_seg/bin/python -B xr1/tests/test_tcp_continuation.py"
+    },
+    {
+      "name": "legacy NumPy fixtures on isolated seed snapshot",
+      "status": "passed_with_skip",
+      "passed": 5,
+      "skipped": 1,
+      "exit_code": 0,
+      "log": "legacy_numpy.log",
+      "cwd": "/tmp/tcp-muon48-legacy.FGi7JU",
+      "setup": "Copied ../seed/xr1 into a fresh temp directory and ../context/expanded_PACKAGE.sha256 into the original TCP kit as PACKAGE.sha256.",
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=xr1 /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_tcp_expanded_cpu_tests.py --suite numpy --require-full",
+      "skip": "Historical Git comparison unavailable in a byte-verified snapshot without historical Git objects."
+    },
+    {
+      "name": "legacy Torch fixtures on isolated seed snapshot",
+      "status": "passed",
+      "count": 10,
+      "exit_code": 0,
+      "log": "legacy_torch.log",
+      "cwd": "/tmp/tcp-muon48-legacy.FGi7JU",
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=xr1 /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_tcp_expanded_cpu_tests.py --suite framework"
+    },
+    {
+      "name": "legacy full framework on isolated seed snapshot",
+      "status": "blocked_by_dependencies",
+      "exit_code": 1,
+      "log": "legacy_full_framework.log",
+      "cwd": "/tmp/tcp-muon48-legacy.FGi7JU",
+      "torch_fixtures_passed": 10,
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=xr1 /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_tcp_expanded_cpu_tests.py --suite framework --require-full",
+      "blocker": "Lightning, mmengine, pytorch_optimizer and transformers.models.qwen3_vl unavailable."
+    },
+    {
+      "name": "legacy I/O and data module fixtures",
+      "status": "passed_with_framework_stubs",
+      "count": 38,
+      "exit_code": 0,
+      "log": "legacy_io.log",
+      "cwd": "/tmp/tcp-muon48-io.vlKZco",
+      "setup": "Copied child xr1 into a fresh temp directory and supplied the byte-verified production YAML fixture from ../context/reference_joint/xr1/configs/claix_b24_production.yaml.",
+      "command": "CUDA_VISIBLE_DEVICES= PYTHONPATH=xr1 /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/run_doosan_io_cpu_tests.py --allow-framework-stubs"
+    },
+    {
+      "name": "static verification",
+      "status": "passed",
+      "python_files": 124,
+      "shell_files": 9,
+      "log": "static_checks.log",
+      "commands": [
+        "/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B (compile(path.read_bytes(), str(path), 'exec') for sorted(Path('xr1').rglob('*.py')))",
+        "rg --files xr1 -g '*.sh' -g '*.sbatch' | sort, then bash -n for every result",
+        "git diff --check",
+        "sha256sum -c SOURCE.child.sha256",
+        "CUDA_VISIBLE_DEVICES= PYTHONPATH=xr1 /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tools/{prepare,train,dispatch,export,evaluate,stage}_tcp_continuation.py --help (each CLI)"
+      ]
+    },
+    {
+      "name": "verified joint reference numpy suite",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "reference_joint_numpy.log",
+      "command": "CUDA_VISIBLE_DEVICES= /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B ../context/reference_joint/xr1/tests/run_joint_fk_cpu_tests.py --suite numpy",
+      "count": 25
+    },
+    {
+      "name": "verified joint reference torch suite",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "reference_joint_torch.log",
+      "command": "CUDA_VISIBLE_DEVICES= /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B ../context/reference_joint/xr1/tests/run_joint_fk_cpu_tests.py --suite torch",
+      "count": 11
+    },
+    {
+      "name": "verified joint reference framework suite",
+      "status": "blocked_by_dependencies",
+      "exit_code": 2,
+      "log": "reference_joint_framework.log",
+      "command": "CUDA_VISIBLE_DEVICES= /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B ../context/reference_joint/xr1/tests/run_joint_fk_cpu_tests.py --suite framework",
+      "blocker": "Lightning, mmengine, Liger and pytorch_optimizer unavailable."
+    },
+    {
+      "name": "clean source stage and archive round trip",
+      "status": "passed",
+      "exit_code": 0,
+      "log": "source_stage.log",
+      "commands": [
+        "CUDA_VISIBLE_DEVICES= /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tools/stage_tcp_continuation.py pack <temp>/source --archive <temp>/source.tar.gz",
+        "CUDA_VISIBLE_DEVICES= /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B <temp>/source/xr1/tools/stage_tcp_continuation.py verify <temp>/source",
+        "(cd <temp> && sha256sum -c source.tar.gz.sha256)",
+        "mkdir <temp>/unpacked && tar -xzf <temp>/source.tar.gz -C <temp>/unpacked",
+        "CUDA_VISIBLE_DEVICES= /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B <temp>/unpacked/xr1/tools/stage_tcp_continuation.py verify <temp>/unpacked",
+        "(cd <temp>/unpacked && PYTHONPATH=xr1 CUDA_VISIBLE_DEVICES= /home/horus/anaconda3/envs/forcevla_thesis_env/bin/python -B xr1/tests/test_tcp_continuation.py)"
+      ],
+      "proof": "161 listed source files verified before and after archive extraction; 15 unpacked-source tests passed."
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "logs": [
+        "archived_inputs_initial.log",
+        "archived_inputs_member_path.log",
+        "archived_inputs_launcher_binding.log"
+      ],
+      "detail": "Verifier corrected to use the joint raw manifest SHA, normalized ZIP member paths, and distinct joint sourcefix and TCP overlay bindings. Final archive audit passed."
+    },
+    {
+      "logs": [
+        "legacy_torch_direct.log",
+        "legacy_full_framework_direct.log"
+      ],
+      "detail": "Direct tests detected the synthetic .git directory and attempted the missing historical Git object. Rerun used the verified seed snapshot and reported the separate full-framework dependency blocker."
+    },
+    {
+      "logs": [
+        "legacy_io_direct.log"
+      ],
+      "detail": "Direct run had 37 passing tests and one missing YAML fixture. The isolated fixture-restored run passed all 38."
+    },
+    {
+      "logs": [
+        "continuation_bf16_fixture_initial.log"
+      ],
+      "detail": "Fixture compared separately rounded BF16 parameter derivatives for exact superposition. The rerun checks the FP32 output derivative invariant, with BF16 input wrapping still exercised."
+    }
+  ],
+  "unexecuted": {
+    "CLAIX shared CPU production qualification": "The pinned parent, released base, train JSON/cache, and framework are absent on the laptop, and no job submission was authorized.",
+    "H100 startup and 16k continuations": "User excluded GPU access and submissions in this implementation session.",
+    "Workstation VAL476": "The pinned validation dataset, pretrained assets, evaluator environment and saved arrays are absent locally. GPU access was excluded.",
+    "Other operations": [
+      "SSH",
+      "network/downloads",
+      "package installation",
+      "robot commands",
+      "commit",
+      "push",
+      "historical inference",
+      "sealed test"
+    ],
+    "new_predictions": 0
+  },
+  "child_source_canonical_digest": "7cae28d21c00852a4c911f1423822bea8140165646c61dc4ab31af2e3e2fb89c"
+}

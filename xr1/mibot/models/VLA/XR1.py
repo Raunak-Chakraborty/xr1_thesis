@@ -344,7 +344,7 @@ class xr1(nn.Module):
         return self.forward(batch, return_loss=False)
 
     @auto_cast
-    def forward(self, batch, return_loss=False):
+    def forward(self, batch, return_loss=False, *, tcp_continuation=None):
         segments = batch.pop("action_vlm_condition_segments", None)
         batch.pop("action_segments", None)
         action = batch.pop("action")
@@ -355,6 +355,12 @@ class xr1(nn.Module):
             from mibot.utils.tcp_expanded_loss import valid_values
 
             action = valid_values(action, action_mask.bool(), "action")
+        if tcp_continuation is not None:
+            if not self.training or not return_loss or self.async_train or expanded_objective is not None:
+                raise RuntimeError("TCP continuation requires the isolated synchronous training objective")
+            # Preserve finite historical model inputs. Invalid nonfinite entries
+            # cannot enter the model or the training-only physical arithmetic.
+            action = torch.where(action_mask.bool() | torch.isfinite(action), action, 0)
         if self.training:
             prefix_length = random.randint(1, 6) if self.async_train and random.random() < 0.5 else 0
         else:
@@ -452,6 +458,17 @@ class xr1(nn.Module):
             motion_multipliers(action_mask, prefix_length=prefix_length, profile=self.motion_focus_loss)
             if self.motion_focus_loss is not None else None
         )
+        if tcp_continuation is not None:
+            objective, raw_action, fields, local_step = tcp_continuation
+            loss_choice, loss_score = self.compute_choice_loss(
+                action_choice, score_choice, choice_target, choice_mask, actual_lengths
+            )
+            return objective(
+                noisy=noisy_action, timestep=timestep, velocity=pred, target=target,
+                mask=action_mask, focus=focus, excluded_dims=self.freq_excluded_dims,
+                raw_action=raw_action, fields=fields, loss_choice=loss_choice, loss_score=loss_score,
+                choice=action_choice, score=score_choice, step=local_step,
+            )
         if expanded_objective is None:
             loss_mse, loss_freq = self.compute_flow_loss(pred, target, action_mask, weight, focus)
             extra = {}

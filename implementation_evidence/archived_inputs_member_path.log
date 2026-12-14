@@ -1,0 +1,16 @@
+expanded seed: 134 files, receipt digest 923d590f8441e5c9c1ae3165c12a00bccc8e3be26dd9767b9adb331eb01bac1f, raw inventory file SHA 21658d2727bd6d1cba995992b6da56222b8cb2093ae989daece61127d1f0b632
+Traceback (most recent call last):
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/tests/verify_tcp_continuation_evidence.py", line 108, in <module>
+    main()
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/tests/verify_tcp_continuation_evidence.py", line 62, in main
+    p.require(hashlib.sha256(bundle.read(member)).hexdigest() == checksum, f"Joint CPU ZIP mismatch: {member}")
+                             ^^^^^^^^^^^^^^^^^^^
+  File "/home/horus/anaconda3/envs/forcevla_thesis_env/lib/python3.11/zipfile.py", line 1540, in read
+    with self.open(name, "r", pwd) as fp:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/horus/anaconda3/envs/forcevla_thesis_env/lib/python3.11/zipfile.py", line 1577, in open
+    zinfo = self.getinfo(name)
+            ^^^^^^^^^^^^^^^^^^
+  File "/home/horus/anaconda3/envs/forcevla_thesis_env/lib/python3.11/zipfile.py", line 1506, in getinfo
+    raise KeyError(
+KeyError: "There is no item named './child_source_sha256.txt' in the archive"

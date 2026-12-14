@@ -1,0 +1,9 @@
+/home/horus/anaconda3/envs/forcevla_thesis_env/bin/python
+numpy 1.26.4
+torch 2.7.1+cu128
+mmengine ModuleNotFoundError No module named 'mmengine'
+lightning ModuleNotFoundError No module named 'lightning'
+transformers 4.48.1
+liger_kernel ModuleNotFoundError No module named 'liger_kernel'
+torchvision 0.22.1+cu128
+decord ModuleNotFoundError No module named 'decord'

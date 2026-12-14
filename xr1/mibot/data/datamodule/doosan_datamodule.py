@@ -203,6 +203,11 @@ class DoosanDataModule(BaseDataModule):
             shuffle = False
             print("XR1_PRODUCTION_SAMPLER=PASS rank=" + str(dist.get_rank()) +
                   " offset=" + str(offset) + " horizon=" + str(horizon), flush=True)
+        continuation = getattr(self, "tcp_continuation_sampler", None)
+        if continuation is not None:
+            if not self.deterministic_replay or self.resume_step != 0 or dist.get_world_size() != 1:
+                raise RuntimeError("TCP continuation requires a fresh single-rank deterministic loader")
+            sampler = continuation
         kwargs = {
             "dataset": self.train_set,
             "batch_size": self.batch_size,

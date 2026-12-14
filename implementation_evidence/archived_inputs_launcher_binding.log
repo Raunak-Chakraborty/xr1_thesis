@@ -1,0 +1,15 @@
+expanded seed: 134 files, receipt digest 923d590f8441e5c9c1ae3165c12a00bccc8e3be26dd9767b9adb331eb01bac1f, raw inventory file SHA 21658d2727bd6d1cba995992b6da56222b8cb2093ae989daece61127d1f0b632
+joint CPU job 6529451: full B1, packed B24, peak 22294164 KiB
+joint-control-001-training-evidence.zip: 92 verified archive entries
+run/final_receipt.json {'cpu_receipt_sha256': '0583e336a6f6d91625bde66161a6bf89946775e103114c891235af55527124f4', 'end': 768000, 'first64_complete': True, 'local_draw_offset': 480000, 'local_step': 20000, 'parent_draw_offset': 768000, 'parent_equivalent_step': 32000, 'reason': 'target', 'resume_step': 0, 'run_id': 'joint-control-001', 'start': 288000, 'status': 'COMPLETE'}
+joint-fk-001-training-evidence.zip: 92 verified archive entries
+run/final_receipt.json {'cpu_receipt_sha256': 'df146b86807ed20b241603bfb3249d9029445b4683ea65b550e3b01f6cefafa5', 'end': 768000, 'first64_complete': True, 'local_draw_offset': 480000, 'local_step': 20000, 'parent_draw_offset': 768000, 'parent_equivalent_step': 32000, 'reason': 'target', 'resume_step': 0, 'run_id': 'joint-fk-001', 'start': 288000, 'status': 'COMPLETE'}
+Saved paired baseline 0.21120910231898615 0.20984623767659005
+Traceback (most recent call last):
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/tests/verify_tcp_continuation_evidence.py", line 108, in <module>
+    main()
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/tests/verify_tcp_continuation_evidence.py", line 103, in main
+    p.require(p.sha(latest / "launcher" / name) == fixes[key], f"Archived launcher bytes differ: {name}")
+  File "/home/horus/robotics_thesis/xr1_claix/muon48_final_tcp_20261214/worktree/xr1/mibot/utils/tcp_expanded_contract.py", line 55, in require
+    raise RuntimeError(message)
+RuntimeError: Archived launcher bytes differ: tcp_foreground.py

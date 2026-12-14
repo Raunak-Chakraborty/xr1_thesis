@@ -1,0 +1,8 @@
+job_id=5888912
+source_commit=96b61e5a41298685c4f0bc249658f787aad4a8c4
+run_root=/hpcwork/zk443626/robotics_thesis/runs/xr1_motion_muon_l1_20261119_161501
+submitted_at=2026-11-19T17:23:57+01:00
+requested_walltime=23:45:00
+checkpoint_interval=2000
+retain_all_checkpoints=true
+mode=fresh

@@ -1,0 +1,12 @@
+{
+  "driver.py": "d83be3e51489a75a066dc2aa584eaa3a9a6040e21b07c2c8b09bcaff95ceada8",
+  "evaluate_one.py": "cc7ea2e292c200eafcba7f17849b330cea5f94bd16128ba0378eff5ef23fdda1",
+  "historical_evaluator.py": "45128a7d7dfdf90cc05e47db47cd9240b6bd495ee6a2d741fae51be2bce0efad",
+  "metrics.py": "7e5e2aac913c2b626df62164a616729936e75ecba2d75757b952074a10dca75e",
+  "selection476.json": "90d90e94c370990a874dd51becf6cd1c9c8e9fb31efa608b4f1612bb6595ac96",
+  "selection_alignment72.json": "9acd2979166bfc3e208e8c94b839c33f49374edf7847ca7cfd287ac9f9e6567a",
+  "reference476.npz": "7b91ae673eeae041069a30086c02e18642c60715b0ea2764e93d12639cdc1381",
+  "muon48_metrics.json": "4361bdca1a04d4ee955757d8d80fc2598395b69e4295b7d20d3ef484567bc11e",
+  "adamw36_metrics.json": "606a4e5781ab5e826e1883741968d95bbd4f2083cc07c1a9d1b9c22d47f9a189",
+  "local_preflight.json": "2c28edb17b3813e769ef1aecd4b1288810b660b9e98dbfbb8176b355970447fa"
+}

@@ -1,0 +1,3 @@
+Original archive: XR1_6271818_WORKSTATION_VAL476_RESULTS_20261211_142810_2178820.zip
+Outer SHA256: 553e82807d991b1352a359d1c5bab84fe4036d16ff5e82d29ba36753be8ae5d5
+All 95 internal hashes and CRC verified. Selected files are copied verbatim; original full ZIP remains separate. These are historical validation and evaluator references only, never training data.

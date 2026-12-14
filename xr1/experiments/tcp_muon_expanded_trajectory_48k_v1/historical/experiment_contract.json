@@ -1,0 +1,52 @@
+{
+  "action_horizon": 30,
+  "adamw_lr": 2e-05,
+  "batch_size": 24,
+  "branch": "thesis/xr1-motion-muon-l1-48k-v1",
+  "checkpoint_every_steps": 2000,
+  "claix_inference": false,
+  "control_job": 5834320,
+  "control_run": "/hpcwork/zk443626/robotics_thesis/runs/xr1_motionlr_adamw_l1_20261117_151849",
+  "control_source_commit": "01dc24d0a0603b008106d52b96dbac994676cd3a",
+  "cosine_floor": 0.25,
+  "execution_safety": {
+    "checkpoint_interval_steps": 2000,
+    "full_optimizer_state": true,
+    "graceful_final_checkpoint": true,
+    "retain_all_numbered_checkpoints": true,
+    "slurm_signal": "B:USR1@2700",
+    "slurm_walltime": "23:45:00",
+    "trainer_max_time": "23:15:00"
+  },
+  "experiment": "fresh_muon_vs_motion_adamw",
+  "full_optimizer_resume_required": true,
+  "initialization": "released_pretrained_only",
+  "model": "XR-1-5B",
+  "motion_loss": {
+    "first_5": 2.0,
+    "next_5": 1.25,
+    "remaining_20": 0.75
+  },
+  "muon_lr": 7.5e-05,
+  "muon_momentum": 0.95,
+  "optimizer": "hybrid_muon",
+  "sampling": {
+    "explicit_release": 0.0,
+    "natural": 0.7,
+    "quiet": 0.1,
+    "rotation": 0.1,
+    "translation": 0.1
+  },
+  "sampling_reused_exactly": true,
+  "sampling_sha256": "6f76453e8f92443532cdd4c3c082409aea1144c7900b1c66df54a5caa89e0a79",
+  "sampling_source_job": 5834320,
+  "schema": "xr1-muon-motion-l1-48k-v1",
+  "source_commit": "96b61e5a41298685c4f0bc249658f787aad4a8c4",
+  "steps": 48284,
+  "test_used_for_sampling": false,
+  "trainable_last_n": 1,
+  "validation_used_for_sampling": false,
+  "warmup_steps": 500,
+  "weight_decay": 0.01,
+  "worktree": "/home/zk443626/robotics_thesis/worktrees/xr1_motion_muon_l1_48k_v1"
+}

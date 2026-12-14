@@ -1,0 +1,116 @@
+{
+  "async_train_in_current_inherited_config": false,
+  "checkpoint": "/hpcwork/zk443626/robotics_thesis/runs/xr1_motion_muon_l1_20261119_161501/trials/motion_muon_l1/checkpoints/motion-048000.ckpt",
+  "checkpoint_meta": {
+    "experiment_config_sha256": "1587c7d02680788130e08c76b6e0da2d29b1aa140f54ed2656fe5bf9a0be05d7",
+    "initialization": {
+      "initialization": "released_pretrained_only",
+      "language_sha256": "21d8ffbdbfec2f9833339faaf0c5818c85cd5a135dcf474fe2d3f76cda1cf34d",
+      "last_n": 1,
+      "pretrained_sha256": "94d55a79122050a654b379664b644e874ff90d64ccd30a6a633f816555bcecf7",
+      "selected_keys_sha256": "b628108cb91afc9eb570235952f9cdf670bdc73f6135e0c146f44f7b69f4a134",
+      "trainable_parameter_count": 141255168,
+      "trainable_tensor_count": 45
+    },
+    "optimizer_kind": "hybrid_muon",
+    "routing_sha256": "6d9a2375435b6c7f175cc03dfd6971cb13de081fba2b2c06d830e37457891ecf",
+    "schema": "xr1-motion-compact-lightning-v1",
+    "selected_keys_sha256": "b628108cb91afc9eb570235952f9cdf670bdc73f6135e0c146f44f7b69f4a134"
+  },
+  "checkpoint_optimizer_groups": [
+    {
+      "foreach": null,
+      "group_name": "muon_hidden_matrix",
+      "initial_lr": 7.5e-05,
+      "lr": 1.8754902542191215e-05,
+      "momentum": 0.95,
+      "nesterov": true,
+      "ns_coeffs": [
+        [
+          3.4445,
+          -4.775,
+          2.0315
+        ]
+      ],
+      "ns_method": "newton_schulz",
+      "ns_reset_steps": [
+        2
+      ],
+      "ns_steps": 5,
+      "parameter_tensor_count": 17,
+      "step": 48000,
+      "use_adjusted_lr": false,
+      "use_muon": true,
+      "weight_decay": 0.01,
+      "weight_decouple": true
+    },
+    {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-10,
+      "foreach": null,
+      "group_name": "adamw_decay",
+      "initial_lr": 2e-05,
+      "lr": 5.001307344584325e-06,
+      "parameter_tensor_count": 10,
+      "step": 48000,
+      "use_muon": false,
+      "weight_decay": 0.01,
+      "weight_decouple": true
+    },
+    {
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "eps": 1e-10,
+      "foreach": null,
+      "group_name": "adamw_no_decay",
+      "initial_lr": 2e-05,
+      "lr": 5.001307344584325e-06,
+      "parameter_tensor_count": 18,
+      "step": 48000,
+      "use_muon": false,
+      "weight_decay": 0.0,
+      "weight_decouple": true
+    }
+  ],
+  "checkpoint_sha256": "bb8d162332649304d6ef024a8bb604bed19abac82b2f8718c006c2cd06068125",
+  "cuda_models_loaded": 0,
+  "historical_async_flag_status": "current inherited config observed; no contemporaneous job-specific raw config hash established by this audit",
+  "inherited_model_settings": {
+    "async_train": false,
+    "attn_implementation": "sdpa",
+    "ffn_gradient_checkpointing": false,
+    "freq_coefficient": 1.0,
+    "freq_excluded_dims": [
+      17,
+      18,
+      19
+    ],
+    "type": "xr1",
+    "vision_gradient_checkpointing": false
+  },
+  "job": 5888912,
+  "normalization_sha256": {
+    "mean": "45a9eca22f1aad531bf819d1a92b5b0f8e516ab40bb78730e78b59728bbd0485",
+    "q01": "bc6f2f66ffd59c0fc51a964fc1143f7eadad4e7944c9bda90000915a42fd1b9f",
+    "q99": "df1cbd7bf0ce45254fc93f21976a80d6cc6e1013c0c7c59365155c65bcb298b8",
+    "std": "db6bd8b7dff12de91ccbed93758127d83c1915b9243456461b1d0fcf2cc19aff"
+  },
+  "physical_commands_sent": 0,
+  "replay": {
+    "accumulate_grad_batches": 1,
+    "batch_size": 24,
+    "data_horizon": 48284,
+    "num_workers": 4,
+    "sampler_seed": 42,
+    "schema": "xr1-doosan-fixed-horizon-replay-v2",
+    "world_size": 1
+  },
+  "source_commit": "96b61e5a41298685c4f0bc249658f787aad4a8c4",
+  "source_config_path": "/hpcwork/zk443626/robotics_thesis/runs/xr1-fresh-9b04eb66889347cdb121b9be52b8f7d6/project_xr1_doosan/xr1_doosan_b24_experimental_v1/resolved_compact_config.json",
+  "source_config_raw_sha256": "8f7bedb153ce13058a329bf7c2562ef21ee62234d83225354d6e5491bd42092d"
+}

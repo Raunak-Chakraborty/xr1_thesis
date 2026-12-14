@@ -33,7 +33,7 @@ class LabeledDataset:
     def __getitem__(self, position):
         row = dict(self.dataset[position])
         identity = self.dataset.samples.indices[position]
-        row[AUX] = self.fields[identity, :5].copy()
+        row[AUX] = self.fields[identity, [0, 1, 2, 3, 4, 6, 7]].copy()
         return row
 
 
@@ -53,9 +53,11 @@ def attach(dm, positions, fields, coverage):
     dm.setup("fit")
     original = dm.train_set
     global_ids = np.asarray(original.samples.indices)
-    c.parent.require(len(original) == c.POPULATION and fields.shape == (289703, 6)
+    c.parent.require(len(original) == c.POPULATION and fields.shape == (289703, 8)
                      and np.isfinite(fields).all()
                      and np.isin(fields[:, [0, 1, 5]], [0, 1]).all()
+                     and np.isin(fields[:, 6:8], np.arange(31)).all()
+                     and (fields[fields[:, 0] == 1, 6:8] >= 8).all()
                      and np.allclose(np.linalg.norm(fields[:, 2:5], axis=1), (fields[:, 2:5] != 0).any(1))
                      and array_hash(fields, "<f4") == coverage["fields_sha256"]
                      and array_hash(positions) == coverage["position_sha256"]

@@ -43,8 +43,8 @@ Use the CLAIX account that owns the existing pinned historical inputs. From the 
 E=tcp_muon48_targeted_continuation_v1
 BASE=/home/zk443626/robotics_thesis
 HPC=/hpcwork/zk443626/robotics_thesis
-WT="$BASE/worktrees/${E}_source_01"
-P="$HPC/preparations/$E/qualification-01"
+WT="$BASE/worktrees/${E}_source_02"
+P="$HPC/preparations/$E/qualification-02"
 sha256sum -c source.tar.gz.sha256
 mkdir "$WT"
 tar -xzf source.tar.gz -C "$WT"
@@ -135,3 +135,7 @@ If all worker audits already exist, finalize directly with CUDA hidden.
 CUDA_VISIBLE_DEVICES='' "$PY" -B xr1/tools/evaluate_tcp_continuation.py finalize "$TRANSFER" "$RESULT"
 (cd "$RESULT" && sha256sum -c evaluation_receipt.json.sha256 combined-evidence.zip.sha256)
 ```
+
+## Actual-data local preflight after CPU job 6568459
+
+Before a new CPU submission run `xr1/tools/preflight_tcp_continuation_data.py --train <verified train directory> --schedule <verified historical schedules/natural directory> --output <new directory>` on a CUDA-hidden CPU. The script runs the actual production geometry/replay preparation, verifies the frozen 255 train JSON files and historical 1,158,816-position table, and records the exact 384,000 continuation draws, rotation reference audit, task coverage and first B24 metadata. No model or camera files are required. Do not reuse the failed qualification-01 receipt or overwrite its logs.

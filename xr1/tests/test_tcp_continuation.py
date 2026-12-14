@@ -22,7 +22,7 @@ from mibot.utils.tcp_continuation_loss import Objective, components, historical_
 from mibot.utils.tcp_continuation_metrics import paired_by_episode, paths
 from mibot.utils.tcp_continuation_operations import copy_verified, evidence_zip, stop_marker
 from mibot.utils.tcp_continuation_replay import (
-    AUX, approach_axis, array_hash, episode_labels, epoch_permutation, interleave, so3_numpy, verify_draws,
+    AUX, approach_axis, array_hash, episode_labels, epoch_permutation, interleave, so3_numpy, verify_draws, targeted_draws,
 )
 from mibot.utils.tcp_expanded_loss import so3_exp
 from tools.dispatch_tcp_continuation import cpu_completed, submit_one
@@ -265,8 +265,9 @@ class Physical(unittest.TestCase):
         actions[-1, 6] = 1
         record = dict(relative_episode="fixture/vertical_insertion/square_peg/episode/episode.json",
                       num_frames=n, release_frame=61, invalid_action_indices=[40, n - 1])
-        episode = dict(actions=dict(semantic=actions), proprios=dict(tcp_pos=xyz, tcp_rotvec=angles, gripper=grip))
-        near, held, displacement, axis, distance, scales, info = episode_labels(episode, record, np.ones(n, bool))
+        episode = dict(actions=dict(semantic=actions), proprios=dict(tcp_pos=xyz, tcp_rotvec=angles, gripper=grip),
+                       xr1_export=dict(reference_indices=np.arange(n), action_target_reference_indices=np.arange(n)+1))
+        near, held, displacement, axis, distance, scales, info, xp, rp = episode_labels(episode, record, np.ones(n, bool))
         self.assertEqual(info["stable_reference"], 49)
         self.assertEqual(info["pre_release"], 61)
         self.assertTrue(near[50] and held[50] and displacement[50] == 0)
@@ -278,6 +279,92 @@ class Physical(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "next measured binary"):
             episode_labels(episode, record, np.ones(n, bool))
 
+    def test_reference_gap_reproduces_old_rotation_failure(self):
+        # Same 450-row episode layout and historical invalid row 101 as the
+        # failed real record, with synthetic poses/actions (not raw train JSON).
+        n = 450
+        refs = np.arange(n)
+        refs[102:] += 1
+        orientation = np.zeros((n, 3))
+        orientation[:, 2] = .0003 * refs
+        xyz = np.zeros((n, 3))
+        xyz[:, 2] = np.maximum(0, .009 - np.arange(n) * .00003)
+        grip = (np.arange(n) > 431).astype(int)
+        actions = np.zeros((n, 7))
+        actions[:-1, :3] = np.diff(xyz, axis=0)
+        actions[:-1, 3:6] = [0., 0., .0003]
+        actions[:-1, 6] = grip[1:]
+        actions[-1, 6] = 1
+        record = dict(relative_episode="cranfield_converted/angled_insertion/round_peg/episode_000003/episode_000003.json",
+                      num_frames=n, release_frame=431, invalid_action_indices=[101, 449])
+        obj = dict(actions=dict(semantic=actions), proprios=dict(tcp_pos=xyz, tcp_rotvec=orientation, gripper=grip),
+                   xr1_export=dict(reference_indices=refs, action_target_reference_indices=refs+1))
+        old = np.linalg.norm(so3_numpy(actions[:-1, 3:6]) @ so3_numpy(orientation[:-1])
+                             - so3_numpy(orientation[1:]), axis=(1, 2))
+        self.assertGreater(old.max(), 2e-4)
+        _, _, _, _, _, scales, meta, xp, rp = episode_labels(obj, record, np.ones(n, bool))
+        audit = meta["rotation_audit"]
+        self.assertEqual(audit["gap_rotation_mismatch_rows"], [101])
+        self.assertEqual(audit["consecutive_rotation_mismatch_rows"], [])
+        self.assertEqual((xp[100], rp[100], xp[101], rp[101]), (1, 1, 0, 0))
+        self.assertEqual(rp[102], 30)
+        self.assertEqual(len(scales[1][1]), n - 2)
+        actions[150, 5] += .005
+        _, _, _, _, _, _, meta, xp, rp = episode_labels(obj, record, np.ones(n, bool))
+        self.assertEqual(meta["rotation_audit"]["consecutive_rotation_mismatch_rows"], [150])
+        self.assertEqual((xp[150], rp[150]), (30, 0))
+        actions[:-1, 5] += .01
+        with self.assertRaisesRegex(RuntimeError, "Too much unverified rotation"):
+            episode_labels(obj, record, np.ones(n, bool))
+
+    def test_geometry_prefix_mask_does_not_change_base_flow(self):
+        shape = (4, 30, 60)
+        mask = torch.zeros(shape, dtype=torch.bool)
+        mask[..., :7] = True
+        truth = torch.zeros(shape)
+        pred = torch.zeros(shape)
+        pred[:, 1:, :6] = .01
+        pred.requires_grad_()
+        fields = torch.tensor([[1., 1., 0., 0., 1., 1., 1.]]).repeat(4, 1)
+        terms = components(truth, torch.zeros(4, 1, 1), pred, truth, mask, torch.zeros(30, 60),
+                           torch.ones(30, 60), fields, SCALES, c.VARIANTS[RUN_B])
+        self.assertEqual(terms["loss_geometry"].item(), 0.)
+        self.assertEqual(terms["h3_xyz_axes"].item(), 0)
+        self.assertEqual(terms["h3_rotation_windows"].item(), 0)
+        terms["loss_geometry"].backward()
+        self.assertEqual(pred.grad.abs().max().item(), 0.)
+        mse, _ = historical_flow_safe(pred, truth, mask, None, [17, 18, 19])
+        self.assertGreater(mse.item(), 0.)
+
+    def test_real_batch24_fixture_geometry_schema(self):
+        from tools.prepare_tcp_continuation import batch24_fixture
+        rng = torch.Generator().manual_seed(19)
+        action = torch.randn((24, 30, 60), generator=rng) * .1
+        mask = torch.zeros_like(action, dtype=torch.bool)
+        mask[..., :7] = True
+        fields = torch.tensor([[1., 1., 0., 0., 1., 30., 30.]]).repeat(24, 1)
+        fields[0, 5:] = 3
+        report = batch24_fixture({"action": action, "action_mask": mask, AUX: fields},
+                                 torch.zeros(30, 60), torch.full((30, 60), .001), SCALES)
+        self.assertEqual(set(report), set(c.VARIANTS))
+        self.assertTrue(all(row["geometry_grad"] > 0 for row in report.values()))
+
+    def test_target_support_fallback_is_explicit_and_deterministic(self):
+        episodes = np.repeat(np.arange(9), 4)
+        groups = np.array(["a"] * 4 + ["b"] * 3 + ["c"] * 2)
+        quiet = np.zeros(len(episodes), bool)
+        quiet[:8] = True
+        pool = np.arange(len(episodes))
+        weights = dict(a=4, b=3, c=2)
+        selected, support = targeted_draws(pool, episodes, groups, weights, quiet, 100)
+        again, _ = targeted_draws(pool, episodes, groups, weights, quiet, 100)
+        np.testing.assert_array_equal(selected, again)
+        self.assertFalse(support["c"]["eligible"])
+        self.assertEqual(support["b"]["quiet_draws"], 0)
+        self.assertEqual(len(selected), 100)
+        self.assertFalse(np.isin(groups[episodes[selected]], ["c"]).any())
+        self.assertTrue(quiet[selected].any() and (~quiet[selected]).any())
+
     def test_alignment_isotropic_fallback_and_horizon_scales(self):
         shape = (4, 30, 60)
         mask = torch.zeros(shape, dtype=torch.bool)
@@ -288,7 +375,7 @@ class Physical(unittest.TestCase):
         spec = c.VARIANTS[RUN_B]
         def output(fields, scales):
             return components(truth, torch.zeros(4, 1, 1), pred, truth, mask, torch.zeros(30, 60),
-                              std, torch.tensor([fields]).repeat(4, 1), scales, spec)
+                              std, torch.tensor([fields + [30, 30]]).repeat(4, 1), scales, spec)
         transverse = output([1, 0, 0, 0, 1.], SCALES)["geometry_near"].item()
         axial = output([1, 0, 1, 0, 0.], SCALES)["geometry_near"].item()
         fallback = output([1, 0, 0, 0, 0.], SCALES)
@@ -307,7 +394,7 @@ class Physical(unittest.TestCase):
         mask[:, :8, :7] = True
         truth[:, :8, 0] = .00001
         mean, std = torch.zeros(30, 60), torch.ones(30, 60)
-        fields = torch.tensor([[1., 1., 0, 0, 1]]).repeat(4, 1)
+        fields = torch.tensor([[1., 1., 0, 0, 1, 30, 30]]).repeat(4, 1)
         noisy, timestep = torch.zeros(shape), torch.zeros(4, 1, 1)
         pred = truth.detach().clone()
         pred[~mask] = float("nan")
@@ -355,7 +442,7 @@ class Physical(unittest.TestCase):
         choice, score = torch.ones(3, requires_grad=True), torch.ones(3, requires_grad=True)
         base = dict(noisy=torch.zeros_like(target), timestep=torch.zeros(96, 1, 1), velocity=velocity,
                     target=target, mask=mask, focus=None, excluded_dims=[17, 18, 19],
-                    raw_action=target[::4], fields=torch.tensor([[1., 1, 0, 0, 1.]]).repeat(24, 1),
+                    raw_action=target[::4], fields=torch.tensor([[1., 1, 0, 0, 1., 30, 30]]).repeat(24, 1),
                     loss_choice=choice.square().mean(), loss_score=score.square().mean(), choice=choice, score=score,
                     step=1)
         for run_id in c.VARIANTS:
@@ -433,7 +520,7 @@ class Physical(unittest.TestCase):
         torch.manual_seed(7)
         legacy = model.forward(dict(batch), return_loss=True)
         for run_id in c.VARIANTS:
-            fields = torch.tensor([[1., 1, 0, 0, 1.]])
+            fields = torch.tensor([[1., 1, 0, 0, 1., 30, 30]])
             objective = Objective(torch.zeros(30, 60), torch.full((30, 60), .001), SCALES, run_id)
             torch.manual_seed(7)
             zero = model.forward(dict(batch), return_loss=True, tcp_continuation=(objective, truth, fields, 1))
@@ -455,8 +542,8 @@ class Physical(unittest.TestCase):
             self.assertTrue(all(AUX not in sample for sample in samples))
             return {"input_ids": torch.arange(len(samples))}
         for size in (1, 24):
-            batch = LabeledCollator(standard)([{"name": i, AUX: np.ones(5, np.float32) * i} for i in range(size)])
-            self.assertEqual(batch[AUX].shape, (size, 5))
+            batch = LabeledCollator(standard)([{"name": i, AUX: np.ones(7, np.float32) * i} for i in range(size)])
+            self.assertEqual(batch[AUX].shape, (size, 7))
             torch.testing.assert_close(batch[AUX][:, 0].repeat_interleave(4),
                                        torch.arange(size).repeat_interleave(4).float())
 

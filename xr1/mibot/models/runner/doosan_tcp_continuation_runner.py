@@ -89,7 +89,7 @@ class DoosanTCPContinuationRunner(BaseRunner):
         np.random.seed(seed % 2**32)
         model_inputs = dict(batch)
         fields = model_inputs.pop(AUX)
-        p.require(fields.dtype == torch.float32 and fields.shape == (len(batch["action"]), 5),
+        p.require(fields.dtype == torch.float32 and fields.shape == (len(batch["action"]), 7),
                   "Missing isolated FP32 training metadata")
         objective = self.objective if objective is None else objective
         return self.model(model_inputs, return_loss=True,

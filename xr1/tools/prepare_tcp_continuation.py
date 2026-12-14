@@ -59,7 +59,8 @@ def packed_probe(dm, draws, out):
         finally:
             shutdown_loader(loader, iterator)
             dist.destroy_process_group()
-    eligible = batch["action_mask"][:, :8, :6].bool().all(dim=(1, 2))
+    eligible = (batch["action_mask"][:, :8, :6].bool().all(dim=(1, 2))
+                & (batch[AUX][:, 5:7] >= 8).all(dim=1))
     ordinary = (torch.arange(c.BATCH) % 5 != 4)
     hits = (eligible & ordinary).nonzero().flatten()
     p.require(len(hits) > 0 and batch["action"].shape == (24, 30, 60),
@@ -211,7 +212,10 @@ def qualify(out, source_sha):
     ordinary = int(draws[slot])  # independently repacked, contiguous H8, non-targeted slot
     tar_pos = draws.reshape(-1, 5)[:, 4]
     labels = fields[values[tar_pos], 5].astype(bool)
-    positions = [ordinary, int(tar_pos[labels][0]), int(tar_pos[~labels][0])]
+    distinct = values[tar_pos] != values[ordinary]
+    p.require((labels & distinct).any() and (~labels & distinct).any(),
+              "Calibration requires distinct ordinary, quiet-near and active-near anchors")
+    positions = [ordinary, int(tar_pos[labels & distinct][0]), int(tar_pos[~labels & distinct][0])]
     calibration = {key: [] for key in c.VARIANTS}
     data_records = []
     for stratum, position in zip(("ordinary", "quiet_near", "active_near"), positions, strict=True):

@@ -40,11 +40,12 @@ def robust_vector(value):
 
 def components(noisy, timestep, pred, raw_action, mask, mean, std, fields, scales, spec):
     if (pred.shape != noisy.shape or pred.shape != raw_action.shape or pred.shape != mask.shape
-            or pred.shape[1:] != (30, 60) or fields.shape != (len(pred), 5)):
+            or pred.shape[1:] != (30, 60) or fields.shape != (len(pred), 7)):
         raise ValueError("Wrong TCP geometry or repeated metadata dimensions")
     valid = mask[..., :6].bool()
-    trans = valid[..., :3].to(torch.int32).cumprod(1).bool()
-    rot = valid[..., 3:6].all(-1).to(torch.int32).cumprod(1).bool()
+    index = torch.arange(30, device=pred.device)[None, :]
+    trans = valid[..., :3].to(torch.int32).cumprod(1).bool() & (index < fields[:, 5:6])[..., None]
+    rot = valid[..., 3:6].all(-1).to(torch.int32).cumprod(1).bool() & (index < fields[:, 6:7])
     contiguous = torch.cat((trans, rot[..., None].expand(-1, -1, 3)), -1)
     noisy = valid_values(noisy[..., :6].float(), contiguous, "noisy TCP")
     pred = valid_values(pred[..., :6], contiguous, "velocity TCP")
@@ -58,7 +59,7 @@ def components(noisy, timestep, pred, raw_action, mask, mean, std, fields, scale
     pred_rotation, true_rotation = so3_exp(estimate[..., 3:]), so3_exp(actual[..., 3:])
     rp = rt = torch.eye(3, dtype=torch.float32, device=delta.device)
     near, quiet = fields[:, 0].bool(), fields[:, 1].bool()
-    axis = fields[:, 2:]
+    axis = fields[:, 2:5]
     axis_ok = axis.square().sum(-1) > 0
     endpoints, waypoint, quiet_points, alignment = {}, [], [], []
     diagnostics = {}

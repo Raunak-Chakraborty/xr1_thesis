@@ -89,7 +89,7 @@ def get_resume_step(path, exp):
     return step
 
 
-def main():
+def main(*, hooks=None):
     ap=argparse.ArgumentParser()
     ap.add_argument('--mode',choices=['fresh','resume'],required=True)
     ap.add_argument('--resume-ckpt',default='')
@@ -127,8 +127,11 @@ def main():
             raise RuntimeError('Resume checkpoint must belong to this isolated run')
         resume_step=get_resume_step(ckpt,digest)
         print('RESUME_CONTRACT=PASS global_step='+str(resume_step),flush=True)
-    if (root/'STOP_REQUESTED').exists():
+    stop_marker = root/'STOP_REQUESTED' if hooks is None else hooks.stop_marker
+    if stop_marker.exists() and hooks is None:
         raise RuntimeError('Old STOP_REQUESTED marker: remove intentionally before resuming')
+    if hooks is not None:
+        hooks.check_start(ckpt, resume_step, target)
 
     model_cfg,data_cfg=base.build_model_and_data(conf,profile,resume_step=resume_step)
     seed_everything(42,workers=True)
@@ -139,13 +142,14 @@ def main():
     torch.use_deterministic_algorithms(True,warn_only=False)
     checkpoint=ModelCheckpoint(dirpath=str(target/'checkpoints'),
       filename='motion-{step:06d}',auto_insert_metric_name=False,
-      save_top_k=-1,save_last=True,every_n_train_steps=2000,save_weights_only=False)
+      save_top_k=-1,save_last=hooks is None,every_n_train_steps=2000,save_weights_only=False)
     trainer=Trainer(accelerator='gpu',devices=1,num_nodes=1,
       strategy=DDPStrategy(find_unused_parameters=True),
       precision='bf16-mixed',max_steps=STEPS,max_time=timedelta(hours=23,minutes=15),
       accumulate_grad_batches=1,use_distributed_sampler=False,
       logger=CSVLogger(save_dir=str(target),name='metrics'),
-      callbacks=[checkpoint,StopOnRequest.build(root)],
+      callbacks=[checkpoint, StopOnRequest.build(stop_marker.parent)]
+                + ([] if hooks is None else [hooks.callback()]),
       enable_progress_bar=False,enable_checkpointing=True,num_sanity_val_steps=0,
       gradient_clip_val=1.0,gradient_clip_algorithm='norm',log_every_n_steps=10,
       default_root_dir=str(target))
@@ -170,7 +174,7 @@ def main():
         result=dict(schema='xr1-longrun-natural-last1-v1',global_step=step,
           intended_steps=STEPS,checkpoint=str(final),sha256=sha256(final),
           finished_target=step==STEPS,model=MODEL,source_commit=os.environ.get('XR1_SOURCE_COMMIT'))
-        receipt=root/'final_receipt.json'
+        receipt=root/'final_receipt.json' if hooks is None else hooks.finalize(final, result)
         base.atomic_json(receipt,result)
         print('LONGRUN_CHECKPOINT_AUDIT=PASS',flush=True)
         print('LONGRUN_FINAL_RECEIPT='+json.dumps(result,sort_keys=True),flush=True)

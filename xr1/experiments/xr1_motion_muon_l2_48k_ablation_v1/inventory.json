@@ -1,0 +1,1127 @@
+{
+  "last1": {
+    "group_order": {
+      "adamw_decay": [
+        "model.state_projector.layers.0.weight",
+        "model.state_projector.layers.2.weight",
+        "model.action_projector.layers.0.weight",
+        "model.action_projector.layers.2.weight",
+        "model.action_output_layer.layers.0.weight",
+        "model.action_output_layer.layers.2.weight",
+        "model.t_embedder.mlp.0.weight",
+        "model.t_embedder.mlp.2.weight",
+        "model.t_projector.layers.0.weight",
+        "model.sink.weight"
+      ],
+      "adamw_no_decay": [
+        "model.vlm.model.visual.blocks.23.norm1.weight",
+        "model.vlm.model.visual.blocks.23.norm1.bias",
+        "model.vlm.model.visual.blocks.23.norm2.weight",
+        "model.vlm.model.visual.blocks.23.norm2.bias",
+        "model.vlm.model.visual.blocks.23.attn.qkv.bias",
+        "model.vlm.model.visual.blocks.23.attn.proj.bias",
+        "model.vlm.model.visual.blocks.23.mlp.linear_fc1.bias",
+        "model.vlm.model.visual.blocks.23.mlp.linear_fc2.bias",
+        "model.vlm.model.language_model.layers.35.self_attn.q_norm.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.k_norm.weight",
+        "model.vlm.model.language_model.layers.35.input_layernorm.weight",
+        "model.vlm.model.language_model.layers.35.post_attention_layernorm.weight",
+        "model.dit.layers.35.attn.qkv_proj.bias",
+        "model.dit.layers.35.attn.q_norm.weight",
+        "model.dit.layers.35.attn.k_norm.weight",
+        "model.dit.layers.35.input_layernorm.weight",
+        "model.dit.layers.35.post_layernorm.weight",
+        "model.t_projector.layers.0.bias"
+      ],
+      "muon_hidden_matrix": [
+        "model.vlm.model.visual.blocks.23.attn.qkv.weight",
+        "model.vlm.model.visual.blocks.23.attn.proj.weight",
+        "model.vlm.model.visual.blocks.23.mlp.linear_fc1.weight",
+        "model.vlm.model.visual.blocks.23.mlp.linear_fc2.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.q_proj.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.k_proj.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.v_proj.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.o_proj.weight",
+        "model.vlm.model.language_model.layers.35.mlp.gate_proj.weight",
+        "model.vlm.model.language_model.layers.35.mlp.up_proj.weight",
+        "model.vlm.model.language_model.layers.35.mlp.down_proj.weight",
+        "model.dit.layers.35.adaln_table",
+        "model.dit.layers.35.attn.qkv_proj.weight",
+        "model.dit.layers.35.attn.o_proj.weight",
+        "model.dit.layers.35.mlp.gate_proj.weight",
+        "model.dit.layers.35.mlp.up_proj.weight",
+        "model.dit.layers.35.mlp.down_proj.weight"
+      ]
+    },
+    "routing": {
+      "backend": "pytorch-optimizer==4.1.0",
+      "element_counts": {
+        "adamw_decay": 10933248,
+        "adamw_no_decay": 30208,
+        "muon_hidden_matrix": 130291712
+      },
+      "last_n": 1,
+      "schema": "xr1-fresh-balanced-routing-v1",
+      "sha256": "6d9a2375435b6c7f175cc03dfd6971cb13de081fba2b2c06d830e37457891ecf",
+      "tensor_counts": {
+        "adamw_decay": 10,
+        "adamw_no_decay": 18,
+        "muon_hidden_matrix": 17
+      },
+      "total_trainable_elements": 141255168,
+      "total_trainable_tensors": 45
+    },
+    "rows": {
+      "model.action_output_layer.layers.0.weight": {
+        "elements": 1048576,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.action_output_layer.layers.2.weight": {
+        "elements": 61440,
+        "group": "adamw_decay",
+        "shape": [
+          60,
+          1024
+        ]
+      },
+      "model.action_projector.layers.0.weight": {
+        "elements": 61440,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          60
+        ]
+      },
+      "model.action_projector.layers.2.weight": {
+        "elements": 1048576,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.dit.layers.35.adaln_table": {
+        "elements": 6144,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          6,
+          1024
+        ]
+      },
+      "model.dit.layers.35.attn.k_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.dit.layers.35.attn.o_proj.weight": {
+        "elements": 1048576,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.dit.layers.35.attn.q_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.dit.layers.35.attn.qkv_proj.bias": {
+        "elements": 3072,
+        "group": "adamw_no_decay",
+        "shape": [
+          3072
+        ]
+      },
+      "model.dit.layers.35.attn.qkv_proj.weight": {
+        "elements": 3145728,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          3072,
+          1024
+        ]
+      },
+      "model.dit.layers.35.input_layernorm.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.dit.layers.35.mlp.down_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          4096
+        ]
+      },
+      "model.dit.layers.35.mlp.gate_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.dit.layers.35.mlp.up_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.dit.layers.35.post_layernorm.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.sink.weight": {
+        "elements": 1024,
+        "group": "adamw_decay",
+        "shape": [
+          1,
+          1024
+        ]
+      },
+      "model.state_projector.layers.0.weight": {
+        "elements": 61440,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          60
+        ]
+      },
+      "model.state_projector.layers.2.weight": {
+        "elements": 1048576,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.t_embedder.mlp.0.weight": {
+        "elements": 262144,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          256
+        ]
+      },
+      "model.t_embedder.mlp.2.weight": {
+        "elements": 1048576,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.t_projector.layers.0.bias": {
+        "elements": 6144,
+        "group": "adamw_no_decay",
+        "shape": [
+          6144
+        ]
+      },
+      "model.t_projector.layers.0.weight": {
+        "elements": 6291456,
+        "group": "adamw_decay",
+        "shape": [
+          6144,
+          1024
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.input_layernorm.weight": {
+        "elements": 2560,
+        "group": "adamw_no_decay",
+        "shape": [
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.mlp.down_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          2560,
+          9728
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.mlp.gate_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          9728,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.mlp.up_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          9728,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.post_attention_layernorm.weight": {
+        "elements": 2560,
+        "group": "adamw_no_decay",
+        "shape": [
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.k_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.k_proj.weight": {
+        "elements": 2621440,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.o_proj.weight": {
+        "elements": 10485760,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          2560,
+          4096
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.q_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.q_proj.weight": {
+        "elements": 10485760,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.v_proj.weight": {
+        "elements": 2621440,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          2560
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.attn.proj.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.attn.proj.weight": {
+        "elements": 1048576,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.attn.qkv.bias": {
+        "elements": 3072,
+        "group": "adamw_no_decay",
+        "shape": [
+          3072
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.attn.qkv.weight": {
+        "elements": 3145728,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          3072,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.mlp.linear_fc1.bias": {
+        "elements": 4096,
+        "group": "adamw_no_decay",
+        "shape": [
+          4096
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.mlp.linear_fc1.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.mlp.linear_fc2.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.mlp.linear_fc2.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          4096
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.norm1.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.norm1.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.norm2.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.norm2.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      }
+    },
+    "selected_keys_sha256": "b628108cb91afc9eb570235952f9cdf670bdc73f6135e0c146f44f7b69f4a134"
+  },
+  "last2": {
+    "group_order": {
+      "adamw_decay": [
+        "model.state_projector.layers.0.weight",
+        "model.state_projector.layers.2.weight",
+        "model.action_projector.layers.0.weight",
+        "model.action_projector.layers.2.weight",
+        "model.action_output_layer.layers.0.weight",
+        "model.action_output_layer.layers.2.weight",
+        "model.t_embedder.mlp.0.weight",
+        "model.t_embedder.mlp.2.weight",
+        "model.t_projector.layers.0.weight",
+        "model.sink.weight"
+      ],
+      "adamw_no_decay": [
+        "model.vlm.model.visual.blocks.22.norm1.weight",
+        "model.vlm.model.visual.blocks.22.norm1.bias",
+        "model.vlm.model.visual.blocks.22.norm2.weight",
+        "model.vlm.model.visual.blocks.22.norm2.bias",
+        "model.vlm.model.visual.blocks.22.attn.qkv.bias",
+        "model.vlm.model.visual.blocks.22.attn.proj.bias",
+        "model.vlm.model.visual.blocks.22.mlp.linear_fc1.bias",
+        "model.vlm.model.visual.blocks.22.mlp.linear_fc2.bias",
+        "model.vlm.model.visual.blocks.23.norm1.weight",
+        "model.vlm.model.visual.blocks.23.norm1.bias",
+        "model.vlm.model.visual.blocks.23.norm2.weight",
+        "model.vlm.model.visual.blocks.23.norm2.bias",
+        "model.vlm.model.visual.blocks.23.attn.qkv.bias",
+        "model.vlm.model.visual.blocks.23.attn.proj.bias",
+        "model.vlm.model.visual.blocks.23.mlp.linear_fc1.bias",
+        "model.vlm.model.visual.blocks.23.mlp.linear_fc2.bias",
+        "model.vlm.model.language_model.layers.34.self_attn.q_norm.weight",
+        "model.vlm.model.language_model.layers.34.self_attn.k_norm.weight",
+        "model.vlm.model.language_model.layers.34.input_layernorm.weight",
+        "model.vlm.model.language_model.layers.34.post_attention_layernorm.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.q_norm.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.k_norm.weight",
+        "model.vlm.model.language_model.layers.35.input_layernorm.weight",
+        "model.vlm.model.language_model.layers.35.post_attention_layernorm.weight",
+        "model.dit.layers.34.attn.qkv_proj.bias",
+        "model.dit.layers.34.attn.q_norm.weight",
+        "model.dit.layers.34.attn.k_norm.weight",
+        "model.dit.layers.34.input_layernorm.weight",
+        "model.dit.layers.34.post_layernorm.weight",
+        "model.dit.layers.35.attn.qkv_proj.bias",
+        "model.dit.layers.35.attn.q_norm.weight",
+        "model.dit.layers.35.attn.k_norm.weight",
+        "model.dit.layers.35.input_layernorm.weight",
+        "model.dit.layers.35.post_layernorm.weight",
+        "model.t_projector.layers.0.bias"
+      ],
+      "muon_hidden_matrix": [
+        "model.vlm.model.visual.blocks.22.attn.qkv.weight",
+        "model.vlm.model.visual.blocks.22.attn.proj.weight",
+        "model.vlm.model.visual.blocks.22.mlp.linear_fc1.weight",
+        "model.vlm.model.visual.blocks.22.mlp.linear_fc2.weight",
+        "model.vlm.model.visual.blocks.23.attn.qkv.weight",
+        "model.vlm.model.visual.blocks.23.attn.proj.weight",
+        "model.vlm.model.visual.blocks.23.mlp.linear_fc1.weight",
+        "model.vlm.model.visual.blocks.23.mlp.linear_fc2.weight",
+        "model.vlm.model.language_model.layers.34.self_attn.q_proj.weight",
+        "model.vlm.model.language_model.layers.34.self_attn.k_proj.weight",
+        "model.vlm.model.language_model.layers.34.self_attn.v_proj.weight",
+        "model.vlm.model.language_model.layers.34.self_attn.o_proj.weight",
+        "model.vlm.model.language_model.layers.34.mlp.gate_proj.weight",
+        "model.vlm.model.language_model.layers.34.mlp.up_proj.weight",
+        "model.vlm.model.language_model.layers.34.mlp.down_proj.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.q_proj.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.k_proj.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.v_proj.weight",
+        "model.vlm.model.language_model.layers.35.self_attn.o_proj.weight",
+        "model.vlm.model.language_model.layers.35.mlp.gate_proj.weight",
+        "model.vlm.model.language_model.layers.35.mlp.up_proj.weight",
+        "model.vlm.model.language_model.layers.35.mlp.down_proj.weight",
+        "model.dit.layers.34.adaln_table",
+        "model.dit.layers.34.attn.qkv_proj.weight",
+        "model.dit.layers.34.attn.o_proj.weight",
+        "model.dit.layers.34.mlp.gate_proj.weight",
+        "model.dit.layers.34.mlp.up_proj.weight",
+        "model.dit.layers.34.mlp.down_proj.weight",
+        "model.dit.layers.35.adaln_table",
+        "model.dit.layers.35.attn.qkv_proj.weight",
+        "model.dit.layers.35.attn.o_proj.weight",
+        "model.dit.layers.35.mlp.gate_proj.weight",
+        "model.dit.layers.35.mlp.up_proj.weight",
+        "model.dit.layers.35.mlp.down_proj.weight"
+      ]
+    },
+    "routing": {
+      "backend": "pytorch-optimizer==4.1.0",
+      "element_counts": {
+        "adamw_decay": 10933248,
+        "adamw_no_decay": 54272,
+        "muon_hidden_matrix": 260583424
+      },
+      "last_n": 2,
+      "schema": "xr1-fresh-balanced-routing-v1",
+      "sha256": "cac07278f2fb8605def127a1b5d9a63a57b25ca6fabe48e3c5148022d9f86ea6",
+      "tensor_counts": {
+        "adamw_decay": 10,
+        "adamw_no_decay": 35,
+        "muon_hidden_matrix": 34
+      },
+      "total_trainable_elements": 271570944,
+      "total_trainable_tensors": 79
+    },
+    "rows": {
+      "model.action_output_layer.layers.0.weight": {
+        "elements": 1048576,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.action_output_layer.layers.2.weight": {
+        "elements": 61440,
+        "group": "adamw_decay",
+        "shape": [
+          60,
+          1024
+        ]
+      },
+      "model.action_projector.layers.0.weight": {
+        "elements": 61440,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          60
+        ]
+      },
+      "model.action_projector.layers.2.weight": {
+        "elements": 1048576,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.dit.layers.34.adaln_table": {
+        "elements": 6144,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          6,
+          1024
+        ]
+      },
+      "model.dit.layers.34.attn.k_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.dit.layers.34.attn.o_proj.weight": {
+        "elements": 1048576,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.dit.layers.34.attn.q_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.dit.layers.34.attn.qkv_proj.bias": {
+        "elements": 3072,
+        "group": "adamw_no_decay",
+        "shape": [
+          3072
+        ]
+      },
+      "model.dit.layers.34.attn.qkv_proj.weight": {
+        "elements": 3145728,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          3072,
+          1024
+        ]
+      },
+      "model.dit.layers.34.input_layernorm.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.dit.layers.34.mlp.down_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          4096
+        ]
+      },
+      "model.dit.layers.34.mlp.gate_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.dit.layers.34.mlp.up_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.dit.layers.34.post_layernorm.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.dit.layers.35.adaln_table": {
+        "elements": 6144,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          6,
+          1024
+        ]
+      },
+      "model.dit.layers.35.attn.k_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.dit.layers.35.attn.o_proj.weight": {
+        "elements": 1048576,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.dit.layers.35.attn.q_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.dit.layers.35.attn.qkv_proj.bias": {
+        "elements": 3072,
+        "group": "adamw_no_decay",
+        "shape": [
+          3072
+        ]
+      },
+      "model.dit.layers.35.attn.qkv_proj.weight": {
+        "elements": 3145728,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          3072,
+          1024
+        ]
+      },
+      "model.dit.layers.35.input_layernorm.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.dit.layers.35.mlp.down_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          4096
+        ]
+      },
+      "model.dit.layers.35.mlp.gate_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.dit.layers.35.mlp.up_proj.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.dit.layers.35.post_layernorm.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.sink.weight": {
+        "elements": 1024,
+        "group": "adamw_decay",
+        "shape": [
+          1,
+          1024
+        ]
+      },
+      "model.state_projector.layers.0.weight": {
+        "elements": 61440,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          60
+        ]
+      },
+      "model.state_projector.layers.2.weight": {
+        "elements": 1048576,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.t_embedder.mlp.0.weight": {
+        "elements": 262144,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          256
+        ]
+      },
+      "model.t_embedder.mlp.2.weight": {
+        "elements": 1048576,
+        "group": "adamw_decay",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.t_projector.layers.0.bias": {
+        "elements": 6144,
+        "group": "adamw_no_decay",
+        "shape": [
+          6144
+        ]
+      },
+      "model.t_projector.layers.0.weight": {
+        "elements": 6291456,
+        "group": "adamw_decay",
+        "shape": [
+          6144,
+          1024
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.input_layernorm.weight": {
+        "elements": 2560,
+        "group": "adamw_no_decay",
+        "shape": [
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.mlp.down_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          2560,
+          9728
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.mlp.gate_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          9728,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.mlp.up_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          9728,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.post_attention_layernorm.weight": {
+        "elements": 2560,
+        "group": "adamw_no_decay",
+        "shape": [
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.self_attn.k_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.self_attn.k_proj.weight": {
+        "elements": 2621440,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.self_attn.o_proj.weight": {
+        "elements": 10485760,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          2560,
+          4096
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.self_attn.q_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.self_attn.q_proj.weight": {
+        "elements": 10485760,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.34.self_attn.v_proj.weight": {
+        "elements": 2621440,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.input_layernorm.weight": {
+        "elements": 2560,
+        "group": "adamw_no_decay",
+        "shape": [
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.mlp.down_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          2560,
+          9728
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.mlp.gate_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          9728,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.mlp.up_proj.weight": {
+        "elements": 24903680,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          9728,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.post_attention_layernorm.weight": {
+        "elements": 2560,
+        "group": "adamw_no_decay",
+        "shape": [
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.k_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.k_proj.weight": {
+        "elements": 2621440,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.o_proj.weight": {
+        "elements": 10485760,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          2560,
+          4096
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.q_norm.weight": {
+        "elements": 128,
+        "group": "adamw_no_decay",
+        "shape": [
+          128
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.q_proj.weight": {
+        "elements": 10485760,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          2560
+        ]
+      },
+      "model.vlm.model.language_model.layers.35.self_attn.v_proj.weight": {
+        "elements": 2621440,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          2560
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.attn.proj.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.attn.proj.weight": {
+        "elements": 1048576,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.attn.qkv.bias": {
+        "elements": 3072,
+        "group": "adamw_no_decay",
+        "shape": [
+          3072
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.attn.qkv.weight": {
+        "elements": 3145728,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          3072,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.mlp.linear_fc1.bias": {
+        "elements": 4096,
+        "group": "adamw_no_decay",
+        "shape": [
+          4096
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.mlp.linear_fc1.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.mlp.linear_fc2.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.mlp.linear_fc2.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          4096
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.norm1.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.norm1.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.norm2.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.22.norm2.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.attn.proj.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.attn.proj.weight": {
+        "elements": 1048576,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.attn.qkv.bias": {
+        "elements": 3072,
+        "group": "adamw_no_decay",
+        "shape": [
+          3072
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.attn.qkv.weight": {
+        "elements": 3145728,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          3072,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.mlp.linear_fc1.bias": {
+        "elements": 4096,
+        "group": "adamw_no_decay",
+        "shape": [
+          4096
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.mlp.linear_fc1.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          4096,
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.mlp.linear_fc2.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.mlp.linear_fc2.weight": {
+        "elements": 4194304,
+        "group": "muon_hidden_matrix",
+        "shape": [
+          1024,
+          4096
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.norm1.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.norm1.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.norm2.bias": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      },
+      "model.vlm.model.visual.blocks.23.norm2.weight": {
+        "elements": 1024,
+        "group": "adamw_no_decay",
+        "shape": [
+          1024
+        ]
+      }
+    },
+    "selected_keys_sha256": "9f68925624f3e8d29c50dd271e9e5dd0930bc2789c0d59bfd5a540f08e49c876"
+  }
+}

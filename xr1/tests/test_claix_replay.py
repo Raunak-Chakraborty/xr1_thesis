@@ -142,6 +142,7 @@ class ReplayTest(unittest.TestCase):
 
     def test_compact_table_preserves_original_cycles(self):
         dataset = DoosanJsonDataset.__new__(DoosanJsonDataset)
+        dataset._motion_focus_plan = None
         dataset.files = ['/fixture/a', '/fixture/zero', '/fixture/b']
         dataset.sampler_seed, dataset.max_samples = 42, 21
         counts = [4, 0, 3]

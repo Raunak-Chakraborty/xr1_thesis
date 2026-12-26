@@ -1,0 +1,3337 @@
+{
+  "source_sha256": "2a9f27e23a03983a198068a5d27b6c127d931663f3e1fbddd1839ad1e7068513",
+  "windows": [
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 70,
+      "seed": 20261110,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 70,
+      "seed": 20261111,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 120,
+      "seed": 20261112,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 120,
+      "seed": 20261113,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 0,
+      "seed": 20261114,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 0,
+      "seed": 20261115,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 190,
+      "seed": 20261116,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 190,
+      "seed": 20261117,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 50,
+      "seed": 20261118,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 50,
+      "seed": 20261119,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 100,
+      "seed": 20261120,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 100,
+      "seed": 20261121,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 0,
+      "seed": 20261122,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 0,
+      "seed": 20261123,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 230,
+      "seed": 20261124,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 230,
+      "seed": 20261125,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 300,
+      "seed": 20261126,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 300,
+      "seed": 20261127,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 940,
+      "seed": 20261128,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 940,
+      "seed": 20261129,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 160,
+      "seed": 20261130,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 160,
+      "seed": 20261131,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 450,
+      "seed": 20261132,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 450,
+      "seed": 20261133,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 50,
+      "seed": 20261134,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 50,
+      "seed": 20261135,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 90,
+      "seed": 20261136,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 90,
+      "seed": 20261137,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 0,
+      "seed": 20261138,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 0,
+      "seed": 20261139,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 440,
+      "seed": 20261140,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 440,
+      "seed": 20261141,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 90,
+      "seed": 20261142,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 90,
+      "seed": 20261143,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 340,
+      "seed": 20261144,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 340,
+      "seed": 20261145,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 0,
+      "seed": 20261146,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 0,
+      "seed": 20261147,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 120,
+      "seed": 20261148,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 120,
+      "seed": 20261149,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 50,
+      "seed": 20261150,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 50,
+      "seed": 20261151,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 180,
+      "seed": 20261152,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 180,
+      "seed": 20261153,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 0,
+      "seed": 20261154,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 0,
+      "seed": 20261155,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 300,
+      "seed": 20261156,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 300,
+      "seed": 20261157,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 80,
+      "seed": 20261158,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 80,
+      "seed": 20261159,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 890,
+      "seed": 20261160,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 890,
+      "seed": 20261161,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 0,
+      "seed": 20261162,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 0,
+      "seed": 20261163,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 820,
+      "seed": 20261164,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 820,
+      "seed": 20261165,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 80,
+      "seed": 20261166,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 80,
+      "seed": 20261167,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 430,
+      "seed": 20261168,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 430,
+      "seed": 20261169,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 0,
+      "seed": 20261170,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 0,
+      "seed": 20261171,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 380,
+      "seed": 20261172,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 380,
+      "seed": 20261173,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 80,
+      "seed": 20261174,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 80,
+      "seed": 20261175,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 190,
+      "seed": 20261176,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 190,
+      "seed": 20261177,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 0,
+      "seed": 20261178,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 0,
+      "seed": 20261179,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 280,
+      "seed": 20261180,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 280,
+      "seed": 20261181,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 40,
+      "seed": 20261182,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 40,
+      "seed": 20261183,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 300,
+      "seed": 20261184,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 300,
+      "seed": 20261185,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 0,
+      "seed": 20261186,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 0,
+      "seed": 20261187,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 230,
+      "seed": 20261188,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 230,
+      "seed": 20261189,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 270,
+      "seed": 20261190,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 270,
+      "seed": 20261191,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 420,
+      "seed": 20261192,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 420,
+      "seed": 20261193,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 0,
+      "seed": 20261194,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 0,
+      "seed": 20261195,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 30,
+      "seed": 20261196,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 30,
+      "seed": 20261197,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 180,
+      "seed": 20261198,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 180,
+      "seed": 20261199,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 430,
+      "seed": 20261200,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 430,
+      "seed": 20261201,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 0,
+      "seed": 20261202,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 0,
+      "seed": 20261203,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 140,
+      "seed": 20261204,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 140,
+      "seed": 20261205,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 540,
+      "seed": 20261206,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 540,
+      "seed": 20261207,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 380,
+      "seed": 20261208,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 380,
+      "seed": 20261209,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 120,
+      "seed": 20261210,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 120,
+      "seed": 20261211,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 460,
+      "seed": 20261212,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 460,
+      "seed": 20261213,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 250,
+      "seed": 20261214,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 250,
+      "seed": 20261215,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 320,
+      "seed": 20261216,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 320,
+      "seed": 20261217,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 0,
+      "seed": 20261218,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 0,
+      "seed": 20261219,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 280,
+      "seed": 20261220,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 280,
+      "seed": 20261221,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 170,
+      "seed": 20261222,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 170,
+      "seed": 20261223,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 520,
+      "seed": 20261224,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 520,
+      "seed": 20261225,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 0,
+      "seed": 20261226,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 0,
+      "seed": 20261227,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 50,
+      "seed": 20261228,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 50,
+      "seed": 20261229,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 70,
+      "seed": 20261230,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 70,
+      "seed": 20261231,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 150,
+      "seed": 20261232,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 150,
+      "seed": 20261233,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 0,
+      "seed": 20261234,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 0,
+      "seed": 20261235,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 270,
+      "seed": 20261236,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 270,
+      "seed": 20261237,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 150,
+      "seed": 20261238,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 150,
+      "seed": 20261239,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 30,
+      "seed": 20261240,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 30,
+      "seed": 20261241,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 0,
+      "seed": 20261242,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 0,
+      "seed": 20261243,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 210,
+      "seed": 20261244,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 210,
+      "seed": 20261245,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 330,
+      "seed": 20261246,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 330,
+      "seed": 20261247,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 60,
+      "seed": 20261248,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 60,
+      "seed": 20261249,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 0,
+      "seed": 20261250,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 0,
+      "seed": 20261251,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 30,
+      "seed": 20261252,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 30,
+      "seed": 20261253,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 350,
+      "seed": 20261254,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 350,
+      "seed": 20261255,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 40,
+      "seed": 20261256,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 40,
+      "seed": 20261257,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 0,
+      "seed": 20261258,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 0,
+      "seed": 20261259,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 678,
+      "seed": 20261260,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 678,
+      "seed": 20261261,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 40,
+      "seed": 20261262,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 40,
+      "seed": 20261263,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 500,
+      "seed": 20261264,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 500,
+      "seed": 20261265,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 577,
+      "seed": 20261266,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 577,
+      "seed": 20261267,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 370,
+      "seed": 20261268,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 370,
+      "seed": 20261269,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 120,
+      "seed": 20261270,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 120,
+      "seed": 20261271,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 220,
+      "seed": 20261272,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 220,
+      "seed": 20261273,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 0,
+      "seed": 20261274,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 0,
+      "seed": 20261275,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 440,
+      "seed": 20261276,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 440,
+      "seed": 20261277,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 170,
+      "seed": 20261278,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 170,
+      "seed": 20261279,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 70,
+      "seed": 20261280,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 70,
+      "seed": 20261281,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 0,
+      "seed": 20261282,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 0,
+      "seed": 20261283,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 550,
+      "seed": 20261284,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 550,
+      "seed": 20261285,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 170,
+      "seed": 20261286,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 170,
+      "seed": 20261287,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 70,
+      "seed": 20261288,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 70,
+      "seed": 20261289,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 0,
+      "seed": 20261290,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 0,
+      "seed": 20261291,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 400,
+      "seed": 20261292,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 400,
+      "seed": 20261293,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 40,
+      "seed": 20261294,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 40,
+      "seed": 20261295,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 1600,
+      "seed": 20261296,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 1600,
+      "seed": 20261297,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 1550,
+      "seed": 20261298,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 1550,
+      "seed": 20261299,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 820,
+      "seed": 20261300,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 820,
+      "seed": 20261301,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 60,
+      "seed": 20261302,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 60,
+      "seed": 20261303,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1910,
+      "seed": 20261304,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1910,
+      "seed": 20261305,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1290,
+      "seed": 20261306,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1290,
+      "seed": 20261307,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1120,
+      "seed": 20261308,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1120,
+      "seed": 20261309,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 240,
+      "seed": 20261310,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 240,
+      "seed": 20261311,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1420,
+      "seed": 20261312,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1420,
+      "seed": 20261313,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1000,
+      "seed": 20261314,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1000,
+      "seed": 20261315,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 360,
+      "seed": 20261316,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 360,
+      "seed": 20261317,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 140,
+      "seed": 20261318,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 140,
+      "seed": 20261319,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1290,
+      "seed": 20261320,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1290,
+      "seed": 20261321,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1240,
+      "seed": 20261322,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1240,
+      "seed": 20261323,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1380,
+      "seed": 20261324,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1380,
+      "seed": 20261325,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 50,
+      "seed": 20261326,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 50,
+      "seed": 20261327,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 1560,
+      "seed": 20261328,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 1560,
+      "seed": 20261329,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 0,
+      "seed": 20261330,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 0,
+      "seed": 20261331,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 2440,
+      "seed": 20261332,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 2440,
+      "seed": 20261333,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 90,
+      "seed": 20261334,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 90,
+      "seed": 20261335,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 900,
+      "seed": 20261336,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 900,
+      "seed": 20261337,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 350,
+      "seed": 20261338,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 350,
+      "seed": 20261339,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 670,
+      "seed": 20261340,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 670,
+      "seed": 20261341,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 290,
+      "seed": 20261342,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 290,
+      "seed": 20261343,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 370,
+      "seed": 20261344,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 370,
+      "seed": 20261345,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 0,
+      "seed": 20261346,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 0,
+      "seed": 20261347,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 780,
+      "seed": 20261348,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 780,
+      "seed": 20261349,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 70,
+      "seed": 20261350,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 70,
+      "seed": 20261351,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 1070,
+      "seed": 20261352,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 1070,
+      "seed": 20261353,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 660,
+      "seed": 20261354,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 660,
+      "seed": 20261355,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 160,
+      "seed": 20261356,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 160,
+      "seed": 20261357,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 140,
+      "seed": 20261358,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 140,
+      "seed": 20261359,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 2080,
+      "seed": 20261360,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 2080,
+      "seed": 20261361,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 2200,
+      "seed": 20261362,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 2200,
+      "seed": 20261363,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 780,
+      "seed": 20261364,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 780,
+      "seed": 20261365,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 80,
+      "seed": 20261366,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 80,
+      "seed": 20261367,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 20,
+      "seed": 20261368,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 20,
+      "seed": 20261369,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 170,
+      "seed": 20261370,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 170,
+      "seed": 20261371,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 640,
+      "seed": 20261372,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 640,
+      "seed": 20261373,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 90,
+      "seed": 20261374,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 90,
+      "seed": 20261375,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 1490,
+      "seed": 20261376,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 1490,
+      "seed": 20261377,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 430,
+      "seed": 20261378,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 430,
+      "seed": 20261379,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 1030,
+      "seed": 20261380,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 1030,
+      "seed": 20261381,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 321,
+      "seed": 20261382,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 321,
+      "seed": 20261383,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 275,
+      "seed": 20261384,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 275,
+      "seed": 20261385,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 1071,
+      "seed": 20261386,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 1071,
+      "seed": 20261387,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 520,
+      "seed": 20261388,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 520,
+      "seed": 20261389,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 497,
+      "seed": 20261390,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 497,
+      "seed": 20261391,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 473,
+      "seed": 20261392,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 473,
+      "seed": 20261393,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 932,
+      "seed": 20261394,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 932,
+      "seed": 20261395,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 519,
+      "seed": 20261396,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 519,
+      "seed": 20261397,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 410,
+      "seed": 20261398,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 410,
+      "seed": 20261399,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 483,
+      "seed": 20261400,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 483,
+      "seed": 20261401,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 600,
+      "seed": 20261402,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 600,
+      "seed": 20261403,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 678,
+      "seed": 20261404,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 678,
+      "seed": 20261405,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 715,
+      "seed": 20261406,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 715,
+      "seed": 20261407,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 746,
+      "seed": 20261408,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 746,
+      "seed": 20261409,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 1276,
+      "seed": 20261410,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 1276,
+      "seed": 20261411,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 496,
+      "seed": 20261412,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 496,
+      "seed": 20261413,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 547,
+      "seed": 20261414,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 547,
+      "seed": 20261415,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 373,
+      "seed": 20261416,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 373,
+      "seed": 20261417,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 698,
+      "seed": 20261418,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 698,
+      "seed": 20261419,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 597,
+      "seed": 20261420,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 597,
+      "seed": 20261421,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 522,
+      "seed": 20261422,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 522,
+      "seed": 20261423,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 650,
+      "seed": 20261424,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 650,
+      "seed": 20261425,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 668,
+      "seed": 20261426,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 668,
+      "seed": 20261427,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 1744,
+      "seed": 20261428,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 1744,
+      "seed": 20261429,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1974,
+      "seed": 20261430,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1974,
+      "seed": 20261431,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1515,
+      "seed": 20261432,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1515,
+      "seed": 20261433,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1423,
+      "seed": 20261434,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1423,
+      "seed": 20261435,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 2688,
+      "seed": 20261436,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 2688,
+      "seed": 20261437,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 1379,
+      "seed": 20261438,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 1379,
+      "seed": 20261439,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 944,
+      "seed": 20261440,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 944,
+      "seed": 20261441,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 1847,
+      "seed": 20261442,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 1847,
+      "seed": 20261443,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 2914,
+      "seed": 20261444,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 2914,
+      "seed": 20261445,
+      "valid": 29,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 963,
+      "seed": 20261446,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 963,
+      "seed": 20261447,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 2032,
+      "seed": 20261448,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 2032,
+      "seed": 20261449,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 48,
+      "seed": 1916836822,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 113,
+      "seed": 535120034,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 178,
+      "seed": 4205622375,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/big_plate/episode_000001/episode_000001.json",
+      "frame": 243,
+      "seed": 787226871,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 41,
+      "seed": 3768240532,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 95,
+      "seed": 2190295499,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 150,
+      "seed": 2152640480,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand/episode_000006/episode_000006.json",
+      "frame": 205,
+      "seed": 3673510754,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 160,
+      "seed": 3114148787,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 374,
+      "seed": 3721980105,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 588,
+      "seed": 1356992302,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/clock_hand_quest/episode_000003/episode_000003.json",
+      "frame": 802,
+      "seed": 2016083575,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 78,
+      "seed": 1094213248,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 182,
+      "seed": 2507345662,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 286,
+      "seed": 2498586576,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_peg/episode_000008/episode_000008.json",
+      "frame": 390,
+      "seed": 2429223822,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 74,
+      "seed": 1516057787,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 173,
+      "seed": 3027158848,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 273,
+      "seed": 1663659620,
+      "valid": 18,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/round_square_peg/episode_000013/episode_000013.json",
+      "frame": 372,
+      "seed": 2882454892,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 70,
+      "seed": 3785716322,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 165,
+      "seed": 1478672904,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 259,
+      "seed": 1492220174,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate/episode_000003/episode_000003.json",
+      "frame": 354,
+      "seed": 3543082204,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 141,
+      "seed": 1838406814,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 329,
+      "seed": 3175444582,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 518,
+      "seed": 1478922608,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/small_plate_quest/episode_000009/episode_000009.json",
+      "frame": 706,
+      "seed": 1207025386,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 78,
+      "seed": 1098880463,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 182,
+      "seed": 2637885125,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 286,
+      "seed": 2740856808,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000015/episode_000015.json",
+      "frame": 390,
+      "seed": 1015410502,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 63,
+      "seed": 304717320,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 147,
+      "seed": 2456377023,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 231,
+      "seed": 140558543,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/angled_insertion/square_peg/episode_000019/episode_000019.json",
+      "frame": 315,
+      "seed": 2872846206,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 72,
+      "seed": 2471534997,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 170,
+      "seed": 3431143356,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 267,
+      "seed": 2805548510,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/big_plate/episode_000014/episode_000014.json",
+      "frame": 364,
+      "seed": 1694443941,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 90,
+      "seed": 922714718,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 210,
+      "seed": 110449292,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 330,
+      "seed": 4222686980,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000000/episode_000000.json",
+      "frame": 450,
+      "seed": 3455817669,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 102,
+      "seed": 720729128,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 238,
+      "seed": 1531844006,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 375,
+      "seed": 2812246229,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand/episode_000015/episode_000015.json",
+      "frame": 511,
+      "seed": 422335845,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 107,
+      "seed": 3550064228,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 249,
+      "seed": 3584074307,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 392,
+      "seed": 3895180433,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000016/episode_000016.json",
+      "frame": 535,
+      "seed": 2060831251,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 112,
+      "seed": 2866665296,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 261,
+      "seed": 4139429617,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 411,
+      "seed": 566290636,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/clock_hand_quest/episode_000017/episode_000017.json",
+      "frame": 561,
+      "seed": 667749997,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 192,
+      "seed": 2169743915,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 449,
+      "seed": 3359484751,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 706,
+      "seed": 2872942721,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000005/episode_000005.json",
+      "frame": 963,
+      "seed": 1278887503,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 74,
+      "seed": 3437768703,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 173,
+      "seed": 896850612,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 272,
+      "seed": 3744043546,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_peg/episode_000017/episode_000017.json",
+      "frame": 371,
+      "seed": 2679598381,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 83,
+      "seed": 1675185462,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 193,
+      "seed": 4232508013,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 304,
+      "seed": 3174656107,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000000/episode_000000.json",
+      "frame": 415,
+      "seed": 3394818968,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 55,
+      "seed": 1390570829,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 130,
+      "seed": 3811396868,
+      "valid": 24,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 204,
+      "seed": 2818251146,
+      "valid": 18,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/round_square_peg/episode_000004/episode_000004.json",
+      "frame": 279,
+      "seed": 2189929277,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 104,
+      "seed": 2033165330,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 243,
+      "seed": 1345917037,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 383,
+      "seed": 3380057190,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate/episode_000004/episode_000004.json",
+      "frame": 522,
+      "seed": 355523151,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 89,
+      "seed": 420678931,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 208,
+      "seed": 1010763689,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 327,
+      "seed": 232930795,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/small_plate_quest/episode_000001/episode_000001.json",
+      "frame": 447,
+      "seed": 1796258768,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 78,
+      "seed": 3345452432,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 182,
+      "seed": 4188023807,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 287,
+      "seed": 1070157596,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000009/episode_000009.json",
+      "frame": 391,
+      "seed": 2469251475,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 98,
+      "seed": 3861967951,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 229,
+      "seed": 37319247,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 360,
+      "seed": 2474188645,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000011/episode_000011.json",
+      "frame": 492,
+      "seed": 273005352,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 100,
+      "seed": 228522394,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 235,
+      "seed": 1414246400,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 370,
+      "seed": 520044114,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "cranfield_converted/vertical_insertion/square_peg/episode_000024/episode_000024.json",
+      "frame": 504,
+      "seed": 1283889162,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 262,
+      "seed": 3206132767,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 611,
+      "seed": 3470488337,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 961,
+      "seed": 3599249915,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000001/episode_000001.json",
+      "frame": 1311,
+      "seed": 4290651497,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 296,
+      "seed": 4110484811,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 690,
+      "seed": 3829429612,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1085,
+      "seed": 3422580426,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/circular_gear_quest/episode_000004/episode_000004.json",
+      "frame": 1480,
+      "seed": 275066607,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 227,
+      "seed": 714892417,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 529,
+      "seed": 404465426,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 832,
+      "seed": 3045653726,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1135,
+      "seed": 2908694287,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 213,
+      "seed": 3946716316,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 498,
+      "seed": 4218163034,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 782,
+      "seed": 1033266041,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_large_quest/episode_000016/episode_000016.json",
+      "frame": 1067,
+      "seed": 1825163168,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 403,
+      "seed": 2140432940,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 940,
+      "seed": 3714531910,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 1477,
+      "seed": 3893582899,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000008/episode_000008.json",
+      "frame": 2015,
+      "seed": 2967622469,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 206,
+      "seed": 1991508329,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 482,
+      "seed": 544263614,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 758,
+      "seed": 4079203457,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/angled_insertion/square_gear_small_quest/episode_000013/episode_000013.json",
+      "frame": 1034,
+      "seed": 3469150616,
+      "valid": 30,
+      "near": true
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 144,
+      "seed": 3411905275,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 337,
+      "seed": 1559302774,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 529,
+      "seed": 3799574787,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000005/episode_000005.json",
+      "frame": 722,
+      "seed": 3725260660,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 277,
+      "seed": 1812921167,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 648,
+      "seed": 527751325,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 1018,
+      "seed": 575742169,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/circular_gear_quest/episode_000009/episode_000009.json",
+      "frame": 1389,
+      "seed": 2567962654,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 436,
+      "seed": 1951407479,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1019,
+      "seed": 4278724953,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 1602,
+      "seed": 3270234681,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_large_quest/episode_000006/episode_000006.json",
+      "frame": 2184,
+      "seed": 2849764762,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 148,
+      "seed": 375261124,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 345,
+      "seed": 2969674788,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 542,
+      "seed": 221927367,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000000/episode_000000.json",
+      "frame": 740,
+      "seed": 2672057022,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 305,
+      "seed": 3341733915,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 712,
+      "seed": 3987681461,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 1120,
+      "seed": 1687923925,
+      "valid": 30,
+      "near": false
+    },
+    {
+      "episode": "siemens_converted/vertical_insertion/square_gear_small_quest/episode_000005/episode_000005.json",
+      "frame": 1527,
+      "seed": 124598768,
+      "valid": 30,
+      "near": false
+    }
+  ]
+}

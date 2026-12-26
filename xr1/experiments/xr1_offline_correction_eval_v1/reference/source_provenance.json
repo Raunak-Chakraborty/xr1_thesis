@@ -1,0 +1,40 @@
+{
+  "context_sha256": {
+    "CODEX_TASK.md": "27c406aad70fb878e4d9eea8534bbd581a2f4b74e9e88e697c62122ae138afd5",
+    "native_source_root.txt": "e0d4e5e5505961afba50bce822d8714a6008ccc5e16f9fcf7a93ee3a4e731713",
+    "reference/XR1_CHATGPT_PROMPT_SECOND_RUN.md": "05711c67ab2dc1c7fc6d5a940ef7e32612bb02bae2537baae909020d1baa56af",
+    "reference/XR1_second_run_review.md": "211c6923fb0b9054906132f6d81170826a1b1f5ada404c4e954bdfa7f6881276",
+    "reference/blind_baseline.json": "1f34e93427a26907e6cdee3e19465e734af2c12065afca6d3b9d3b4e39e73ef5",
+    "reference/driver.py": "d83be3e51489a75a066dc2aa584eaa3a9a6040e21b07c2c8b09bcaff95ceada8",
+    "reference/dual_common.py": "a21827fd9dc147927f33f8562053a26a3d915e8bd29497090c53272ab07f76e2",
+    "reference/dual_driver.py": "a4866455b1df9adb94a03681feba6eeb302cf1447752921c0d7d03b4ebd2d6a8",
+    "reference/evaluate_one.py": "cc7ea2e292c200eafcba7f17849b330cea5f94bd16128ba0378eff5ef23fdda1",
+    "reference/evaluate_tcp_continuation.py": "d366b68a0c2a4fa9e1bec9a798d895746427d69e43e26d2886b3b3064903e4e6",
+    "reference/evaluate_tcp_expanded.py": "5e3713ae95a37747517bca6f29b60d8d5cba81df07630fb6d774d7e5ea0c0a78",
+    "reference/infer_one_muon.py": "45128a7d7dfdf90cc05e47db47cd9240b6bd495ee6a2d741fae51be2bce0efad",
+    "reference/local_preflight.json": "2c28edb17b3813e769ef1aecd4b1288810b660b9e98dbfbb8176b355970447fa",
+    "reference/metrics.py": "7e5e2aac913c2b626df62164a616729936e75ecba2d75757b952074a10dca75e",
+    "reference/persistent_worker.py": "b9ab67833d81a75af940a6b04b7cf9dead844f365387624b248f763da34e414e",
+    "reference/selection476.json": "90d90e94c370990a874dd51becf6cd1c9c8e9fb31efa608b4f1612bb6595ac96",
+    "reference/sourcefix.py": "563df2ef94f3e94cbbf880dbdc17b94549fc3a04cca067a28a7a1c7328cb65b8",
+    "reference/tcp_continuation_checkpoint.py": "a18d1514803b471e7a04f94086ca435bcdf428c55407d408f2a575da8b8b284e",
+    "reference/tcp_continuation_metrics.py": "e69c63161c10fe97cc5e088e0128670ab5c0e33301fe1d66d86b4a4674569861",
+    "reference/tcp_expanded_checkpoint.py": "d4118479329bb5f103994f79a487451d050b2b273bb2a99f28dd2ef2692587d9",
+    "reference/tcp_foreground.py": "0deaaff65d09e518284d341b236d3263ab793e139098875799203f904ab17853",
+    "workstation_inventory/SHA256SUMS": "600d90d982d07fb2d0088203e7b4b0a4c444cb138e2bf20aea09014688faad8a"
+  },
+  "native_recipe_raw_sha256": "c89e2db15ddbee43842c0b1c33b7f477a51102499466fa83610fca3c9df92b0d",
+  "native_source_canonical_sha256": "2402b6aeeb3189bf7d5f05971e2651a4269c6bad76a0e7944b78e445225ced19",
+  "native_source_manifest_sha256": "18cc042f0d654715ae7dba8855dd2ac22bf805798dfa92b961b036bec42dc671",
+  "optional_inventory_zip": "No ZIP supplied. Expanded inventory was verified against its SHA256SUMS.",
+  "pinned": {
+    "commit": "5fb64418976b31c633f8521ee256c9ce1401c7d4",
+    "sources": {
+      "../../mibot/utils/tcp_continuation_device.py": "c679e82525de37e946918b6ae20c8f4d66dbc5c8c071a3d8b64c4bed8a08ca66",
+      "../../tools/evaluate_tcp_continuation.py": "b6a43ef9f96760bc0d713d69ae706f19e0b5560c6059b57be3e6db911bef0428",
+      "../tcp_muon48_targeted_continuation_v1/val476_common_prefix.json": "13ae4daa6eb29b003f73fcba96caf44174a2be85451a624ae408ffad45fb90ec",
+      "../tcp_muon_expanded_trajectory_48k_v1/evaluate_tcp_expanded.py": "5e3713ae95a37747517bca6f29b60d8d5cba81df07630fb6d774d7e5ea0c0a78",
+      "../tcp_muon_expanded_trajectory_48k_v1/reference/evaluator/muon48_metrics.json": "4361bdca1a04d4ee955757d8d80fc2598395b69e4295b7d20d3ef484567bc11e"
+    }
+  }
+}

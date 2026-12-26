@@ -1,0 +1,256 @@
+{
+  "scope": "read-only; no inference executed",
+  "paths": [
+    {
+      "label": "selection476",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/job6271818_v1/selection476.json",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/job6271818_v1/selection476.json",
+      "size": 223198,
+      "is_dir": false,
+      "sha256": "90d90e94c370990a874dd51becf6cd1c9c8e9fb31efa608b4f1612bb6595ac96",
+      "expected_sha256": "90d90e94c370990a874dd51becf6cd1c9c8e9fb31efa608b4f1612bb6595ac96",
+      "hash_matches": true
+    },
+    {
+      "label": "reference476",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/job6271818_v1/reference476.npz",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/job6271818_v1/reference476.npz",
+      "size": 9134850,
+      "is_dir": false,
+      "sha256": "7b91ae673eeae041069a30086c02e18642c60715b0ea2764e93d12639cdc1381",
+      "expected_sha256": "7b91ae673eeae041069a30086c02e18642c60715b0ea2764e93d12639cdc1381",
+      "hash_matches": true
+    },
+    {
+      "label": "released_base",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_inference_assets/xr1_two_successful_inference_v1/shared/pretrained/model_states.pt",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_inference_assets/xr1_two_successful_inference_v1/shared/pretrained/model_states.pt",
+      "size": 10226684862,
+      "is_dir": false
+    },
+    {
+      "label": "muon48_checkpoint",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/incoming/muon_job5888912_every4k_v1/trials/motion_muon_l1/checkpoints/motion-048000.ckpt",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/incoming/muon_job5888912_every4k_v1/trials/motion_muon_l1/checkpoints/motion-048000.ckpt",
+      "size": 1173937105,
+      "is_dir": false
+    },
+    {
+      "label": "historical_isolated_source",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/results/five_models_20261111_203437/isolated_xr1_source",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/results/five_models_20261111_203437/isolated_xr1_source",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "historical_config",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/incoming/job1_5614826/checkpoint_transfer/config/resolved_compact_config.json",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/incoming/job1_5614826/checkpoint_transfer/config/resolved_compact_config.json",
+      "size": 76897,
+      "is_dir": false,
+      "sha256": "8f7bedb153ce13058a329bf7c2562ef21ee62234d83225354d6e5491bd42092d"
+    },
+    {
+      "label": "hf_home",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_inference_workspace_v1/hf_cache",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_inference_workspace_v1/hf_cache",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "processor",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_inference_workspace_v1/restore_inputs/processor/processor/Qwen3-VL-4B-Instruct",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_inference_workspace_v1/restore_inputs/processor/processor/Qwen3-VL-4B-Instruct",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "splits",
+      "path": "/home/ktt_rc/robotics_thesis/xr1_lab/datasets/doosan_xr1_force_free_language_v2/splits",
+      "exists": true,
+      "resolved": "/home/ktt_rc/robotics_thesis/xr1_lab/datasets/doosan_xr1_force_free_language_v2/splits",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "converted",
+      "path": "/home/ktt_rc/robotics_thesis/dataset/dataset_converted_2",
+      "exists": true,
+      "resolved": "/home/ktt_rc/robotics_thesis/dataset/dataset_converted_2",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "gen_evaluator",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/source_02_from_laptop_verified/xr1/tools/evaluate_tcp_continuation.py",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/source_02_from_laptop_verified/xr1/tools/evaluate_tcp_continuation.py",
+      "size": 26179,
+      "is_dir": false,
+      "sha256": "b6a43ef9f96760bc0d713d69ae706f19e0b5560c6059b57be3e6db911bef0428",
+      "expected_sha256": "d366b68a0c2a4fa9e1bec9a798d895746427d69e43e26d2886b3b3064903e4e6",
+      "hash_matches": false
+    },
+    {
+      "label": "expanded_evaluator",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/20261214_three_campaigns_every4k/tcp-6488570-every4k/support/source/xr1/experiments/tcp_muon_expanded_trajectory_48k_v1/evaluate_tcp_expanded.py",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/20261214_three_campaigns_every4k/tcp-6488570-every4k/support/source/xr1/experiments/tcp_muon_expanded_trajectory_48k_v1/evaluate_tcp_expanded.py",
+      "size": 23748,
+      "is_dir": false,
+      "sha256": "5e3713ae95a37747517bca6f29b60d8d5cba81df07630fb6d774d7e5ea0c0a78",
+      "expected_sha256": "5e3713ae95a37747517bca6f29b60d8d5cba81df07630fb6d774d7e5ea0c0a78",
+      "hash_matches": true
+    },
+    {
+      "label": "tcp_continuation_metrics",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/source_02_from_laptop_verified/xr1/mibot/utils/tcp_continuation_metrics.py",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/source_02_from_laptop_verified/xr1/mibot/utils/tcp_continuation_metrics.py",
+      "size": 7567,
+      "is_dir": false,
+      "sha256": "9089a5341c75b8e445c4ca259bb73c009c1f577a92a9a07f88483b84bd0d595d"
+    },
+    {
+      "label": "tcp_continuation_checkpoint",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/source_02_from_laptop_verified/xr1/mibot/utils/tcp_continuation_checkpoint.py",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/source_02_from_laptop_verified/xr1/mibot/utils/tcp_continuation_checkpoint.py",
+      "size": 4200,
+      "is_dir": false,
+      "sha256": "ee158dd8107277b0de3b33888081ab22103415d6b56ff13740a8ca5610ef12e0"
+    },
+    {
+      "label": "tcp_continuation_device",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/source_02_from_laptop_verified/xr1/mibot/utils/tcp_continuation_device.py",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/source_02_from_laptop_verified/xr1/mibot/utils/tcp_continuation_device.py",
+      "size": 2131,
+      "is_dir": false,
+      "sha256": "c679e82525de37e946918b6ae20c8f4d66dbc5c8c071a3d8b64c4bed8a08ca66"
+    },
+    {
+      "label": "tcp_expanded_checkpoint",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/20261214_three_campaigns_every4k/tcp-6488570-every4k/support/source/xr1/mibot/utils/tcp_expanded_checkpoint.py",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/20261214_three_campaigns_every4k/tcp-6488570-every4k/support/source/xr1/mibot/utils/tcp_expanded_checkpoint.py",
+      "size": 10755,
+      "is_dir": false,
+      "sha256": "d4118479329bb5f103994f79a487451d050b2b273bb2a99f28dd2ef2692587d9"
+    },
+    {
+      "label": "sourcefix",
+      "path": "/home/ktt_rc/robotics_thesis/scripts/xr1_three_campaigns_sourcefix_v2/sourcefix.py",
+      "exists": true,
+      "resolved": "/home/ktt_rc/robotics_thesis/scripts/xr1_three_campaigns_sourcefix_v2/sourcefix.py",
+      "size": 6476,
+      "is_dir": false,
+      "sha256": "563df2ef94f3e94cbbf880dbdc17b94549fc3a04cca067a28a7a1c7328cb65b8"
+    },
+    {
+      "label": "launch",
+      "path": "/home/ktt_rc/robotics_thesis/scripts/xr1_three_campaigns_val476_20261214_v1/launch.py",
+      "exists": true,
+      "resolved": "/home/ktt_rc/robotics_thesis/scripts/xr1_three_campaigns_val476_20261214_v1/launch.py",
+      "size": 15865,
+      "is_dir": false,
+      "sha256": "2802575a8b52c3b9251b04668f7744eceb26f42fb10b59bcaaccdd45d89b254f"
+    },
+    {
+      "label": "tcp_foreground",
+      "path": "/home/ktt_rc/robotics_thesis/scripts/xr1_three_campaigns_val476_20261214_v1/tcp_foreground.py",
+      "exists": true,
+      "resolved": "/home/ktt_rc/robotics_thesis/scripts/xr1_three_campaigns_val476_20261214_v1/tcp_foreground.py",
+      "size": 11728,
+      "is_dir": false,
+      "sha256": "0deaaff65d09e518284d341b236d3263ab793e139098875799203f904ab17853"
+    },
+    {
+      "label": "muon_results",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/results/muon_job5888912_val476_every4k_v1",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/results/muon_job5888912_val476_every4k_v1",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "natural_results",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/results/longrun_natural_last1_job5765186_val476_v1",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/results/longrun_natural_last1_job5765186_val476_v1",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "adamw_results",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/results/motion_lr2e5_job5834320_val476_new8_v1",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_motion_job1_5614826/results/motion_lr2e5_job5834320_val476_new8_v1",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "async_results",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/job6271818_v1/results/c6aa57c24628437e",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/job6271818_v1/results/c6aa57c24628437e",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "expanded_results",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon_expanded_trajectory_48k_v1/results/val476-every4k-6488570-v1-sourcefix-v2",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon_expanded_trajectory_48k_v1/results/val476-every4k-6488570-v1-sourcefix-v2",
+      "size": 4096,
+      "is_dir": true
+    },
+    {
+      "label": "gen_align_results",
+      "path": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/results/val476-every2k-01",
+      "exists": true,
+      "resolved": "/mnt/robotics_ssd/ktt_rc_robotics_thesis/xr1_offline_evaluation/tcp_muon48_targeted_continuation_v1/results/val476-every2k-01",
+      "size": 4096,
+      "is_dir": true
+    }
+  ],
+  "split_counts": {
+    "train": 255,
+    "val": 34,
+    "test": 34
+  },
+  "python": "/home/ktt_rc/miniforge3/envs/xr1_inference_py311/bin/python",
+  "versions": {
+    "torch": "2.8.0",
+    "transformers": "4.57.1",
+    "numpy": "2.1.3",
+    "lightning": "2.5.3",
+    "pytorch-optimizer": null,
+    "Pillow": "11.3.0",
+    "decord": "0.6.0",
+    "scipy": null,
+    "scikit-learn": null
+  },
+  "gpu": {
+    "exit_code": 0,
+    "stdout": "index, uuid, name, memory.total [MiB], memory.used [MiB], driver_version\n0, GPU-661c3d58-8bfb-cc8f-83cc-e82530091ac1, NVIDIA RTX A5000, 24564 MiB, 714 MiB, 580.196.07\n1, GPU-ffed3e23-4a04-ff05-56ca-7922001fe387, NVIDIA RTX A5000, 24564 MiB, 362 MiB, 580.196.07\n",
+    "stderr": ""
+  },
+  "storage": {
+    "exit_code": 0,
+    "stdout": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda1       916G  555G  315G  64% /mnt/robotics_ssd\n",
+    "stderr": ""
+  },
+  "warnings": [
+    "HASH_MISMATCH gen_evaluator"
+  ],
+  "base_and_checkpoint_full_hashes_deferred_to_evaluator_preflight": true
+}

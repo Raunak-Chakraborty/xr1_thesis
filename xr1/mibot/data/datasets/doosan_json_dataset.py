@@ -39,6 +39,7 @@ from bisect import bisect_right
 import numpy as np
 import torch
 from mibot.utils.doosan_replay import stable_sample_seed
+from mibot.utils import doosan_native_tcp as native_tcp
 from mibot.utils.doosan_motion_focus import MotionFocusPlan
 from mibot.utils.loader_trace import stage, traced
 from mibot.utils.doosan_io_cache import JsonEpisodeCache
@@ -92,6 +93,16 @@ class DoosanJsonDataset(JsonDataset):
 
     def __init__(self, params):
         data = params['train_datasets']
+        self.action_contract = data.get("action_contract")
+        if self.action_contract not in (None, native_tcp.SCHEMA):
+            raise ValueError(f"Unknown action contract: {self.action_contract}")
+        self.native_tcp = self.action_contract == native_tcp.SCHEMA
+        if self.native_tcp:
+            if data.get("motion_focus_plan_dir") or data.get("use_wrench", False):
+                raise ValueError("Native motion6 requires fresh sampling and force-free state")
+            if int(data.get("action_length", params.get("action_length", 30))) != 30:
+                raise ValueError("Native motion6 requires horizon 30")
+            native_tcp.validate_stats(data["mean"], data["std"], data["q01"], data["q99"])
         self._json_cache = JsonEpisodeCache(
             max_entries=int(data.get('json_cache_entries', 16)),
             max_bytes=int(data.get('json_cache_bytes', 256 * 1024**2)),
@@ -162,6 +173,8 @@ class DoosanJsonDataset(JsonDataset):
             int(traj["num_frames"]) - frame,
         )
 
+        if self.native_tcp:
+            steps = native_tcp.steps_at(traj, frame)
         if steps <= 0:
             raise IndexError(
                 f"invalid sample at index={index}: "
@@ -176,11 +189,14 @@ class DoosanJsonDataset(JsonDataset):
             steps,
         )
 
-        action = normalize_action(
-            raw_action,
-            self.mean,
-            self.std,
-        )
+        if self.native_tcp:
+            action = native_tcp.normalize_action(raw_action, self.mean, self.std, steps)
+        else:
+            action = normalize_action(
+                raw_action,
+                self.mean,
+                self.std,
+            )
 
         raw_state = self._doosan_state(
             traj,
@@ -198,10 +214,13 @@ class DoosanJsonDataset(JsonDataset):
             steps,
         )
 
-        action_mask = build_doosan_action_mask(
-            self.action_length,
-            temporal_mask,
-        )
+        if self.native_tcp:
+            action_mask = native_tcp.mask(steps)
+        else:
+            action_mask = build_doosan_action_mask(
+                self.action_length,
+                temporal_mask,
+            )
         if self._motion_focus_plan is not None:
             action_mask = self._motion_focus_plan.apply_action_mask(
                 sample["file"], frame, steps, action_mask
@@ -260,6 +279,18 @@ class DoosanJsonDataset(JsonDataset):
         reshuffle for further cycles when max_samples exceeds its length.
         This prevents the sorted-prefix selection in Xiaomi JsonDataset.
         """
+        if self.native_tcp:
+            counts, eligible = self._native_population()
+            if not len(eligible):
+                raise ValueError("No verifiable native TCP starts")
+            rng = random.Random(self.sampler_seed)
+            selected = array('Q')
+            while len(selected) < self.max_samples:
+                rng.shuffle(eligible)
+                take = min(self.max_samples - len(selected), len(eligible))
+                selected.extend(eligible[:take])
+            print(f"XR1_NATIVE_TCP_SAMPLER=PASS eligible={len(eligible)} samples={len(selected)}", flush=True)
+            return FrameSampleTable(self.files, counts, selected)
         if self._motion_focus_plan is not None:
             counts = [int(self._read_json(path)["num_frames"]) for path in self.files]
             indices = self._motion_focus_plan.sampling_indices(
@@ -267,8 +298,6 @@ class DoosanJsonDataset(JsonDataset):
             )
             print(f"XR1_MOTION_FOCUS_SAMPLER=PASS samples={len(indices)}", flush=True)
             return FrameSampleTable(self.files, counts, indices)
-        import random
-
         counts = []
         for path in self.files:
             num_frames = int(self._read_json(path)["num_frames"])
@@ -297,6 +326,17 @@ class DoosanJsonDataset(JsonDataset):
             flush=True,
         )
         return selected
+
+    def _native_population(self):
+        counts, eligible = [], []
+        offset = 0
+        for path in self.files:
+            traj = self._read_json(path)
+            count = int(traj["num_frames"])
+            counts.append(count)
+            eligible.extend((offset + np.flatnonzero(native_tcp.lengths(traj) > 0)).tolist())
+            offset += count
+        return counts, eligible
 
     @staticmethod
     def _required_frame(
@@ -330,6 +370,11 @@ class DoosanJsonDataset(JsonDataset):
         traj,
         frame,
     ):
+        if self.native_tcp:
+            return native_tcp.pack_state(
+                self._required_frame(traj, "proprios.joint_pos", frame),
+                self._required_frame(traj, "proprios.gripper", frame),
+            )[None]
         wrench = None
 
         if self.use_wrench:
@@ -374,6 +419,8 @@ class DoosanJsonDataset(JsonDataset):
         frame,
         steps,
     ):
+        if self.native_tcp:
+            return native_tcp.window(traj, frame, steps)
         values = get_value(
             traj,
             self.semantic_action_key,
@@ -447,6 +494,9 @@ class DoosanValidationDataset(DoosanJsonDataset):
     frame selection, action horizon, normalization, or language policy.
     """
     def _samples(self):
+        if self.native_tcp:
+            counts, eligible = self._native_population()
+            return FrameSampleTable(self.files, counts, eligible)
         counts = [int(self._read_json(path)['num_frames']) for path in self.files]
         return FrameSampleTable(self.files, counts, range(sum(counts)))
 

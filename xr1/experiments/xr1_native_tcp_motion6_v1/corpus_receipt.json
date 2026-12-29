@@ -1,0 +1,59 @@
+{
+  "cache": {
+    "entries": 646,
+    "media_manifest_sha256": "aabf3cae952aaf36fca827bf9d85c3df8430bbfc2aa8348b2feada797ddcff25",
+    "root": "/hpcwork/zk443626/robotics_thesis/cache/frames_zip/v1"
+  },
+  "canonical_manifests_match_workstation": true,
+  "dataset_root": "/hpcwork/zk443626/robotics_thesis/transfer/xr1_claix_transfer_v1/dataset_v2/splits",
+  "evidence_zip": "XR1_CLAIX_full_corpus_jHHNmVgY.zip",
+  "evidence_zip_sha256": "d73f77447e0da9004a3d5702ae0de02fefb2b264d7f21790d564dc65a64cc931",
+  "exit_code": "0:0",
+  "job_id": 7105850,
+  "schema": "xr1-native-motion6-claix-corpus-v1",
+  "splits": {
+    "test": {
+      "canonical_manifest_sha256": "56e8294c282fa4274117cb3efa12a36955d0c2759039cb241c19913049920bef",
+      "declared_videos_present": 0,
+      "episodes": 34,
+      "expected": 34,
+      "frames": 37545,
+      "full_windows": 36395,
+      "raw_D03_diff": 0,
+      "raw_D03_exact": 0,
+      "raw_manifest_sha256": "6a31089e67bf88edb979486214c4c1a2f0e5b58c619ecdd5f29778d81283b864",
+      "split_relative_videos_present": 0,
+      "status": "AUDITED",
+      "valid_starts": 37506
+    },
+    "train": {
+      "canonical_manifest_sha256": "f91d584970b36096544c202178cc47b7445549b2a56308dee0b61fc5e3183913",
+      "declared_videos_present": 0,
+      "episodes": 255,
+      "expected": 255,
+      "frames": 289703,
+      "full_windows": 281141,
+      "raw_D03_diff": 0,
+      "raw_D03_exact": 255,
+      "raw_manifest_sha256": "a26f8dfd76f176d4a4dc3155c5169786d1361b4ca24b6b49bc96b405c764b330",
+      "split_relative_videos_present": 0,
+      "status": "AUDITED",
+      "valid_starts": 289415
+    },
+    "val": {
+      "canonical_manifest_sha256": "a4808674ba5d1ef679f0e23eb3a3c2d10b162a9524e06f245893ce8a39f3af9e",
+      "declared_videos_present": 0,
+      "episodes": 34,
+      "expected": 34,
+      "frames": 34652,
+      "full_windows": 33482,
+      "raw_D03_diff": 0,
+      "raw_D03_exact": 34,
+      "raw_manifest_sha256": "97f35fa19fa73afbab4b473579bd7745acafd1941cfd04b2b9a7c7fc8a13eb18",
+      "split_relative_videos_present": 0,
+      "status": "AUDITED",
+      "valid_starts": 34613
+    }
+  },
+  "state": "COMPLETED"
+}

@@ -150,14 +150,16 @@ class DoosanJsonDataset(JsonDataset):
         if not self.deterministic_replay:
             return self._getitem_unseeded(index)
         sample = self.samples[index]
-        seed = stable_sample_seed(sample["file"], sample["frame_index"],
-                                  self._replay_root, self.sampler_seed)
+        seed = self._sample_seed(sample, index)
         saved = random.getstate()
         try:
             random.seed(seed)
             return self._getitem_unseeded(index)
         finally:
             random.setstate(saved)
+
+    def _sample_seed(self, sample, index):
+        return stable_sample_seed(sample["file"], sample["frame_index"], self._replay_root, self.sampler_seed)
 
     @traced('sample_construct')
     def _getitem_unseeded(self, index):

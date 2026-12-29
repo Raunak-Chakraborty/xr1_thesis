@@ -21,6 +21,8 @@ from mibot.models.VLM.qwen3vl import (
     Qwen3VLForConditionalGeneration,
 )
 from mibot.utils.model_utils import auto_cast
+from mibot.utils.doosan_native_conditioning import FLOW_CONDITIONING
+from mibot.utils.doosan_native_tcp import SCHEMA as NATIVE_MOTION6
 from mibot.utils.doosan_motion_loss import (
     validate_motion_profile, motion_multipliers, masked_weighted_mean,
 )
@@ -207,6 +209,7 @@ class xr1(nn.Module):
         attn_implementation="flash_attention_2",
         async_train=True,
         motion_focus_loss=None,
+        action_contract=None,
     ):
         super().__init__()
         self.state_shape = (1, 60)
@@ -219,6 +222,12 @@ class xr1(nn.Module):
             raise ValueError("Unsupported XR1 attention backend")
         self.attn_implementation = attn_implementation
         self.async_train = bool(async_train)
+        if action_contract not in (None, NATIVE_MOTION6):
+            raise ValueError("Unknown XR-1 action contract")
+        self.action_contract = action_contract
+        if action_contract and (self.async_train or motion_focus_loss is not None
+                                or self.attn_implementation != "sdpa"):
+            raise ValueError("Native motion6 requires synchronous, unweighted SDPA training")
         self.motion_focus_loss = validate_motion_profile(motion_focus_loss)
         self.training_repeat = 4
         self.num_steps = 5
@@ -296,6 +305,23 @@ class xr1(nn.Module):
             return x
         return x.repeat_interleave(self.training_repeat, dim=dim)
 
+    @staticmethod
+    def _native_flow_cache(past_key_values, position_ids, lengths):
+        length = max(lengths)
+        mask = torch.arange(length, device=position_ids.device) < position_ids.new_tensor(lengths)[:, None]
+        invalid = ~mask
+        ragged = min(lengths) != length
+
+        def prefix(tensor):
+            trimmed = tensor[..., :length, :]
+            # A shorter row can contain state/auxiliary tokens in this range.
+            # Clear its suffix before exposing the cache to DiT.
+            return trimmed.masked_fill(invalid[:, None, :, None], 0) if ragged else trimmed
+
+        cache = [(prefix(k), prefix(v)) for k, v in past_key_values]
+        positions = position_ids[..., :length].masked_fill(invalid, 0)
+        return cache, positions, mask
+
     def _random_mask_prefix(self, mask, prefix_length, state_length, keep_last=2):
         if prefix_length <= keep_last:
             return mask
@@ -337,23 +363,52 @@ class xr1(nn.Module):
                 (sample.shape[0], 1, 1), device=sample.device, dtype=sample.dtype
             ) * step / self.num_steps
             sample = sample + self.dit_forward(sample, timestep, **kwargs) * dt
+            if self.action_contract:
+                sample = sample.masked_fill(~kwargs["action_mask"].bool(), 0)
         return sample
 
     @torch.no_grad()
-    def generate(self, batch):
-        return self.forward(batch, return_loss=False)
+    def generate(self, batch, *, inference_noise=None):
+        if inference_noise is None:
+            return self.forward(batch, return_loss=False)
+        return self.forward(batch, return_loss=False, inference_noise=inference_noise)
 
     @auto_cast
-    def forward(self, batch, return_loss=False):
+    def forward(self, batch, return_loss=False, *, inference_noise=None):
         segments = batch.pop("action_vlm_condition_segments", None)
-        batch.pop("action_segments", None)
+        if batch.pop("native_contract", None) != self.action_contract:
+            raise ValueError("XR-1 batch action contract differs from model")
+        conditioning = batch.pop("native_conditioning_contract", None)
+        row_lengths = batch.pop("native_row_lengths", ())
+        condition_lengths = batch.pop("native_condition_lengths", ())
+        samples = batch.pop("action_segments", None)
+        if self.action_contract:
+            ids = batch["input_ids"]
+            if (conditioning != FLOW_CONDITIONING or segments is not None or samples is not None
+                    or batch["position_ids"].shape != (4, *ids.shape)
+                    or len(row_lengths) != ids.shape[0] or len(condition_lengths) != ids.shape[0]
+                    or batch["action"].shape[0] != ids.shape[0] or not ids.shape[0]
+                    or any(not 0 < c <= n <= ids.shape[1] for n, c in zip(row_lengths, condition_lengths))
+                    or any(key in batch for key in ("attention_mask", "past_key_values", "cache_position",
+                                                    "cu_seq_lens_q", "cu_seq_lens_k", "max_length_q", "max_length_k"))):
+                raise ValueError("Native conditioning requires validated independent causal prefill rows")
+        elif conditioning is not None or row_lengths or condition_lengths:
+            raise ValueError("Native conditioning cannot be used with a historical action contract")
         action = batch.pop("action")
         action_mask = batch.pop("action_mask")
         state = batch.pop("state")
+        if inference_noise is not None and (
+            self.training or not self.action_contract or inference_noise.shape != action.shape
+            or inference_noise.device != action.device or not torch.is_floating_point(inference_noise)
+            or not torch.isfinite(inference_noise).all()
+        ):
+            raise ValueError("Fixed noise requires a finite native inference tensor matching the action shape/device")
         if self.training:
             prefix_length = random.randint(1, 6) if self.async_train and random.random() < 0.5 else 0
         else:
             prefix_length = batch.pop("prefix_length", 0)
+            if self.action_contract and prefix_length:
+                raise ValueError("Native inference requires a fresh observation anchor")
 
         batch.pop("labels", None)
         if self.training:
@@ -373,17 +428,20 @@ class xr1(nn.Module):
                 vlm_outputs.hidden_states[batch["input_ids"] == SCORE_ID]
             )
         else:
-            state_embeds = self.state_projector_choice(state.flatten(0, 1))
+            state_embeds = None if self.action_contract else self.state_projector_choice(state.flatten(0, 1))
             vlm_outputs = self.vlm(
                 **batch, state_embeds=state_embeds, use_cache=True, skip_logits=True
             )
 
-        past_key_values, position_ids, cache_mask = self._unpad(
-            list(vlm_outputs.past_key_values),
-            vlm_outputs.position_ids,
-            vlm_outputs.attention_mask,
-            segments,
-        )
+        if self.action_contract:
+            past_key_values, position_ids, cache_mask = self._native_flow_cache(
+                vlm_outputs.past_key_values, vlm_outputs.position_ids[-3:], condition_lengths
+            )
+            del vlm_outputs
+        else:
+            past_key_values, position_ids, cache_mask = self._unpad(
+                list(vlm_outputs.past_key_values), vlm_outputs.position_ids, vlm_outputs.attention_mask, segments
+            )
         batch_size, action_length, _ = action.shape
         state_length = state.shape[1]
         query_length = 1 + state_length + action_length
@@ -400,6 +458,10 @@ class xr1(nn.Module):
         causal_mask = torch.tril(torch.ones(batch_size, query_length, query_length, device=action.device))
         if self.training and prefix_length > 2:
             causal_mask = self._random_mask_prefix(causal_mask, prefix_length, state_length)
+        if self.action_contract:
+            # Valid actions can only see the valid prefix. The sink guarantees
+            # every query, including a padded query, has at least one key.
+            causal_mask[:, :, 1 + state_length:] *= action_mask[:, None, :, 0]
         attn_mask = torch.cat([cache_mask, causal_mask], dim=-1)[:, None].bool()
 
         state_embed = self.state_projector(state)
@@ -411,7 +473,9 @@ class xr1(nn.Module):
         attn_mask = self._repeat(attn_mask)
         position_embeds = self.rotary_emb(action, dit_position_ids)
 
-        noise = torch.randn_like(action)
+        noise = torch.randn_like(action) if inference_noise is None else inference_noise.to(action.dtype)
+        if self.action_contract:
+            noise = noise.masked_fill(~action_mask.bool(), 0)
         kwargs = dict(
             action_mask=action_mask,
             state_embed=state_embed,

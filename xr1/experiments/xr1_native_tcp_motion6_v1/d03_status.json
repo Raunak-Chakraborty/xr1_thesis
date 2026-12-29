@@ -1,0 +1,18 @@
+{
+  "state": "PASS",
+  "schema": "doosan_native_tcp_motion6_v1",
+  "basis": "identity_Doosan_TCP_not_verified_MiBot_axis_alignment",
+  "horizon": 30,
+  "action_dt_nominal_ms_from_D02": 33.300781,
+  "gripper_action": "inactive",
+  "source_native_tcp_sha256": "4515c5911c1c055b5d81f9db6d2533301ed4ad4c2338818e541e63c284ac5f98",
+  "episodes": 289,
+  "train_episodes": 255,
+  "validation_episodes": 34,
+  "train_starts": 289415,
+  "validation_starts": 34613,
+  "test_json_count_only": 34,
+  "stats_sha256": "61bd6a455ea581ebd61b70e261df4379252fa00064b2bef21ea24880afaf83f3",
+  "d01_sha256": "c8dc931f3a9d1b4ad6195a2b20a4c0e5ab63a6f9838c761a3443ded1604102d1",
+  "d02_sha256": "2a8348a147aa2f3fdf469cfd0748ce7c9e6dc6bd8fc991abcd02ba8ccc1fd067"
+}

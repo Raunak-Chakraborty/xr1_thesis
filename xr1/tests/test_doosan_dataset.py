@@ -19,6 +19,7 @@ class DoosanDatasetContractTest(unittest.TestCase):
             DoosanJsonDataset
         )
 
+        dataset.native_tcp = False
         dataset.action_length = 30
         dataset.use_wrench = use_wrench
         dataset.semantic_action_key = (

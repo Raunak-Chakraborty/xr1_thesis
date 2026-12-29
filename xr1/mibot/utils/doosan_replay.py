@@ -92,13 +92,18 @@ class RankOffsetSampler(Sampler[int]):
         self.base.set_epoch(epoch)
 
 
-def stable_sample_seed(path: str, frame: int, root: str, base_seed: int) -> int:
+def stable_sample_seed(path: str, frame: int, root: str, base_seed: int, *, draw_ordinal: int | None = None) -> int:
     from pathlib import Path
     import os
     p = os.path.relpath(str(Path(path).resolve()), str(Path(root).resolve()))
     if p == os.pardir or p.startswith(os.pardir + os.sep):
         raise RuntimeError('Dataset path outside expected training root')
-    ident = json.dumps([int(base_seed), p, int(frame)], separators=(',', ':'))
+    fields = [int(base_seed), p, int(frame)]
+    if draw_ordinal is not None:
+        if draw_ordinal < 0:
+            raise ValueError('Scheduled draw ordinal must be nonnegative')
+        fields.extend(['scheduled_draw_v1', int(draw_ordinal)])
+    ident = json.dumps(fields, separators=(',', ':'))
     return int.from_bytes(hashlib.sha256(ident.encode('utf-8')).digest()[:8], 'big')
 
 
